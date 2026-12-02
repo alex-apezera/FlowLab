@@ -9,7 +9,7 @@
 import Foundation
 extension NavierStokesSolver {
     
-    // Вычисляемые физические свойства вещества, зависящие от T [ºC]
+    // Вычисляемые свойства вещества, интерполируемые по T [ºC]
                 
     /// α - температуропроводность, thermal diffusivity [m²/s]
     ///
@@ -120,7 +120,9 @@ extension NavierStokesSolver {
         }
 }
 
-    
+    /// λ(T) - теплопроводность - thermal сonductivity [W/m•K]
+    ///
+    /// Зависимость  от температуры (в диапазоне T melt + 40℃)
     @inline(__always) func lambda(_ T: Double) -> Double {
         switch substance {
         case .water: return ///  (0÷40ºC)
@@ -133,7 +135,7 @@ extension NavierStokesSolver {
         }
     }
         
-    /// ρ -  плотность  [kg/m³]
+    /// ρ₀ - опорная = референсная плотность - density  [kg/m³]
     @inline(__always) var rho: Double {
         switch substance {
         case .water, .eicosane, .docosane, .wax56, .air:
@@ -150,7 +152,7 @@ extension NavierStokesSolver {
         }
     }
     
-    /// скрытая теплота плавления  [W•s/kg]
+    /// Lʰ - скрытая теплота плавления - latent heat  [W•s/kg]
     @inline(__always) var latentHeat: Double {
         switch substance {
         case .water, .eicosane, .docosane, .wax56, .air:
@@ -160,6 +162,8 @@ extension NavierStokesSolver {
     }
     
     // Для твердой фазы
+    
+    /// ρ₁,  - плотность твердой фазы [kg/m³]
     @inline(__always) var rho_solid: Double {
         switch substance {
         case .water, .eicosane, .docosane, .wax56, .air:
@@ -167,6 +171,8 @@ extension NavierStokesSolver {
         case .custom: return params.customFluidProperties.rho_solid
         }
     }
+    
+    /// λ₁ - теплопроводность  [W/m•K]
     @inline(__always) var lambda_solid: Double {
         switch substance {
         case .water, .eicosane, .docosane, .wax56, .air:
@@ -174,6 +180,8 @@ extension NavierStokesSolver {
         case .custom: return params.customFluidProperties.lambda_solid
         }
     }
+    
+    /// Cp₁, - теплоемкость  [W•s/kg•K]
     @inline(__always) var Cp_solid: Double {
         switch substance {
         case .water, .eicosane, .docosane, .wax56, .air:
@@ -182,7 +190,7 @@ extension NavierStokesSolver {
         }
     }
 
-    //MARK: - Вычисление чисел подобия
+    // Вычисление чисел подобия
         
     /// μ - динамическая вязкость [Pa•s = kg//m•s] = ν•ρ
     var mu: Double {nu * rho}
@@ -191,9 +199,7 @@ extension NavierStokesSolver {
     var Pr: Double { nu / alpha }
     var Re: Double { maxVelocityValue * rho * L / mu }
     var Ste: Double { Cp * deltaT / latentHeat }
-    var Fo: Double { alpha * time / (L*L) }
-    func Nu(q: Double, T: Double) -> Double {
-        return q/lambda/deltaT*L
-    }
+    var Fo: Double { alpha * self.time / (L*L) }
+    func Nu(q: Double) -> Double {q*meltWidth/lambda(T_melt)/deltaT}
 
 }

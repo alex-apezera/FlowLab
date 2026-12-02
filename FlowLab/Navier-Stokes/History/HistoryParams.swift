@@ -15,7 +15,9 @@ extension HistoryManagerView {
             HistoryStep(
                 t: frame.t,
                 state: SimulationState(
-                    t: frame.t,
+                    t: frame.t, t_melt_phys: frame.t_melt_phys,
+                    q_sum: frame.q_sum, W_sum: frame.W_sum,
+                    Nu_sum: frame.Nu_sum,
                     dt: frame.dt, dTime: frame.dTime,
                     step: frame.step,
                     rx: frame.rx,
@@ -28,8 +30,8 @@ extension HistoryManagerView {
                     pressure: frame.pressure,
                     liquidFraction: frame.liquidFraction,
                     isStone: frame.isStone,
-                    heatFluxE: frame.heatFluxE,
-                    heatFluxW: frame.heatFluxW,
+                    q_coldWall: frame.q_coldWall,
+                    q_hotWall: frame.q_hotWall,
                     timePoints: frame.timePoints,
                     temperatureHotWall: frame.temperatureHotWall,
                     temperatureVolume: frame.temperatureVolume
@@ -108,7 +110,9 @@ extension HistoryManagerView {
             solver.params = step.parameters
             
             return HistoryFrame(
-                t: step.t,
+                t: step.state.t, t_melt_phys:step.state.t_melt_phys,
+                q_sum: step.state.q_sum, W_sum: step.state.W_sum,
+                Nu_sum: step.state.Nu_sum,
                 dt: step.state.dt, dTime: step.state.dTime,
                 step: step.state.step,
                 rx: step.state.rx,
@@ -122,8 +126,8 @@ extension HistoryManagerView {
                 pressure: step.state.pressure,
                 liquidFraction: step.state.liquidFraction,
                 isStone: step.state.isStone,
-                heatFluxE: step.state.heatFluxE,
-                heatFluxW: step.state.heatFluxW,
+                q_coldWall: step.state.q_coldWall,
+                q_hotWall: step.state.q_hotWall,
                 timePoints: step.state.timePoints,
                 temperatureHotWall: step.state.temperatureHotWall,
                 temperatureVolume: step.state.temperatureVolume,
@@ -149,6 +153,12 @@ extension HistoryManagerView {
         timerManager.totalTimeElapsed = step?.totalTimeElapsed ?? 0.0
         timerManager.startTime = step?.startTime ?? Date()
         solver.t = solver.state.t
+        solver.t_melt_phys = solver.state.t_melt_phys
+        
+        solver.q_sum = solver.state.q_sum
+        solver.W_sum = solver.state.W_sum
+        solver.Nu_sum = solver.state.Nu_sum
+        
         solver.dt = solver.state.dt
         solver.step = solver.state.step
         solver.rx = solver.state.rx
@@ -159,8 +169,8 @@ extension HistoryManagerView {
         solver.T = solver.state.temperature
         solver.liquidFraction = solver.state.liquidFraction
         solver.isStone = solver.state.isStone
-        solver.q_hotWall = solver.state.heatFluxW
-        solver.q_coldWall = solver.state.heatFluxE
+        solver.q_hotWall = solver.state.q_hotWall
+        solver.q_coldWall = solver.state.q_coldWall
         solver.timePoints = solver.state.timePoints
         solver.T_avg_hotWall = solver.state.temperatureHotWall
         solver.T_avg_volume = solver.state.temperatureVolume

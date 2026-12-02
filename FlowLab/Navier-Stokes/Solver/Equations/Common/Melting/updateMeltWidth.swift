@@ -13,13 +13,13 @@ extension NavierStokesSolver {
         // проверка режима (плавление или нет)
         guard allowMelt else { rx_avg = 1; V_melt_avg = 0; return }
 
-        // лимит прироста отностительного объёма V/V₀
+        // лимит прироста относительного объёма W̄/W₀
         let maxIncrement = 0.05
  
-        // предыдущий объём
+        // запомнить предыдущий объём
         rx_avg_old = rx_avg
 
-        // текущий объём
+        // новый, текущий объём
         rx_avg = useEnthalpyMethod ?
         liquidWidth(liquidFraction, rx,  rx_avg).avg :
         calculateAverageByHeight(value: rx)

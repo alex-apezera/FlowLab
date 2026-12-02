@@ -7,7 +7,7 @@
 //MARK: - Melting efficiency
 
 extension NavierStokesSolver {
-    /// КПД плавления <qCold>/<qHot> [%]
+    /// КПД плавления q̄Cold / q̄Hot [%]
     func updateHeatDiff(_ heatW: Double, _ heatE: Double) -> Double {
         return abs(heatE / heatW)*100
     }

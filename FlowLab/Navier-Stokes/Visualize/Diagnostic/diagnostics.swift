@@ -47,15 +47,16 @@ extension Visualizator {
             let pressureC = "Pressure(p):"
             let dtC = solver.allowMelt ? solver.useEnthalpyMethod ? "adaptiveDt" : "dTime" : "dt"
             let iterC = "iterations"
-            let tempAvgWall = "<T> hot wall [ºC]"
-            let tempAvgTotal =  "<T> fluid [ºC]"
+            let tempAvgWall = "T̄_hot wall [ºC]"
+            let nuAvgWall = "Nu_int: (∫ q̄・W̄/(λ・ΔT) dTime) / time"
+            let tempAvgTotal =  "T̄ fluid [ºC]"
             let dtS =  "simulation step dt [s]"
             let dtM = "dTime"
             let ts = "tScale"
-            let deltaQ = "<q_cold/q_hot> on walls [%]"
+            let deltaQ = "q̄_cold/q̄_hot on walls [%]"
             let courantC = "CFL"
             let divC = "p-residual error"
-            let maxV = "max velocity [m/s]"
+            let maxV = "max velocity Vₘ [m/s]"
             let psiC = "Stream function ω: iterations"
             
             HStack (spacing: 10) {
@@ -65,6 +66,11 @@ extension Visualizator {
                 } label: {
                     Image(systemName: "arrow.right.arrow.left.circle.fill")
                 }.keyboardShortcut(">", modifiers: [])
+                Button { /// кнопка отображения N̄u ↔︎ T̄   hot
+                    showNusselt.toggle()
+                } label: {
+                    Image(systemName: "heater.vertical")
+                }.keyboardShortcut("n", modifiers: [.option])
             }
             .buttonStyle(.borderless)
             .font(iPadDevice ? .headline: .body)
@@ -108,8 +114,12 @@ extension Visualizator {
                     // Физический шаг плавления - dTime
                     plot(values: solver.timeStep, target: 10.0, color: .teal, yTitle: dtM, frameHeight)
 
+                    showNusselt
+                    // Среднее число Нуссельта
+                    ? plot(values: solver.Nu_avg, target: 0.5*(solver.Nu_avg.last ?? 1), color: .red, yTitle: nuAvgWall, frameHeight)
+
                     // Средняя температура горячей стенки <T_hot>
-                    plot(values: solver.T_avg_hotWall, target: 0.5*(solver.T_max + solver.T_melt), color: .red, yTitle: tempAvgWall, frameHeight)
+                    : plot(values: solver.T_avg_hotWall, target: 0.5*(solver.T_max + solver.T_melt), color: .red, yTitle: tempAvgWall, frameHeight)
                     
                     // Средне-объёмная температура расплава
                     plot(values: solver.T_avg_volume, target: 0.5*(solver.T_max + solver.T_melt), color: .orange, yTitle: tempAvgTotal, frameHeight)

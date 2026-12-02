@@ -8,20 +8,48 @@
 
 extension NavierStokesSolver {
     
+    /// Расчет интегральных характеристик
+    fileprivate func integroNumders(_ heatFluxW: Double) {
+        
+        /// q̄: мгновенный q bar
+        q_bar_step = abs(heatFluxW)
+        
+        // на каждом шаге, только когда идёт плавление (dw > 0):
+        let dt = dTime /// вычисляемая в calculatedVars переменная
+        t_melt_phys += dt
+        q_sum += q_bar_step * dt
+        W_sum += meltWidth * dt
+        Nu_sum += Nu(q: q_bar_step) * dt
+        
+        // в отчётность (используются в  parametersInfo/numbers):
+        /// time (= t_melt_phys) вычисляемая в calculatedVars переменная
+        q_double = q_sum / time
+        delta_bar = W_sum / time
+        Nu_int = Nu_sum / time
+        Nu_q = q_double * delta_bar / (lambda * deltaT)
+    }
+    
     /// Добавление в диагностику и историю, принцип FIFO
     func addToStatistics(_ heatFluxW: Double, _ heatFluxE: Double, _ heatDiff: Double, _ maxVelocityValue: Double, _ currentCourant: Double) {
         
+        // Расчет средней температуры в жидкости
         avgTemp = showAvgTemp ? averageTemperature() : T_cold
-                
+        
+        // Расчет интегральных характеристик
+        integroNumders(heatFluxW)
+
+        // Добавление в диагностику на каждом шаге
         maxVelocity.append(maxVelocityValue)
         stabilityParams.append(currentCourant)
         pressureResiduals.append(maxPressureResidual)
-        deltaTime.append(dt)
+        deltaTime.append(self.dt)
         timeStep.append(dTime)
         q_residual.append(heatDiff)
         T_avg_hotWall.append(averageTempHotwall)
         T_avg_volume.append(avgTemp)
+        Nu_avg.append(Nu_int)
 
+        // Удаление первого элемента при превышении лимита
         if stabilityParams.count > params.countsLimit {
             stabilityParams.removeFirst()
             pressureResiduals.removeFirst()
@@ -31,20 +59,24 @@ extension NavierStokesSolver {
             q_residual.removeFirst()
             T_avg_hotWall.removeFirst()
             T_avg_volume.removeFirst()
+            Nu_avg.removeFirst()
         }
         
         // Добавление в историю
-        if t.truncatingRemainder(dividingBy: params.timeGap) <= dt {
+        if t.truncatingRemainder(dividingBy: params.timeGap) <= self.dt {
             q_coldWall.append(heatFluxE)
             q_hotWall.append(heatFluxW)
-            timePoints.append(allowMelt ? initialTime + time : t)
-            if q_coldWall.count > params.maxHistorySteps {
+            timePoints.append(time)
+            
+            // Удаление первого элемента при превышении лимита
+            if timePoints.count >  params.maxHistorySteps {
                 q_coldWall.removeFirst()
                 q_hotWall.removeFirst()
                 timePoints.removeFirst()
             }
         }
         
-        // Статистика по средней температуре вычисляется в методе applyTemperatureBoundaryConditions(:)
+        // Статистика по средней температуре добавляется в методе applyTemperatureBoundaryConditions(:)
     }
+    
 }

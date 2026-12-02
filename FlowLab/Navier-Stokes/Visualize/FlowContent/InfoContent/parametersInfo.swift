@@ -35,12 +35,14 @@ extension Visualizator {
             let wa = solver.params.windAngle
             let wt = solver.params.windDeltaTemp
             let sink = solver.params.leftSink
+            let width = solver.useEnthalpyMethod ? solver.params.Lx * 1000 : solver.params.Lx * 1000 * solver.Rx
+            let height = solver.params.Ly * 1000
             Text("Solve. ").bold().font(.body)
             Text("Method:").bold()
             Text("\(epm ? "EPM" : "ALE").")
             Text("Domain. ").bold().font(.body)
-            Text("Size w・h [mm]:").bold()
-            Text("\(solver.params.Lx * 1000 , specifier: "%.0f")x\(solver.params.Ly * 1000, specifier: "%.0f").")
+            Text("Size width・height [mm]:").bold()
+            Text("\(width , specifier: "%.0f")x\(height, specifier: "%.0f").")
             Text("Grid:").bold()
             Text("\(solver.params.nx)x\(solver.params.ny), \(solver.useEnthalpyMethod ? "square" : "st= \(solver.stretch_x, specifier: "%.1f")x\(solver.stretch_y, specifier: "%.1f")").")
             if solver.params.useWind {
@@ -66,27 +68,32 @@ extension Visualizator {
     /// Числа подобия
     private var numbers: some View {
         HStack {
-            let inf = solver.allowMelt ? "front" : "cold"
-            let q_hot = solver.q_hotWall.last ?? 0
-            let q_cold = solver.q_coldWall.last ?? 0
-            let Nu_hot = solver.Nu(q: q_hot, T: solver.averageTempHotwall)
-            let Nu_cold = solver.Nu(q: q_cold, T: solver.T_melt)
-
             Text("Numbers.").bold().font(.body)
-            Text("Ra: gβΔT·W³/(να)").bold()
+                        
+            // Всплывающее окно-инфо по формулам и обозначениям
+            Button { withAnimation(.easeInOut(duration: 0.5)) {notationMark.toggle()}
+            } label: {
+                Image(systemName:  "questionmark.square")
+            }.keyboardShortcut("/", modifiers: [.option])
+            
+            Text("Ra:").bold()
             Text("\(solver.Ra, specifier: "%.3e"),")
-            Text("Re: 𝐕ᵐW/ν \(solver.Re, specifier: "%.3e"),")
-            Text("Pr: ν/α \(solver.Pr, specifier: "%.2f"),")
+            Text("Re: \(solver.Re, specifier: "%.3e"),")
+            Text("Pr: \(solver.Pr, specifier: "%.2f"),")
             if solver.allowMelt {
-                Text("Ste: CpΔT/Lʰ \(solver.Ste, specifier: "%.2f"),")
-                Text("Fo: αt/W² \(solver.Fo, specifier: "%.2f"),")
+                Text("Ste: \(solver.Ste, specifier: "%.2f"),")
+                Text("Fo: \(solver.Fo, specifier: "%.2f"),")
             }
-            Text("Nu: q・W/(λ・ΔT)").bold()
-            Text("hot \(Nu_hot, specifier: "%.3f")")
-            Text("\(inf) \(Nu_cold, specifier: "%.3f").")
-            Text("Q:").bold()
-            Text("hot \(solver.q_hotWall.last ?? 0, specifier: "%.0f")")
-            Text("\(inf) \(solver.q_coldWall.last ?? 0, specifier: "%.0f")")
+            Text("Nu_int:").bold()
+            Text("\(solver.Nu_int, specifier: "%.2f").")
+            Text("Nu_q:").bold()
+            Text("\(solver.Nu_q, specifier: "%.2f").")
+            Text("q̄:").bold()
+            Text("\(solver.q_bar_step, specifier: "%.2f")[W/m²],")
+            Text("q̄':").bold()
+            Text("\(solver.q_double, specifier: "%.0f")[W/m²],")
+            Text("δ̄'=W̄':").bold()
+            Text("\(solver.delta_bar*1000, specifier: "%.1f")[mm]")
         }
     }
     
@@ -110,7 +117,7 @@ extension Visualizator {
             Text("λ \(solver.lambda, specifier: "%.2f")[W/(m·K)],")
             Text("ρ \(solver.rho, specifier: "%.2f")[kg/m³],")
             if solver.allowMelt {
-                Text("Lʰ \(solver.latentHeat, specifier: "%.2e")[W·s/kg].")
+                Text("Lₕ \(solver.latentHeat, specifier: "%.2e")[W·s/kg].")
             }
         }
     }
@@ -118,7 +125,7 @@ extension Visualizator {
     /// Параметры процесса плавления
     private var meltInfo: some View {
         HStack {
-            if solver.latentHeat < 1e6 {
+            if solver.latentHeat < 1e6 /*&& solver.step > 0*/ {
                 Text("Melting. ").bold().font(.body)
                 if isSolving || history.frames.isEmpty {
                     // Режим решения: используем текущие данные
@@ -133,10 +140,9 @@ extension Visualizator {
                     let rx = historyFrame.rx
                     let rx_avg = historyFrame.rx_avg
                     let (avg, min, max) = solver.liquidWidth(liquidFraction, rx, rx_avg)
-                    let initialWidth = solver.params.initMeltWidth
-                    let meltingTime = solver.meltingTime(from: avg * initialWidth)
+                    let meltingTime = historyFrame.t_melt_phys
                     let initTime = solver.initialTime
-                    let fullTime = meltingTime > initTime ? meltingTime : initTime
+                    let fullTime =  meltingTime + initTime
                     let dTime = historyFrame.dTime
                     displayParams(initTime, fullTime, dTime, avg, min, max, historyFrame.V_melt_avg)
                 }
@@ -145,34 +151,39 @@ extension Visualizator {
     }
 
     /// Отображение параметров плавления
-    private func displayParams(_ initTime: Double,_ fullTime: Double, _ dTime: Double, _ avg: Double, _ min: Double, _ max: Double, _ widthChange: Double) -> some View {
+    private func displayParams(_ initTime: Double,_ fullTime: Double, _ dTime: Double, _ avg: Double, _ min: Double, _ max: Double, _ V_front: Double) -> some View {
         HStack {
+            let ALE = !solver.useEnthalpyMethod
+            let delta = ALE ? "δ₀" : "W₀"
             let dimW = realSize ? "[mm]" : ""
-            let width = realSize ? "W" : "W/W₀"
+            let width = ALE
+            ? (realSize ? "δ̄" : "δ̄/δ₀")
+            : (realSize ? "W̄" : "W̄/W₀")
             let dimH = realSize ? "[mm/h]" : "[%/h]"
             let form = realSize ? "%.0f" : "%.2f"
             let initW = solver.initMeltWidth * 1000
             let widthAvg = realSize ? initW * avg : avg
             let minW = realSize ? initW * min : min
             let maxW = realSize ? initW * max : max
-            let widthC = realSize ? initW * widthChange : widthChange
-            let scale: Double = realSize ? 1 : 100
+            let frontVel = 3600 * (realSize ? initW * V_front : V_front * 100)
+//            let esti = solver.meltingTime(from: solver.initMeltWidth * avg)
             
             Button {realSize.toggle()}
             label: {Text("Width:").bold().underline(false)}
                 .keyboardShortcut("f", modifiers: [])
 
-            Text("W₀ \(initW, specifier: "%.0f")mm,")
+            Text("\(delta) \(initW, specifier: "%.0f")mm,")
             Text("\(width) \(widthAvg, specifier: form)")
             Text("(min \(minW, specifier: form),")
             Text("max \(maxW, specifier: form))\(dimW);")
             Text("rise:").bold()
-            Text("\(widthC*3600*scale, specifier: "%.2f")\(dimH).")
+            Text("\(frontVel, specifier: "%.2f")\(dimH).")
             Text("Time:").bold()
             Text("init \(formattedTime(initTime)),")
             Text("full \(formattedTime(fullTime)),")
-            Text("pure \(formattedTime(fullTime-initTime)),")
-            Text("step \(formattedTime(dTime)).")
+            Text("pure \(formattedTime(fullTime-initTime)).")
+//            Text("Approx full \(formattedTime(esti)).")
+            Text("step \(dTime, specifier: "%.2f")s.")
         }
     }
     

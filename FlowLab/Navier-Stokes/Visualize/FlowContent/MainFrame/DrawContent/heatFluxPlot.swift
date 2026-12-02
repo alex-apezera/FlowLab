@@ -26,10 +26,10 @@ extension Visualizator {
 
                 HStack {
                     let frameHeight: CGFloat = iPadDevice ? geometry.size.height*0.85: geometry.size.height*0.75
-                    plotForHeat(heatFluxW, heatFluxE, time, timeFirst, xTitle: "time", yTitle:  "q = λ・dT/dx [W/m²]", yTitleNu: "Nu = q・W/(λ・ΔT)", frameHeight)
+                    plotForHeat(heatFluxW, heatFluxE, time, timeFirst, xTitle: "time", yTitle:  "q̄ = λ・dT/dx [W/m²]", yTitleNu: "Nu = q̄・H/(λ・ΔT)", frameHeight)
                 }
                 .font(iPadDevice ? .caption : .footnote)
-                .padding(.bottom, 10)
+                .padding(.bottom, 20)
             }
             .scaledToFill()
             .padding(.horizontal)

@@ -11,11 +11,12 @@ import SwiftUI
 /// Кадр  истории только для текущего сеанса (в файл не сохраняется)
 struct HistoryFrame: Identifiable {
     let id = UUID()
-    let t: Double
-    let dt: Double, dTime: Double
+    let t, t_melt_phys: Double
+    let q_sum, W_sum, Nu_sum: Double
+    let dt, dTime: Double
     let step: Int
     let rx: [Double]
-    let rx_avg: Double, rx_avg_old: Double
+    let rx_avg, rx_avg_old: Double
     let V_melt_avg: Double
     let gravityAngle: Double
     let temperature: [Double]
@@ -24,8 +25,7 @@ struct HistoryFrame: Identifiable {
     let pressure: [Double]
     let liquidFraction: [Double]
     let isStone: [UInt8]
-    let heatFluxE: [Double]
-    let heatFluxW: [Double]
+    let q_coldWall, q_hotWall: [Double]
     let timePoints: [Double]
     let temperatureHotWall: [Double]
     let temperatureVolume: [Double]

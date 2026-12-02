@@ -19,14 +19,14 @@ extension Visualizator {
                         Image(systemName: isPlayingHistory ? "pause.fill" : "play.fill")
                     }.keyboardShortcut(" ", modifiers: [])
  
-                    Text("Velocity:")
+                    Text("Scrolling rate:")
                     Slider(value: $historyPlaybackSpeed, in: 1...15, step: 1) {
-                        Text("Velocity")
+                        Text("Rate")
                     } minimumValueLabel: {
                         Text("1x")
                     } maximumValueLabel: {
                         Text("15x")
-                    }.frame(width: 250)
+                    }.frame(width: 230)
                     
                     Text("\(historyPlaybackSpeed, specifier: "%.0f")x")
                         .frame(width: 40)

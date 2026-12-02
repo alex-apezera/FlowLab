@@ -32,7 +32,20 @@ final class NavierStokesSolver: ObservableObject {
     /// Шаги по y; dy[j] = y[j+1] - y[j]
     @Published var dy: [Double] = []
     
+    // Время
+    
+    ///  время, соответсвующее приращению dt [s]
+    @Published var t: Double = 0.0
+    /// начальный шаг по времени [s]
+    @Published var dt: Double = 0.001
+    /// итерация (шаг) по решению всех уравнений
+    @Published var step: Int = 0
+
+    
     // Поля переменных (ALE + EPM)
+    
+    /// установить  градиент Т для начала расчетов
+    @Published var useInitialGradientT = true
     
     /// горизонтальная скорость [m/s]
     @Published var u: [Double] = []
@@ -42,46 +55,73 @@ final class NavierStokesSolver: ObservableObject {
     @Published var p: [Double] = []
     /// температура [ºC]
     @Published var T: [Double] = []
+    /// функция тока ψ, ω
+    @Published var psi: [Double] = []
+    
+    // Переключатели и переменные для метода EPM
+    
     /// доля жидкой фазы 0÷1
     @Published var liquidFraction: [Double] = []
     /// 0 - любое тело, 1 - только "камень"
     @Published var isStone: [UInt8] = []
     /// маска твердого тела
     @Published var solidMask: [UInt8] = []
-    /// функция тока ψ, ω
-    @Published var psi: [Double] = []
+    /// запрет плавления (камень)
+    @Published var makeSolid = false
+    /// режим "заморозки" скоростей
+    @Published var isFrozen: Bool = false
+    ///  начальный перегрев твердого тела (камня) ΔT над T cold
+    @Published var dT_stone: Double = 0.0
     
     // Фазовый переход  -> frontState, addToStatistics, coldWallState
     
     /// толщина расплава по высоте  ( ALE )
     @Published var rx: [Double] = []
-    /// относительный объём расплава W/W₀
+    /// относительный объём расплава W̄/W₀
     @Published var rx_avg: Double = 1.0
-    /// W/W₀ на предыдущем шаге
+    /// W̄/W₀ на предыдущем шаге
     @Published var rx_avg_old: Double = 1.0
     /// продвижение фронта (ALE) [m/s]
     @Published var V_melt: [Double] = []
     /// приращение  объёма [1/s]
     @Published var V_melt_avg: Double = 0
     
-    // Время
+    // Интегральные характеристики плавления
+    // здесь (в комментах) dt = dTime, t = time или t_melt_phys
     
-    ///  время, соответсвующее приращению dt [s]
-    @Published var t: Double = 0.0
-    /// начальный шаг по времени [s]
-    @Published var dt: Double = 0.001
-    /// итерация (шаг) по решению всех уравнений
-    @Published var step: Int = 0
-        
-    // Массивы для отслеживания параметров решения
+    /// Суммарное (чистое - pure) время плавления
+    @Published var t_melt_phys: Double = 0
+    /// ∫ q̄ dt,  [J/m²], суммарное тепло
+    @Published var q_sum: Double = 0
+    /// ∫ W̄ dt,  [m•s], интегральный накопитеть W̄ толщины расплава
+    /// delta sum
+    @Published var W_sum: Double = 0
+    /// ∫ N̄u dt,  [s], интегральный накопитеть мгновенного числа N̄u
+    @Published var Nu_sum: Double = 0
+    ///
+    /// q̄, [W/m²],  мгновенный тепловой поток на шаге
+    @Published var q_bar_step = 0.0
+    /// q̄", [W/m²],  средний во времени тепловой поток =  (∫ q̄ dt)/t
+    @Published var q_double = 0.0
+    /// Nu int - интегральное среднее Nu = (∫ N̄u dt)/t
+    @Published var  Nu_int = 0.0
+    /// Nu q - Nu по средним тепловому потоку и толщине (опционально)
+    @Published var  Nu_q = 0.0
+
+    /// δ̄, W̄ [m], мгновенная средняя толщина расплава = meltWidth
+    /// delta i = meltWidth
+    /// δ̄", W̄" [m], накопленная  толщина расплава = (∫ W̄ dt)/t
+    @Published var delta_bar = 0.0
     
-    /// <q>  на горячей стенке
+    // Массивы для отслеживания параметров решения на каждом шаге
+    
+    /// q̄  на горячей стенке
     @Published var q_hotWall: [Double] = []
-    /// <q>  на холодной стенке
+    /// q̄  на холодной стенке
     @Published var q_coldWall: [Double] = []
-    /// <Δq/q> на стенках от step
+    /// Δq̄/q̄ на стенках
     @Published var q_residual: [Double] = []
-    /// maxVelocity(step)
+    /// Упрощенная максимальная скорость
     @Published var maxVelocity: [Double] = []
     /// зависимость dt от step
     @Published var deltaTime: [Double] = []
@@ -89,18 +129,20 @@ final class NavierStokesSolver: ObservableObject {
     @Published var timeStep: [Double] = []
     /// число Куранта от step
     @Published var stabilityParams: [Double] = []
-    /// невязка p от step
+    /// невязка p (дивергенция) от step
     @Published var pressureResiduals: [Double] = []
-    /// <Т_hot(step)>
+    /// Т̄ hot(step) - средняя температура на горячей стенке
     @Published var T_avg_hotWall: [Double] = []
-    /// <Т_vol(step)>
+    /// Мгновеное  Nu, нормированное по средней толщине расплава
+    @Published var Nu_avg: [Double] = []
+    /// Т̄ vol(step) - среднеобъемная температура жидкости на каждом шаге
     @Published var T_avg_volume: [Double] = []
-    ///точки добавления в историю
+    /// ВременнЫе точки добавления в историю
     @Published var timePoints: [Double] = []
     
     // Свойства для отслеживания сходимости и решения
     
-    /// допустимая погрешность
+    /// допустимая погрешность для давления
     @Published var maxPressureResidual = 0.0
     ///  лимит итераций для давления
     @Published var maxIterations = 250
@@ -110,7 +152,7 @@ final class NavierStokesSolver: ObservableObject {
     @Published var iterations = 0
     /// средне-объёмная температура расплава [ºC]
     @Published var avgTemp = 0.0
-    /// вычислять avgTemp?
+    /// вычислять avgTemp? (экономия времени)
     @Published var showAvgTemp = true
     /// погрешность при вычислении ω
     @Published var tolerancePsi = 1e-6
@@ -126,18 +168,8 @@ final class NavierStokesSolver: ObservableObject {
     /// переключатель схемы
     @Published var useHybridScheme = false
 
-    // Переключатели и переменные для метода EPM
-    
-    /// установить  градиент Т для начала расчетов
-    @Published var useInitialGradientT = true
-    /// запрет плавления (камень)
-    @Published var makeSolid = false
-    /// режим "заморозки" скоростей
-    @Published var isFrozen: Bool = false
-    ///  начальный перегрев твердого тела (камня) ΔT над T cold
-    @Published var dT_stone: Double = 0.0
-
     // Параметры активного объекта (тело твердой фазы, EPM)
+    // для редактирования тела твердой фазы
     
     @Published var activeObjectPos = CGPoint(x: 20, y: 20)
     @Published var activeObjectSize = CGSize(width: 10, height: 10)
@@ -145,8 +177,6 @@ final class NavierStokesSolver: ObservableObject {
     
     // Новые вычисляемые диагностические параметры (EPM)
     
-    /// тепловой поток на плавление [W/m²]
-    var qMelt: Double = 0.0
     /// адаптивный шаг при плавлении [s]
     var adaptiveDtMelt = 0.001
     /// адаптивный шаг (предварительная оценка) [s]
@@ -166,7 +196,7 @@ final class NavierStokesSolver: ObservableObject {
     @Published var workerCount = ProcessInfo.processInfo.activeProcessorCount
     
     /// малая константа для предотвращения деления на ноль
-    let tiny = 1e-16
+    let tiny = 1e-12
     
     /// активность системы
     @Published var simulationActivity: NSObjectProtocol?

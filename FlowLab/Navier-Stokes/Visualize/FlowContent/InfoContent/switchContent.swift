@@ -10,20 +10,21 @@ import SwiftUI
 extension Visualizator {
     
     /// Управление просмотром результатов решения
-    @ViewBuilder var switchContent: some View {
+    var switchContent: some View {
         let step: CGFloat = 0.1
         let minimumScale: CGFloat = 0.5
         let maximumScale: CGFloat = 2.0
         
-        ScrollView(.horizontal, showsIndicators: false) {
+        return ScrollView(.horizontal, showsIndicators: false) {
             HStack {
                 
-                // Переключение объекта наблюдения
+                // Всплывающее окно-инфо по горячим клавишам
                 Button { withAnimation(.easeInOut(duration: 0.5)) {shortKeys.toggle()}
                 } label: {
                     Image(systemName:  "questionmark.square")
                 }.keyboardShortcut("/", modifiers: [.shift])
                 
+                // Переключение объекта наблюдения
                 Picker("Switcher", selection: $selectedVisualization) {
                     ForEach(0..<visualizationOptions.count, id: \.self) { index in
                         Text(visualizationOptions[index]).tag(index)
@@ -37,7 +38,7 @@ extension Visualizator {
                 /// процесс плавления
                 Toggle(solver.params.allowMelt ? "𝗆❄️" : "𝗆💧", isOn: $solver.params.allowMelt).clipMode()
                     .keyboardShortcut("m", modifiers: [])
-                    .help("Allow melting")
+                    .help("Start melting")
                 
                 /// линия фронта плавления на тепловых картах
                 Toggle("🌗", isOn: $showFrontLine).clipMode()
@@ -67,7 +68,7 @@ extension Visualizator {
                         arrowDensity  -= 1
                     }
                 }
-                .help("Set the velocity arrow density")
+                .help("Arrows density of the velocity")
                 .clipMode(150)
                 
                 // Масштаб стрелок для скоростей
@@ -79,7 +80,7 @@ extension Visualizator {
                     }
                 }
                 .keyboardShortcut("6", modifiers: [.option])
-                .help("Set the velocity arrow density")
+                .help("Arrows scale of the velocity")
                 .clipMode(170)
                 
                 // Масштаб тепловой карты
@@ -102,14 +103,6 @@ extension Visualizator {
                 }
                 .keyboardShortcut(.escape, modifiers: [])
                 .help("Reset transformations")
-            }
-        }
-        // Управление запуском/остановкой процесса плавления
-        .onChange(of: solver.step) { _, newValue in
-            if newValue > solver.params.startMeltingStep {
-                solver.params.allowMelt = true
-            } else {
-                solver.params.allowMelt = false
             }
         }
         .onChange(of: solver.params.allowMelt) { _, newValue in

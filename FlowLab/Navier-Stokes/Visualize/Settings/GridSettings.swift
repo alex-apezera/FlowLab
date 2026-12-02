@@ -19,9 +19,13 @@ struct GridSettings: View {
     @State private var lenghtX: Double = 1
     @State private var lenghtY: Double = 1
     @State private var initMeltWidth: Double = 0.15
-        
+    @State private var rangeX: Double = 1
+    @State private var width: String = ""
+    let thickness = "W₀ (δ₀) - initial melt thickness [mm]:"
+    
     var body: some View {
         let settingsNotActive: Bool = solver.step > 0
+        let mode = solver.allowMelt && !solver.useEnthalpyMethod
         NavigationView {
             Form {
                 Section(header: Text("Geometry")) {
@@ -32,12 +36,19 @@ struct GridSettings: View {
                             EditValue(text: "Width stretch", value: $stretchX)
                             EditValue(text: "Height stretch", value: $stretchY)
                         }
-                        EditValue(text: "Width [m]", value: $lenghtX)
+                        EditValue(text: mode ? thickness : "Width [mm]", value: $lenghtX)
                         if solver.params.useEnthalpyMethod {
-                            EditValue(text: "Initial melt thickness 0.1 ÷ 1:", value: $initMeltWidth)
+                            EditValue(text: thickness, value: $initMeltWidth)
+                        } else if solver.allowMelt {
+                            EditValue(text: "Range for melt domain width: \(width)", value: $rangeX)
+
                         }
-                        EditValue(text: "Height [m]", value: $lenghtY)
+                        EditValue(text: "Height [mm]", value: $lenghtY)
                     }
+                    .onAppear { width = String(format: "%.0fmm", Double(rangeX * lenghtX)) }
+                    .onChange(of: rangeX) { width = String(format: "%.0fmm", Double(rangeX * lenghtX)) }
+                    .onChange(of: lenghtX) { width = String(format: "%.0fmm", Double(rangeX * lenghtX)) }
+        
                     .foregroundStyle(settingsNotActive ? .tertiary : .primary)
                     .disabled(settingsNotActive)
                     .padding()
@@ -57,9 +68,10 @@ struct GridSettings: View {
         nodesY = solver.params.ny
         stretchX = solver.params.stretch_x
         stretchY = solver.params.stretch_y
-        lenghtX = solver.params.Lx
-        lenghtY = solver.params.Ly
-        initMeltWidth = solver.params.initMeltWidth
+        lenghtX = solver.params.Lx * 1000
+        lenghtY = solver.params.Ly * 1000
+        initMeltWidth = solver.params.initMeltWidth * 1000
+        rangeX = solver.params.Rx
     }
     
     private func saveSettings() {
@@ -68,12 +80,14 @@ struct GridSettings: View {
         solver.params.ny = nodesY
         solver.params.stretch_x = stretchX
         solver.params.stretch_y = stretchY
-        solver.params.Lx = lenghtX
-        solver.params.Ly = lenghtY
+        solver.params.Lx = lenghtX / 1000
+        solver.params.Ly = lenghtY / 1000
         if initMeltWidth > lenghtX {
             initMeltWidth = lenghtX
         }
-        solver.params.initMeltWidth = initMeltWidth
+        solver.params.initMeltWidth = initMeltWidth / 1000
+        solver.params.Rx = rangeX
+
     }
 }
 

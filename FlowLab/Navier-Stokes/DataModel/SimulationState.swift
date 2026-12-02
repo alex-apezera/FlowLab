@@ -7,10 +7,11 @@
 
 //MARK: - State data model for a simulation
 
-/// Состояние решения для сохранения в файл Истории
+/// Состояние решения для сохранения одного кадра  в файл Истории
 struct SimulationState: Codable, Sendable {
-    var t: Double = 0.0
-    var dt: Double = 0.001, dTime: Double = 0.0
+    var t: Double = 0.0, t_melt_phys = 0.0
+    var q_sum = 0.0, W_sum = 0.0, Nu_sum = 1.0
+    var dt: Double = 0.001, dTime: Double = 0.001
     var step: Int = 0
     var rx: [Double] = []
     var rx_avg: Double = 1.0, rx_avg_old: Double = 1.0
@@ -22,8 +23,8 @@ struct SimulationState: Codable, Sendable {
     var pressure: [Double] = []
     var liquidFraction: [Double] = []
     var isStone: [UInt8] = []
-    var heatFluxE: [Double] = []
-    var heatFluxW: [Double] = []
+    var q_coldWall: [Double] = []
+    var q_hotWall: [Double] = []
     var timePoints: [Double] = []
     var temperatureHotWall: [Double] = []
     var temperatureVolume: [Double] = []

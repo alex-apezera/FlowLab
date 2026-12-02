@@ -42,7 +42,8 @@ struct ShortKeysView: View {
                 }
                 // Действия в строке-переключателе объекта
                 Section(header: Text("Switching raw")) {
-                    Text("?: Shortkeys info")
+                    Text("? (⇧ + /): Shortkeys info")
+                    Text("⌥ + /: Notation info")
                     Text("1..7: Selection of the object")
                     Text("m: Activate/deactivate melting process")
                     Text("⌥ + 1..4: Selection toggles")
@@ -58,6 +59,7 @@ struct ShortKeysView: View {
                     Text("p: Pressure iterations increase/reduce")
                     Text(">: Toggle plots group")
                     Text(".space: Play/Pause History frames")
+                    Text("⌥ + N: Toggle N̄u ↔︎ T̄   hot")
                 }
             }
             .navigationModifier("Shortkeys info")

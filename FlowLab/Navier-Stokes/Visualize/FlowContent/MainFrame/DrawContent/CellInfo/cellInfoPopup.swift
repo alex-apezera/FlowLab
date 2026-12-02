@@ -12,7 +12,7 @@ extension Visualizator {
     /// Всплывающее окно с иинформацией об узле с переменными поля
     func cellInfoPopup(_ info: CellInfo) -> some View {
         VStack(alignment: .leading, spacing: 4) {
-            // Заголовок с индексами
+            // Заголовок с индексами и координатами
             Text("Узел: [\(info.xIndex), \(info.yIndex)]")
                 .font(.caption.bold())
                 .foregroundColor(.secondary)
@@ -21,6 +21,8 @@ extension Visualizator {
             
             // Данные (используем VStack для надежности типов)
             VStack(alignment: .leading, spacing: 2) {
+                Text("x: \(info.x*1000, specifier: "%.0f") mm")
+                Text("y: \(info.y*1000, specifier: "%.0f") mm")
                 Text("T: \(info.T, specifier: "%.2f") ºC")
                 Text("P: \(info.p, specifier: "%.4f") Pa")
                 Text("U: \(info.u*1000, specifier: "%.4f") mm/s")

@@ -14,8 +14,15 @@ extension NavierStokesSolver {
     var Ly: Double {params.Ly} /// высота области [m]
     var nx: Int {params.nx} ///  узлов сетки по ширине
     var ny: Int {params.ny} ///  узлов сетки по высоте
-    var Rx: Double {params.Rx}  /// ограничение по ширине расплава ( > 1 )
-    var L: Double { meltWidth }/// объём (или толщина)  расплава V, [m]
+    var Rx: Double {params.Rx}  /// максимальная ширина расплава ( > 1 )
+
+    /// Средняя толщина (линейный объем) расплава [m]
+    ///
+    /// В формулах также может обозначаться как - W̄ и δ̄
+    var L: Double { meltWidth }
+    
+    /// Характерный рамер (равный высоте области) [m]
+    var H: Double {params.Ly}
     
     // Коэффициенты растяжения сетки к центру области (от 0 до 10)
     var stretch_x: Double {params.stretch_x} ///  = 0 для равномерной сетки
@@ -30,18 +37,13 @@ extension NavierStokesSolver {
         params.gravityRotationVelocity / 86400 : ///[º/day]
         params.gravityRotationVelocity / 60 }  ///[º/min]
     
-    // Температурные (T, [ºC]) параметры -> params
+    // Температурные параметры -> params
     
     /// Способ нагрева горячей стенки -> T=const  или  q=const
     var heatingType: HeatingType {params.heatingType}
 
     /// Величина нагрева горячей стенки, [K] or [W/m²]
     var heatingValue: Double {params.heatingValue}
-    
-    // Опорная T, [ºC] равна T холодной стенки (T_cold) или T плавления (T_melt), при которой задаются постоянные свойства веществ в FluidProperties
-
-    /// Референсная T, [ºC],  при которой вычисляются свойства веществ в информационных целях
-    var T_ref: Double { T_melt + 0.5 * deltaT }
     
     /// Разница температур в зависимости от способа нагрева
     @inline(__always) var deltaT: Double { switch heatingType {
@@ -62,8 +64,13 @@ extension NavierStokesSolver {
     @inline(__always) var T_cold: Double { useEnthalpyMethod ?
         (allowMelt ? T_melt - dTm : T_melt) : T_melt }
     
+    // Опорная T, [ºC] равна T холодной стенки (T_cold) или T плавления (T_melt), при которой задаются постоянные свойства веществ в FluidProperties
+
+    /// Референсная T, [ºC],  при которой вычисляются свойства веществ в информационных целях
+    var T_ref: Double { T_melt + 0.5 * deltaT }
+    
     /// Максимальная  температура [ºC]
-    var T_max: Double { T_cold + deltaT }
+    var T_max: Double { T_melt + deltaT }
  
     // Управление решением (переключатели) ->  см. params
     
@@ -81,32 +88,42 @@ extension NavierStokesSolver {
     var allowMelt: Bool {params.allowMelt}
 
     /// Интервал плавления (T melt - T cold [K])
-    var dTm: Double {params.dTm} ///
-    ///  Начальная толщина расплава [m]
+    var dTm: Double {params.dTm}
+    ///  Начальная толщина расплава δ₀, W₀ [m]
     var initMeltWidth: Double { params.initMeltWidth }
  
-    /// Время плавления по физике, расчитываемое по заданной толщине расплава [s]
-    @inline(__always)
-    func meltingTime(from meltWidth: Double) -> Double {
-        rho * latentHeat * meltWidth * meltWidth / (lambda * deltaT) }
-    /// Полное физическое время плавления, расчитываемое по объёму расплава [s]
-    var fullMeltingTime: Double { meltingTime(from: meltWidth) }
-    /// Начальное физическое время, вычисляется по начальному объёму (толщине) расплава [s]
-    var initialTime: Double {meltingTime(from: initMeltWidth)}
-    /// Чистое время плавления (по физике, то есть полное время минус начальное)[s]
-    var time: Double {
-        allowMelt ? fullMeltingTime - initialTime : t}
- 
-    /// Шаг плавления по физике на основе разницы объёмов расплава
+    /// Оценочное время плавления  для заданной толщины расплава w, [s].
+    /// Опирается на средний по времени поток на стенке.
+//    func meltingTime(from w: Double) -> Double {
+//        guard w > 0 else { return 0 }
+//        let q = max(q_bar_step, tiny) // [W/m²]
+//        return rho * latentHeat * w / q //  t = ρL·w/q̄ [s]
+//    }
+
+    /// Полное физическое время плавления
+    var fullMeltingTime: Double { t_melt_phys + initialTime }
+
+    /// Начальное время — по начальной толщине расплава
+    var initialTime: Double {
+        let w0 = initMeltWidth
+        let q0 = lambda(T_melt) * deltaT / w0
+        return rho * latentHeat * w0 / q0
+    }
+        
+    /// Чистое (pure) время плавления
+    var time: Double { allowMelt ? t_melt_phys : t }
+
+    /// Шаг плавления по физике — из теплового потока на горячей стенке
     @inline(__always)
     var dTime: Double {
-        let prevMeltingTime = meltingTime(from: initMeltWidth * rx_avg_old)
-        let timeStep = fullMeltingTime - prevMeltingTime
-        return timeStep > 0 ? timeStep : dt
+        let dw = meltWidth - initMeltWidth * rx_avg_old
+        let q = step == 0 ? lambda(T_melt) * deltaT / meltWidth : q_bar_step
+        let dt_phys = rho * latentHeat * dw / q
+        return dt_phys > 0  ? dt_phys : dt
     }
-    /// Текущая толщина расплава (он же "линейный" объём) [m]
+    /// Текущая толщина расплава (W̄, δ̄) [m]
     var meltWidth: Double {initMeltWidth * rx_avg}
-
+    
     /// Масштабирование шага по времени при фазовом переходе -> params
     var timeScale: Double { allowMelt ? params.timeScale : 1.0 }
     

@@ -25,13 +25,13 @@ extension Visualizator {
             let s_rightWall = solver.allowMelt ? "Melt front" : "Cold wall"
             let q_hot = values.last ?? 0
             let T_hot = solver.T_cold + solver.deltaT
-            let L = solver.L
+            let H = solver.H
             let deltaT = solver.deltaT
-            let Nu_hot = q_hot * L / solver.lambda(T_hot) / deltaT
+            let Nu_hot = q_hot * H / solver.lambda(T_hot) / deltaT
             let q_cold = values1.last ?? 0
             let T_cold = solver.T_cold
-            let Nu_cold = q_cold * L / solver.lambda(T_cold) / deltaT
-            let lambda = solver.lambda(0.5 * (T_cold + T_hot))
+            let Nu_cold = q_cold * H / solver.lambda(T_cold) / deltaT
+            let lambda = solver.lambda(solver.T_ref)
 
             //Заголовок
             VStack {
@@ -79,7 +79,7 @@ extension Visualizator {
                 ForEach(0...hLines, id: \.self) { i in
                     let yValue = minValue + range * Double(i)/Double(hLines)
                     let yPos = height * (1 - CGFloat(i)/CGFloat(hLines))
-                    let yValueNu = yValue * L / lambda / deltaT
+                    let yValueNu = yValue * H / lambda / deltaT
                     
                     // Горизонтальные линии
                     Path { path in

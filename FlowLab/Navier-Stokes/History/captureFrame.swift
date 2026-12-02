@@ -11,7 +11,8 @@ extension NavierStokesSolver {
     /// Функция  накопления кадров текущего сеанса
     func captureFrame() -> HistoryFrame {
         return HistoryFrame(
-            t: t,
+            t: t, t_melt_phys: time,
+            q_sum: q_sum, W_sum: W_sum, Nu_sum: Nu_sum,
             dt: dt, dTime: dTime,
             step: step,
             rx: rx,
@@ -24,8 +25,7 @@ extension NavierStokesSolver {
             pressure: p,
             liquidFraction: liquidFraction,
             isStone: isStone,
-            heatFluxE: q_coldWall,
-            heatFluxW: q_hotWall,
+            q_coldWall: q_coldWall, q_hotWall: q_hotWall,
             timePoints: timePoints,
             temperatureHotWall: T_avg_hotWall,
             temperatureVolume: T_avg_volume,

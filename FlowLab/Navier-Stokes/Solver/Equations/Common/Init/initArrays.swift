@@ -30,7 +30,7 @@ extension NavierStokesSolver {
         q_coldWall = []; q_hotWall = []; deltaTime = []; timeStep = []
         pressureResiduals = []; stabilityParams = []; maxVelocity = []
         q_residual = []; T_avg_hotWall = []; T_avg_volume = []
-        timePoints = []
+        timePoints = []; Nu_avg = []
         
     }
     

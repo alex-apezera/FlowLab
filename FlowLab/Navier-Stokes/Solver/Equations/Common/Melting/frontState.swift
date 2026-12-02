@@ -58,7 +58,7 @@ extension NavierStokesSolver {
         /// Шаг плавления не должен позволять фронту пройти более 0.5 ячейки
         adaptiveDt = V_melt_avg > 1e-8 ? 0.5 * dx / V_melt_avg : 100.0
         /// adaptiveDtMelt используется в updatePhase()
-        adaptiveDtMelt = min(adaptiveDt * timeScale, 600.0)/// ограничение сверху
+        adaptiveDtMelt = min(adaptiveDt * timeScale, 200.0)/// ограничение сверху
             
         // Конвективный приток/отток тепла
         q_conv = averageConvHeatFlux(T, u, v, x, y, 1.0, 1.0)
@@ -67,15 +67,18 @@ extension NavierStokesSolver {
         let qAvg_hot = abs(totalQ_hot) / Double(counterY) + q_conv
         let qAvg_cold = abs(totalQ_cold) / Double(counterY)
  
-        /// Получение  теплового потока на фронте плавления из формулы Стефана [W/m²]
-        let q_front = max(0, V_melt_avg * meltCoef)
-                
+        /// Получение  теплового потока на фронте плавления  [W/m²]
+        let q_front = max(0, V_melt_avg * meltCoef) + tiny
+                        
         //  Тепловые потоки на левой и правой границе [W/m²]
         heatFluxW = qAvg_hot
         heatFluxE = allowMelt ? q_front + qAvg_cold : qAvg_cold
                         
         // КПД плавления <qCold>/<qHot> [%]
         heatDiff = updateHeatDiff(heatFluxW, heatFluxE)
+            
+        // Обрезка для целей читабельности heatFluxW на графике
+        if heatFluxE > qAvg_hot * 2 { heatFluxE = qAvg_hot * 2}
         
     }
     }}}}}}///ptr

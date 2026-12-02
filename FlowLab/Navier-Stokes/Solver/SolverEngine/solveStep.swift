@@ -8,7 +8,7 @@
 
 import Foundation
 extension NavierStokesSolver {
-    
+        
     /// РЕШЕНИЕ: попытка шага решения уравнений
     func solveStep() async -> Bool {
         
@@ -58,17 +58,27 @@ extension NavierStokesSolver {
         
         // Сбор статистики
         addToStatistics(heatFluxW, heatFluxE, heatDiff, currentMaxV, currentCourant)
-        
-        // Баланс энергии
-//        calculateEnergyBalance() /// запускается из MewScheme
-        
-        await MainActor.run { /// переход к следующему шагу расчетов
-            t += dt; params.timeStep = dt;
-            state.t = t; step += 1; state.step = step
-        }
+                
+        await MainActor.run { updateStepParameters() }
         return true
     }
+    
+    /// Обновление параметров на шаге моделирования
+    fileprivate func updateStepParameters() {
+        // Переход к следующему шагу расчетов
+        t += dt; params.timeStep = dt; state.t_melt_phys = time
+        state.t = t; step += 1; state.step = step
+        
+        // ВКЛ/ВЫКЛ режима плавления
+        if step >= params.startMeltingStep && !(latentHeat >= 1e6 ) {
+            params.allowMelt = true
+            params.startMeltingStep = 0
+        } else {
+            params.allowMelt = false
+        }
+    }
 
+    /// ОШИБКА: расходимость
     enum SolverError: Error {
         case divergenceDetected    /// Обнаружена расходимость (NaN или Inf)
         case pressureNotConverged  /// Метод давления не сошелся

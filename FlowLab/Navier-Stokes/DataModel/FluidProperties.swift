@@ -9,19 +9,44 @@
 import SwiftUI
 
 struct FluidProperties: Codable, Sendable {
-    // Набор свойств для произвольного вещества (= eicosane)
-    var name: String = "Custom" /// название вщества/жидкости
-    var density: Double = 780 /// ρ₀, опорная плотность [kg/m³]
-    var viscosity: Double = 2.85e-5 /// ν, кинематическая вязкость  [m²/s]
-    var thermalDiffusivity: Double = 1.12e-7 /// α, температуропроводность  [m²/s]
-    var thermalConductivity: Double = 0.15 /// λ, теплопроводность [W/m·K]
-    var specificHeat: Double = 2300 /// Cp, изобарная теплоемкость [W·s/kg·K]
-    var expansionCoefficient: Double = 0.00085 /// β, объёмное расширение [K⁻¹]
-    var T_melt: Double = 36 /// T₀, температура плавления [℃]
-    var latentHeat: Double = 247_000 /// Lh,  теплота плавления [W·s/kg] ([J/kg])
-    var rho_solid: Double = 820.0 /// ρ₁,  плотность тв.фазы [kg/m³]
-    var lambda_solid: Double = 0.425 /// λ₁, теплопроводность тв.фазы [W/m·K]
-    var Cp_solid: Double = 1900 /// Cp₁, изобарная теплоемкость тв.фазы [W·s/kg·K]
+    
+    // Набор теплофизических свойств вещества
+    
+    /// название вщества/жидкости
+    var name: String/* = "Custom"*/
+    
+    /// ρ₀, опорная плотность [kg/m³]
+    var density: Double
+    
+    /// ν, кинематическая вязкость  [m²/s]
+    var viscosity: Double
+    
+    /// α, температуропроводность  [m²/s]
+    var thermalDiffusivity: Double
+    
+    /// λ, теплопроводность [W/m·K]
+    var thermalConductivity: Double
+    
+    /// Cp, изобарная теплоемкость [W·s/kg·K]
+    var specificHeat: Double
+    
+    /// β, тепловое объёмное расширение [K⁻¹]
+    var expansionCoefficient: Double
+    
+    /// T₀, температура плавления [℃]
+    var T_melt: Double
+    
+    /// Lʰ, скрытая теплота плавления [W·s/kg] ([J/kg])
+    var latentHeat: Double
+    
+    /// ρ₁,  плотность твердой фазы [kg/m³]
+    var rho_solid: Double
+    
+    /// λ₁, теплопроводность твердой фазы [W/m·K]
+    var lambda_solid: Double
+    
+    /// Cp₁, изобарная теплоемкость твердой фазы [W·s/kg·K]
+    var Cp_solid: Double
     
     // Статические переменные, которые возвращают набор свойств
  
@@ -34,8 +59,8 @@ struct FluidProperties: Codable, Sendable {
             thermalConductivity: 0.561,
             specificHeat: 4217,/// Cp =  4217[0°]÷ 4178[40°C]
             expansionCoefficient: 6.4e-5,
-            T_melt: 0.0, /// [°C]
-            latentHeat: 333000, ///  [W•s/kg]
+            T_melt: 0.0,
+            latentHeat: 333000,
             rho_solid: 917.0,
             lambda_solid: 2.2,
             Cp_solid: 2100
@@ -106,21 +131,24 @@ struct FluidProperties: Codable, Sendable {
             Cp_solid: 1900/// not used
         )
     }
-    /// This properties may edited in Settings/Object/Substance
+    /// This benchmark properties may be edited in Settings-Object-Substance.
+    ///
+    ///  Данные постоянные свойства могут изменяться в настройках.
+    ///  По умолчанию для тестирования - вещество: octadecane
     static var custom: FluidProperties {
-        return FluidProperties( /// =  eicosane, benchmark
+        return FluidProperties(
             name: "Custom",
-            density: 780,
-            viscosity: 4.49e-6,
-            thermalDiffusivity: 8.86e-8,
+            density: 814,
+            viscosity: 5e-6,
+            thermalDiffusivity: 8.8e-8,
             thermalConductivity: 0.152,
-            specificHeat: 2500,
-            expansionCoefficient: 8.5e-4,
-            T_melt: 36.7,/// [°C]
-            latentHeat: 247000, /// свыше 1е6 - плавления нет
-            rho_solid: 815,
-            lambda_solid: 0.425,
-            Cp_solid: 2200
+            specificHeat: 2200,
+            expansionCoefficient: 8.6e-4,
+            T_melt: 28,/// [°C]
+            latentHeat: 243600, /// свыше 1е6 - плавления нет
+            rho_solid: 865,
+            lambda_solid: 0.358,
+            Cp_solid: 1950
         )
     }
 }

@@ -58,11 +58,11 @@ struct TimeSettings: View {
     private var timeSettings: some View {
         VStack {
             editStringValue("End solving time, t [s]", $max_t)
-            editStringValue("End melt volume", $meltVolumeLimit)
+            editStringValue("End melt volume range", $meltVolumeLimit)
             editStringValue("Solving time step, Δt [s]", $dt)
             editStringValue("History time interval [s]", $dtInterval)
             editStringValue("Melting time scale", $time_scale)
-            editStringValue("Melt volume range limit", $rangeX)
+            editStringValue("ALE melt volume range limit", $rangeX)
         }
         .padding()
     }

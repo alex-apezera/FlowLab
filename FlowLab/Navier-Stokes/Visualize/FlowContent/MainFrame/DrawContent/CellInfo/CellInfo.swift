@@ -11,7 +11,9 @@ import SwiftUI
 /// Модель для инспектора ячейки (показывает величины переменных)
 struct CellInfo: Identifiable {
     let id = UUID()
+    let x: Double
     let xIndex: Int
+    let y: Double
     let yIndex: Int
     let u: Double
     let v: Double
@@ -36,7 +38,12 @@ struct CellInfo: Identifiable {
         self.xIndex = i
         self.yIndex = j
         
-        // Двумерные данные -> 1D
+        // Координаты в узла полости
+        let r = solver.useEnthalpyMethod ? 1.0 : solver.rx[j]
+        self.x = solver.x[i] * r
+        self.y = solver.y[j]
+        
+        // Двумерные данные [j, i] преобразуются в индекс [idx]
         self.u = solver.u[idx]
         self.v = solver.v[idx]
         self.T = solver.T[idx]
