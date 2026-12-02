@@ -154,7 +154,7 @@ extension HistoryManagerView {
         timerManager.startTime = step?.startTime ?? Date()
         solver.t = solver.state.t
         solver.t_melt_phys = solver.state.t_melt_phys
-        
+        // integrated params
         solver.q_sum = solver.state.q_sum
         solver.W_sum = solver.state.W_sum
         solver.Nu_sum = solver.state.Nu_sum
