@@ -287,7 +287,7 @@ Computational grids: $128 \times 128$; for $Ra = 10^7$, a $384 \times 384$ grid 
 
 **Test Results (EPM)**
 
-| $Ra$ | Medium | $Nu$ (de Vahl Davis) | $Nu$ (Le Quéré) | $Nu$ (FlowLab) | Deviation from Le Quéré | $\Delta T$, K |
+| Ra | Medium | Nu (de Vahl Davis) | Nu (Le Quéré) | Nu (FlowLab) | Deviation from Le Quéré | ΔT,K |
 |---:|:---:|---:|---:|---:|---:|---:|
 | $10^5$ | `.air` | 4.519 | — | 4.510 | −0.2% | 0.2039 |
 | 10⁶ | .custom | 8.800 | 8.825 | 8.707 | −1.3% | 3.134 |
@@ -303,7 +303,7 @@ For Ra = 10⁷, the steady-state regime gives way to an oscillatory one with a v
 
 Verification of the phase-change (ALE) model against the classical side-heated
 melting benchmark (Gau & Viskanta, 1986) at Stefan number Ste = 0.11 (octadecane,
-Pr = 56.8). Initial melt thickness δ₀ = 2 mm, final δ_f = 10 mm. Natural convection
+Pr = 56.8). Initial melt thickness δ₀ = 2 mm, final δ̄ = 10 mm. Natural convection
 in the melt is included.
 
 **Definitions of integral quantities.** 
@@ -313,28 +313,29 @@ melting time t_melt (from the onset of front motion):
 
 - Time-averaged heat flux: q̄′ = (1/t_melt) ∫ q̄(t) dt, where q̄(t) is the
   instantaneous height-averaged flux through the hot wall.
-- Time-averaged melt thickness: δ̄′ = (1/t_melt) ∫ δ(t) dt
-  (time-weighted, not (δ₀+δ_f)/2).
+- Time-averaged melt thickness: δ̄′ = (1/t_melt) ∫ δ̄(t) dt
+  (time-weighted, not (δ₀+δ̄)/2).
 - Nu_int — integral mean of the instantaneous Nusselt number normalised by δ(t):
-  Nu_int = (1/t_melt) ∫ [q̄(t)·δ(t)/(λ·ΔT)] dt.
+  Nu_int = (1/t_melt) ∫ [q̄(t)·δ̄(t)/(λ·ΔT)] dt.
 - Nu_q — Nusselt number reconstructed from means: Nu_q = q̄′·δ̄′/(λ·ΔT).
 - Rayleigh number: Ra = g·β·ΔT·δ̄′³/(ν·α).
 
 **Results and comparison**
 
+Α 100×128 grid is used.
 | Parameter                   | Benchmark            | ALE model              | Verdict          |
 |-----------------------------|----------------------|------------------------|------------------|
 | Ra (based on δ̄′)            | 2.3·10⁵              | 2.30·10⁵               | ✓ exact          |
 | Nu_int                      | 1.8 – 2.2            | 2.01                   | ✓ within range   |
 | Nu_q                        | 1.8 – 2.2            | 1.97                   | ✓ within range   |
-| t_pure (δ₀→δ_f)             | 50 – 56 min          | 43.3 min               | −15…−20 %        |
+| t_pure (δ₀→δ̄)             | 50 – 56 min          | 43.3 min               | −15…−20 %        |
 | δ̄′ (time-weighted)          | ~6 – 7 mm            | 5.9 mm                 | ✓                |
 | q̄′ (mean flux)              | 360 – 600 W/m²       | 610 W/m²               | ✓ (upper range)  |
 | Physical time step dTime    | —                    | 0.49 s                 | ✓ (stable)       |
 
 **Melt-thickness distribution along height δ(y)**
 
-Melt thickness at the end of the simulation (δ_f = 10 mm on average):
+Melt thickness at the end of the simulation (δ̄ = 10 mm on average):
 
 | Section           | δ, mm |
 |-------------------|-------|
@@ -648,7 +649,7 @@ W - минимальный характерный размер или средн
 
 ## Тестирование (верификация)
 
-### Задача 1. Естественная конвекция в квадратной полости***
+### Задача 1. Естественная конвекция в квадратной полости
 
 Классический тестовый пример — *de Vahl Davis (1983)* и его уточнение *Le Quéré (1991)*. Квадратная полость, боковые стенки при температурах T_h и T_c, верх/низ адиабатные.
 
@@ -681,7 +682,7 @@ W - минимальный характерный размер или средн
 Верификация модели фазового перехода (ALE) по классическому бенчмарку плавления
 в прямоугольной полости с подогревом сбоку (Gau & Viskanta, 1986) при числе Стефана
 Ste = 0.11 (октадекан, Pr = 56.8). Начальная толщина расплава δ₀ = 2 мм,
-конечная δ_f = 10 мм. Учитывается естественная конвекция в расплаве.
+конечная δ̄ = 10 мм. Учитывается естественная конвекция в расплаве.
 
 **Определения интегральных величин.** 
 
@@ -690,15 +691,16 @@ t_melt (от начала движения фронта):
 
 - Средний по времени тепловой поток: q̄′ = (1/t_melt) ∫ q̄(t) dt, где q̄(t) — мгновенный
   поток через горячую стенку, осреднённый по высоте.
-- Средняя по времени толщина расплава: δ̄′ = (1/t_melt) ∫ δ(t) dt
-  (взвешенное по времени, не (δ₀+δ_f)/2).
+- Средняя по времени толщина расплава: δ̄′ = (1/t_melt) ∫ δ̄(t) dt
+  (взвешенное по времени, не (δ₀+δ̄)/2).
 - Nu_int — интегральное среднее мгновенного числа Нуссельта, нормированного по δ(t):
-  Nu_int = (1/t_melt) ∫ [q̄(t)·δ(t)/(λ·ΔT)] dt.
+  Nu_int = (1/t_melt) ∫ [q̄(t)·δ̄(t)/(λ·ΔT)] dt.
 - Nu_q — число Нуссельта, восстановленное из средних: Nu_q = q̄′·δ̄′/(λ·ΔT).
 - Число Рэлея: Ra = g·β·ΔT·δ̄′³/(ν·α).
 
 **Результаты и сверка**
 
+Использовалась сетка: 100×128.
 | Параметр                    | Бенчмарк             | ALE-модель             | Оценка           |
 |-----------------------------|----------------------|------------------------|------------------|
 | Ra (по δ̄′)                  | 2.3·10⁵              | 2.30·10⁵               | ✓ точно / exact  |
