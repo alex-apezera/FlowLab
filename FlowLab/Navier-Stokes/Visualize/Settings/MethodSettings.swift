@@ -23,9 +23,9 @@ struct MethodSettings: View {
                         .disabled(solver.step > 0)
                     Toggle("ON/OFF: Melting process", isOn: $solver.params.allowMelt)
                     EditIntValue(text: "Step to activate melting", value: $solver.params.startMeltingStep)
+                    Toggle("ON/OFF: Stephan + II scheme on melt front", isOn: $solver.params.useStephanScheme)
                     if solver.useEnthalpyMethod {
                         EditValue(text: "Melting gap: Tm - Tc, [K]", value: $solver.params.dTm)
-                        Toggle("ON/OFF: Stephan scheme on melt front", isOn: $solver.params.useStephanScheme)
                     }
                 }
                 Section(header: Text("Use concurrence:")) {

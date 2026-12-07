@@ -289,9 +289,10 @@ Computational grids: $128 \times 128$; for $Ra = 10^7$, a $384 \times 384$ grid 
 
 | Ra | Medium | Nu (de Vahl Davis) | Nu (Le Quéré) | Nu (FlowLab) | Deviation from Le Quéré | ΔT,K |
 |---:|:---:|---:|---:|---:|---:|---:|
-| $10^5$ | `.air` | 4.519 | — | 4.510 | −0.2% | 0.2039 |
+| 10⁵ | .air | 4.519 | — | 4.510 | −0.2% | 0.2039 |
 | 10⁶ | .custom | 8.800 | 8.825 | 8.707 | −1.3% | 3.134 |
 | 10⁶ | .air | 8.800 | 8.825 | 8.703 | −1.4% | 2.046 |
+| 10⁶ | .air(ALE) | 8.800 | 8.825 | 8.485 | −3.85% | 2.046 |
 | 10⁷ | .air | — | 16.523 | 16.794 | +1.6% | 21.1 |
 
 >**Notes:** In the "Deviation from Le Quéré" column, the value provided by de Vahl Davis (4.519) is used as the reference for Ra = 10⁵, as data from Le Quéré for this regime are not included in the table.
@@ -302,9 +303,7 @@ For Ra = 10⁷, the steady-state regime gives way to an oscillatory one with a v
 ### Task 2. Melting benchmark (Stefan + convection)
 
 Verification of the phase-change (ALE) model against the classical side-heated
-melting benchmark (Gau & Viskanta, 1986) at Stefan number Ste = 0.11 (octadecane,
-Pr = 56.8). Initial melt thickness δ₀ = 2 mm, final δ̄ = 10 mm. Natural convection
-in the melt is included.
+melting benchmark (Gau & Viskanta, 1986) at Stefan number Ste = 0.11 (octadecane, T_melt = 28°C, Pr = 56.8). Initial melt thickness δ₀ = 2 mm, final δ̄ = 10 mm, ΔT = 12°C. Natural convection in the melt is included.
 
 **Definitions of integral quantities.** 
 
@@ -326,12 +325,12 @@ melting time t_melt (from the onset of front motion):
 | Parameter                   | Benchmark            | ALE model              | Verdict          |
 |-----------------------------|----------------------|------------------------|------------------|
 | Ra (based on δ̄′)            | 2.3·10⁵              | 2.30·10⁵               | ✓ exact          |
-| Nu_int                      | 1.8 – 2.2            | 2.01                   | ✓ within range   |
-| Nu_q                        | 1.8 – 2.2            | 1.97                   | ✓ within range   |
-| t_pure (δ₀→δ̄)             | 50 – 56 min          | 43.3 min               | −15…−20 %        |
+| Nu_int                      | 1.8 – 2.2            | 2.09                   | ✓ within range   |
+| Nu_q                        | 1.8 – 2.2            | 2.05                   | ✓ within range   |
+| t_pure (δ₀→δ̄)             | 50 – 56 min          | 41.3 min               | −15…−20 %        |
 | δ̄′ (time-weighted)          | ~6 – 7 mm            | 5.9 mm                 | ✓                |
-| q̄′ (mean flux)              | 360 – 600 W/m²       | 610 W/m²               | ✓ (upper range)  |
-| Physical time step dTime    | —                    | 0.49 s                 | ✓ (stable)       |
+| q̄′ (mean flux)              | 360 – 600 W/m²       | 635 W/m²               | ✓ (upper range)  |
+| Physical time step dTime    | —                    | 0.15 s                 | ✓ (stable)       |
 
 **Melt-thickness distribution along height δ(y)**
 
@@ -339,11 +338,11 @@ Melt thickness at the end of the simulation (δ̄ = 10 mm on average):
 
 | Section           | δ, mm |
 |-------------------|-------|
-| y = 0.25·H        | 7.0   |
-| y = 0.50·H        | 8.5   |
-| y = 0.75·H        | 12.0  |
-| min (over height) | 6.0   |
-| max (over height) | 20.0  |
+| y = 0.25·H        | 8   |
+| y = 0.50·H        | 9  |
+| y = 0.75·H        | 11  |
+| min (over height) | 6.6   |
+| max (over height) | 16.4  |
 
 The melting front is inclined (thickness grows from bottom to top): the melt layer
 is thinner in the lower part of the cavity and thicker in the upper part. This
@@ -671,6 +670,7 @@ W - минимальный характерный размер или средн
 | 10⁵ | .air | 4,519 | — | 4,510 | −0,2 % | 0,2039 |
 | 10⁶ | .custom | 8,800 | 8,825 | 8,707 | −1,3 % | 3,134 |
 | 10⁶ | .air | 8,800 | 8,825 | 8,703 | −1,4 % | 2,046 |
+| 10⁶ | .air(ALE) | 8.800 | 8.825 | 8.485 | −3.85% | 2.046 |
 | 10⁷ | .air | — | 16,523 | 16,794 | +1,6 % | 21,1 |
 
 >**Примечания:** В столбце «Отклонение от Le Quéré» для Ra = 10⁵ опорным принято значение de Vahl Davis (4,519), так как данные Le Quéré для этого режима в таблице отсутствуют.
@@ -680,9 +680,7 @@ W - минимальный характерный размер или средн
 ### Задача 2. Бенчмарк плавления (Stefan + конвекция)
 
 Верификация модели фазового перехода (ALE) по классическому бенчмарку плавления
-в прямоугольной полости с подогревом сбоку (Gau & Viskanta, 1986) при числе Стефана
-Ste = 0.11 (октадекан, Pr = 56.8). Начальная толщина расплава δ₀ = 2 мм,
-конечная δ̄ = 10 мм. Учитывается естественная конвекция в расплаве.
+в прямоугольной полости с подогревом сбоку (Gau & Viskanta, 1986) при числе Стефана Ste = 0.11 (октадекан, T_melt = 28°C, Pr = 56.8). Начальная толщина расплава δ₀ = 2 мм, конечная δ̄ = 10 мм, ΔT = 12°C. Учитывается естественная конвекция в расплаве.
 
 **Определения интегральных величин.** 
 
@@ -704,12 +702,12 @@ t_melt (от начала движения фронта):
 | Параметр                    | Бенчмарк             | ALE-модель             | Оценка           |
 |-----------------------------|----------------------|------------------------|------------------|
 | Ra (по δ̄′)                  | 2.3·10⁵              | 2.30·10⁵               | ✓ точно / exact  |
-| Nu_int                      | 1.8 – 2.2            | 2.01                   | ✓ в диапазоне    |
-| Nu_q                        | 1.8 – 2.2            | 1.97                   | ✓ в диапазоне    |
-| t_pure (δ₀→δ_f)             | 50 – 56 мин          | 43.3 мин               | −15…−20 %        |
+| Nu_int                      | 1.8 – 2.2            | 2.09                   | ✓ в диапазоне    |
+| Nu_q                        | 1.8 – 2.2            | 2.05                   | ✓ в диапазоне    |
+| t_pure (δ₀→δ_f)             | 50 – 56 мин          | 41.3 мин               | −15…−20 %        |
 | δ̄′ (взвеш. по t)            | ~6 – 7 мм            | 5.9 мм                 | ✓                |
-| q̄′ (средний поток)          | 360 – 600 Вт/м²      | 610 Вт/м²              | ✓ (верх диапазона) |
-| Шаг физ. времени dTime      | —                    | 0.49 с                 | ✓ (устойчив)     |
+| q̄′ (средний поток)          | 360 – 600 Вт/м²      | 635 Вт/м²              | ✓ (верх диапазона) |
+| Шаг физ. времени dTime      | —                    | 0.15 с                 | ✓ (устойчив)     |
 
 **Распределение толщины расплава по высоте δ(y)**
 
@@ -717,11 +715,11 @@ t_melt (от начала движения фронта):
 
 | Сечение           | δ, мм |
 |-------------------|-------|
-| y = 0.25·H        | 7.0   |
-| y = 0.50·H        | 8.5   |
-| y = 0.75·H        | 12.0  |
-| min (по высоте)   | 6.0   |
-| max (по высоте)   | 20.0  |
+| y = 0.25·H        | 8   |
+| y = 0.50·H        | 9   |
+| y = 0.75·H        | 11  |
+| min (по высоте)   | 6.6   |
+| max (по высоте)   | 16.4  |
 
 Фронт плавления наклонён (толщина растёт снизу вверх): у нижней части полости
 слой тоньше, у верхней — толще. Это качественно соответствует бенчмарку

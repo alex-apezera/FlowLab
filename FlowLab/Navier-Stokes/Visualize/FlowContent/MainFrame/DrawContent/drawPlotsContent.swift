@@ -11,6 +11,7 @@ extension Visualizator {
     
     /// Графики для температуры и тепловых потоков
     @ViewBuilder var drawPlotsContent: some View {
+        let initTime = solver.initialTime
         if isSolving || history.frames.isEmpty {
             
             if selectedVisualization == 3 { /// T(x, Y=const)
@@ -18,8 +19,8 @@ extension Visualizator {
                 TemperaturePlotView(x: solver.x, y: solver.y, T: temperature, avgTemp: solver.avgTemp) }
             
             if selectedVisualization == 4 {/// q̄(time)
-                let time = solver.time
-                let timeFirst = solver.timePoints.first ?? (solver.allowMelt ? solver.initialTime : 0.0)
+                let time = solver.fullMeltingTime
+                let timeFirst = initTime + (solver.timePoints.first ?? initTime)
                 heatFluxPlot(solver.q_coldWall, solver.q_hotWall, time, timeFirst) }
                         
         } else {
@@ -31,8 +32,8 @@ extension Visualizator {
                 TemperaturePlotView(x: solver.x, y: solver.y, T: temperature, avgTemp: historyFrame.temperatureVolume.last ?? solver.avgTemp) }
             
             if selectedVisualization == 4 {/// q̄(time)
-                let time = solver.allowMelt ? historyFrame.t_melt_phys : historyFrame.t
-                let timeFirst = historyFrame.timePoints.first ?? (solver.allowMelt ? solver.initialTime : 0.0)
+                let time = solver.allowMelt ? historyFrame.t_melt_phys + initTime : historyFrame.t
+                let timeFirst = initTime + (historyFrame.timePoints.first ?? initTime)
 
                 heatFluxPlot(historyFrame.q_coldWall, historyFrame.q_hotWall, time, timeFirst)}
         }

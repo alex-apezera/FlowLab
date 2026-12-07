@@ -9,7 +9,7 @@
 extension NavierStokesSolver {
     
     /// Расчет интегральных характеристик
-    fileprivate func integroNumders(_ heatFluxW: Double) {
+    fileprivate func timeWeightedNumbers(_ heatFluxW: Double) {
         
         /// q̄: мгновенный q bar
         q_bar_step = abs(heatFluxW)
@@ -36,7 +36,7 @@ extension NavierStokesSolver {
         avgTemp = showAvgTemp ? averageTemperature() : T_cold
         
         // Расчет интегральных характеристик
-        integroNumders(heatFluxW)
+        timeWeightedNumbers(heatFluxW)
 
         // Добавление в диагностику на каждом шаге
         maxVelocity.append(maxVelocityValue)

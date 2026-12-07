@@ -125,7 +125,7 @@ struct FluidProperties: Codable, Sendable {
             specificHeat: 1006,
             expansionCoefficient: 1/273.15,
             T_melt: 0.0, /// условная температура
-            latentHeat: 1e10, ///  [W•s/kg] (запрет плавления)
+            latentHeat: 1e10, ///  [W•s/kg]
             rho_solid: 810, /// not used
             lambda_solid: 0.27,/// not used
             Cp_solid: 1900/// not used
@@ -138,17 +138,17 @@ struct FluidProperties: Codable, Sendable {
     static var custom: FluidProperties {
         return FluidProperties(
             name: "Custom",
-            density: 814,
-            viscosity: 5e-6,
-            thermalDiffusivity: 8.8e-8,
-            thermalConductivity: 0.152,
-            specificHeat: 2200,
-            expansionCoefficient: 8.6e-4,
+            density: 814,///[kg/m³]
+            viscosity: 5.0e-6,///[m²/s]
+            thermalDiffusivity: 8.8e-8,///[m²/s]
+            thermalConductivity: 0.152,///[W/m·K]
+            specificHeat: 2200,///[W·s/kg·K]
+            expansionCoefficient: 8.6e-4,///[1/K]
             T_melt: 28,/// [°C]
-            latentHeat: 243600, /// свыше 1е6 - плавления нет
-            rho_solid: 865,
-            lambda_solid: 0.358,
-            Cp_solid: 1950
+            latentHeat: 243600, ///  [W•s/kg]
+            rho_solid: 865,///[kg/m³]
+            lambda_solid: 0.358,//////[W/m·K]
+            Cp_solid: 1950///[W·s/kg·K]
         )
     }
 }

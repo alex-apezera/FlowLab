@@ -93,21 +93,22 @@ extension NavierStokesSolver {
     var initMeltWidth: Double { params.initMeltWidth }
  
     /// Оценочное время плавления  для заданной толщины расплава w, [s].
-    /// Опирается на средний по времени поток на стенке.
+/*    /// Опирается на средний по времени поток на стенке.
 //    func meltingTime(from w: Double) -> Double {
 //        guard w > 0 else { return 0 }
 //        let q = max(q_bar_step, tiny) // [W/m²]
 //        return rho * latentHeat * w / q //  t = ρL·w/q̄ [s]
 //    }
-
+*/
     /// Полное физическое время плавления
     var fullMeltingTime: Double { t_melt_phys + initialTime }
 
-    /// Начальное время — по начальной толщине расплава
+    /// Начальный тепловой поток — по начальной толщине расплава
+    var q_init: Double {lambda(T_ref) * deltaT / initMeltWidth}
+
+    /// Начальное время — при плавлении - по начальной толщине расплава
     var initialTime: Double {
-        let w0 = initMeltWidth
-        let q0 = lambda(T_melt) * deltaT / w0
-        return rho * latentHeat * w0 / q0
+        return allowMelt ? rho*latentHeat*initMeltWidth/q_init : 0
     }
         
     /// Чистое (pure) время плавления
@@ -117,7 +118,7 @@ extension NavierStokesSolver {
     @inline(__always)
     var dTime: Double {
         let dw = meltWidth - initMeltWidth * rx_avg_old
-        let q = step == 0 ? lambda(T_melt) * deltaT / meltWidth : q_bar_step
+        let q = q_bar_step < 1e-5 ? lambda(T_ref) * deltaT / meltWidth : q_bar_step
         let dt_phys = rho * latentHeat * dw / q
         return dt_phys > 0  ? dt_phys : dt
     }
@@ -135,7 +136,7 @@ extension NavierStokesSolver {
     @inline(__always)
     var maxVelocityValue: Double {
 /*
-        /// Точный вариант - вектор скорости
+        /// Точный вариант (затратно) - через вектор скорости
         /// Exactly variant
         var maxValue: Double = 0.0
         for idx in 0..<nx*ny {

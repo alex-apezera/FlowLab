@@ -18,12 +18,17 @@ extension NavierStokesSolver {
         let nx = self.nx, ny = self.ny, h = self.h
         let tMelt = T_melt, tCold = T_cold, tMax = T_max
         let lambda = self.lambda(tMelt), l_sol = self.lambda_solid
-        let effectiveDt = adaptiveDtMelt * timeScale
-        let energyFactor = effectiveDt / (latentHeat * rho * h)
+        let Cp = self.Cp, Cp_solid = self.Cp_solid
+        let effectiveDt = adaptiveDtMelt
+        /// [m²/W] - множитель инверсии теплового потока
+        let energyFactor = effectiveDt/(latentHeat*rho*h)
                 
-        let snapLimit = 0.95/// порог защелки  у правой стенки
+//        let snapLimit = 0.999/// порог защелки  у правой стенки
         let wallZone = 1///количество ячеек до правой стенки, где риск NaN максимален
-
+        
+        /// Накопитель  среднего теплового потока на фронте [W/m²]
+//        var q_front_sum = 0.0; var counter = 0.0
+        
         // Проход по внутренним узлам
         for r in 1..<ny-1 {
             let row = r * nx
@@ -48,6 +53,8 @@ extension NavierStokesSolver {
  
                 /// Расчет приращения пористой фазы [1]
                 var df = totalGain * energyFactor
+                // Накопление теплового потока
+//                q_front_sum += totalGain; counter += 1
                 
                 /// Если ГРФ близко к стенке, запрещаем f уменьшаться
                 if c >= (nx - 1 - wallZone) { df = max(0.0, df) }
@@ -60,22 +67,25 @@ extension NavierStokesSolver {
                 
                 // В критической зоне у стенки — f - твердая
                 if c >= (nx - 1 - wallZone) && f_new > 0.8 { f_new = 1.0 }
-                else if f_new > snapLimit { f_new = 1.0 }
+//                else if f_new > snapLimit { f_new = 1.0 }
                 
                 // Корректор температуры
                 let Cp_eff = Cp_solid * (1-f_new) + Cp * f_new
-                temp -= latentHeat * Cp_eff * (f_new - f_old)
+                temp -= latentHeat / Cp_eff * (f_new - f_old)
                 
                 // ФИКСАЦИЯ ТЕМПЕРАТУРЫ И ЗАПИСЬ
                 if dTm < f_new && f_new < 1-dTm { temp = tMelt }
                 if f_new >= 1-dTm { temp = tCold }
                 
-                T[idx] = temp.clamped(to: tCold...tMax)
+                T[idx] = temp.clamped(to: tMelt...tMax)
                 fl[idx] = f_new
             }
         }
         
-        // Нейман на внерхней и нижней границах: df/dy = 0
+        // Средний тепловой поток на фронте плавления [W/m²]
+//        q_front = q_front_sum / counter
+        
+        // Нейман на верхней и нижней границах: df/dy = 0
         for c in 0..<nx {
             fl[idx(c, 0)] = fl[idx(c, 1)]
             fl[idx(c, ny-1)] = fl[idx(c, ny-2)]

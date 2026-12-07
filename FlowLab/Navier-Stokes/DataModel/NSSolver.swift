@@ -40,7 +40,6 @@ final class NavierStokesSolver: ObservableObject {
     @Published var dt: Double = 0.001
     /// итерация (шаг) по решению всех уравнений
     @Published var step: Int = 0
-
     
     // Поля переменных (ALE + EPM)
     
@@ -68,8 +67,6 @@ final class NavierStokesSolver: ObservableObject {
     @Published var solidMask: [UInt8] = []
     /// запрет плавления (камень)
     @Published var makeSolid = false
-    /// режим "заморозки" скоростей
-    @Published var isFrozen: Bool = false
     ///  начальный перегрев твердого тела (камня) ΔT над T cold
     @Published var dT_stone: Double = 0.0
     
@@ -98,7 +95,8 @@ final class NavierStokesSolver: ObservableObject {
     @Published var W_sum: Double = 0
     /// ∫ N̄u dt,  [s], интегральный накопитеть мгновенного числа N̄u
     @Published var Nu_sum: Double = 0
-    ///
+    /// q̄ₘ, [W/m²],  мгновенный тепловой поток на шаге
+    @Published var q_front: Double = 0
     /// q̄, [W/m²],  мгновенный тепловой поток на шаге
     @Published var q_bar_step = 0.0
     /// q̄", [W/m²],  средний во времени тепловой поток =  (∫ q̄ dt)/t
@@ -167,6 +165,8 @@ final class NavierStokesSolver: ObservableObject {
     @Published var d_Factor = 1.0
     /// переключатель схемы
     @Published var useHybridScheme = false
+    /// режим "заморозки" скоростей
+    @Published var isFrozen: Bool = false
 
     // Параметры активного объекта (тело твердой фазы, EPM)
     // для редактирования тела твердой фазы

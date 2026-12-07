@@ -91,7 +91,7 @@ extension Visualizator {
             Text("q̄:").bold()
             Text("\(solver.q_bar_step, specifier: "%.2f")[W/m²],")
             Text("q̄':").bold()
-            Text("\(solver.q_double, specifier: "%.0f")[W/m²],")
+            Text("\(solver.q_double, specifier: "%.2f")[W/m²],")
             Text("δ̄'=W̄':").bold()
             Text("\(solver.delta_bar*1000, specifier: "%.1f")[mm]")
         }
@@ -104,12 +104,12 @@ extension Visualizator {
 
             Text("Substance. ").bold().font(.body)
             Text("\(solver.substance.properties.name):").bold()
-            Text("T₀ \(solver.T_melt, specifier: "%.0f")ºC,")
+            Text("T₀ \(solver.T_melt, specifier: "%.1f")ºC,")
             switch solver.params.heatingType {
             case .temperature:
-                Text("ΔT \(value, specifier: "%.0f")ºC,")
+                Text("ΔT \(value, specifier: "%.1f")ºC,")
             case .heatFlux:
-                Text("q₀ \(value, specifier: "%.0f")[W/m²],")
+                Text("q₀ \(value, specifier: "%.1f")[W/m²],")
             }
             Text("α \(solver.alpha, specifier: "%.2e")[m²/s],")
             Text("β \(solver.beta, specifier: "%.1e")[K⁻¹],")
@@ -160,7 +160,7 @@ extension Visualizator {
             ? (realSize ? "δ̄" : "δ̄/δ₀")
             : (realSize ? "W̄" : "W̄/W₀")
             let dimH = realSize ? "[mm/h]" : "[%/h]"
-            let form = realSize ? "%.0f" : "%.2f"
+            let form = realSize ? "%.1f" : "%.2f"
             let initW = solver.initMeltWidth * 1000
             let widthAvg = realSize ? initW * avg : avg
             let minW = realSize ? initW * min : min

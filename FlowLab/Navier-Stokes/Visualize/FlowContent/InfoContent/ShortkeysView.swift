@@ -57,7 +57,7 @@ struct ShortKeysView: View {
                 // Опции в окне диагностики и истории
                 Section(header: Text("In pop-up Diagnostics and Histoty player")) {
                     Text("p: Pressure iterations increase/reduce")
-                    Text(">: Toggle plots group")
+                    Text("⇧ + `: Toggle plots group")
                     Text(".space: Play/Pause History frames")
                     Text("⌥ + N: Toggle N̄u ↔︎ T̄   hot")
                 }

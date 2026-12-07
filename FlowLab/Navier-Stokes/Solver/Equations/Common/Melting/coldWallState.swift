@@ -14,10 +14,11 @@ extension NavierStokesSolver {
         var qE = [Double](repeating: 0, count: ny)
         var qW = [Double](repeating: 0, count: ny)
         
-        let meltCoef = timeScale / rho / latentHeat
+        let meltCoef = timeScale / rho / latentHeat ///[m³/(W·s)]
         let dtdx = dt / dx[0]
-        let dx0 = dx[0], dx1 = dx[1]///шаги сетки около границ с учетом симметрии
+        let dx0 = dx[0], dx1 = dx[1]///приграничные  с учетом симметрии
         var q_conv = 0.0
+        
         ///ptr
         T.withUnsafeMutableBufferPointer { T in
         u.withUnsafeBufferPointer { u in
@@ -31,30 +32,40 @@ extension NavierStokesSolver {
         
         for j in 1..<ny-1 {
             let row = j*nx, idxW = row, idxE = row+nx-1
-            let rxJ = rx[j], dx_rxJ = 0.5/dx0/rxJ
+            let rxJ = rx[j], inv_dxJ = 0.5/dx0/rxJ
             
-            /// Теплопроводность [W/m•K] и Градиенты температуры на стенках
+            /// Теплопроводность через вертикальные границы [W/m•K]
             let lambda_hot = self.lambda(T[idxW+1])
             let lambda_cold = self.lambda(T[idxE-1])
+            
+            /// Градиенты температуры на вертикальных границах [K/m]
             var dTdx_cold: Double = 0, dTdx_hot: Double = 0
-            if stretch_x == 0 { ///равномерная сетка
-                dTdx_hot = frontDerivative(T[idxW], T[idxW+1], T[idxW+2], dx_rxJ)
-                dTdx_cold = frontDerivative(T[idxE], T[idxE-1], T[idxE-2], dx_rxJ)
-            } else { /// неравномерная сетка
-                dTdx_cold = wallDerivative(T[idxE], T[idxE-1], T[idxE-2], dx0*rxJ, dx1*rxJ) ///на холодной стенке/границе
-                dTdx_hot = wallDerivative(T[idxW], T[idxW+1], T[idxW+2], dx0*rxJ, dx1*rxJ) /// на горячей стенке
+            if useStephanScheme {
+                /// II порядок
+                if stretch_x == 0 { ///равномерная сетка
+                    dTdx_hot = frontDerivative(T[idxW], T[idxW+1], T[idxW+2], inv_dxJ)
+                    dTdx_cold = frontDerivative(T[idxE], T[idxE-1], T[idxE-2], inv_dxJ)
+                } else { /// неравномерная сетка
+                    dTdx_cold = wallDerivative(T[idxE], T[idxE-1], T[idxE-2], dx0*rxJ, dx1*rxJ) ///на холодной стенке/границе
+                    dTdx_hot = wallDerivative(T[idxW], T[idxW+1], T[idxW+2], dx0*rxJ, dx1*rxJ) /// на горячей стенке
+                }
+            } else {
+                /// I порядок
+                dTdx_hot = (T[idxW] - T[idxW+1]) / (dx0*rxJ)
+                dTdx_cold = (T[idxE] - T[idxE-1]) / (dx0*rxJ)
             }
-
+            
             /// Удельные дифффузионные тепловые потоки [W/m²]
             qE[j] = abs(lambda_cold * dTdx_cold)
             qW[j] = abs(lambda_hot * dTdx_hot)
 
             // При активном процессе плавления
             if allowMelt {
-                /// Натуральная скорость движения фронта  плавления V melt [m/s]
+                /// Скорость движения фронта  плавления V melt [m/s]
+                /// [W/m²]·[m³/(W·s)] = [m/s]
                 V_melt[j] = qE[j] * meltCoef
-                /// прирост объема (ширины) с учетом коэф ускорения timeScale [1]
-                let widthIncrement = V_melt[j] * dtdx
+                /// Прирост δ (ширины) с учетом коэф ускорения timeScale [1]
+                let widthIncrement = V_melt[j] * dtdx / rxJ
                 rx[j] += widthIncrement
                 // Конечная ширина области плавления: Rx
                 if rx[j] >= Rx { /// запрет на  дальнейшее плавление
@@ -72,7 +83,7 @@ extension NavierStokesSolver {
         rx[0] = rx[1] /// Крайние точки -- условие Неймана
         rx[ny-1] = rx[ny-2]
         
-        //Вычисление  rx avg  [1] и  V melt avg [%/h]
+        //Вычисление  rx avg  [1] и  V melt avg [1/s]
         updateMeltWidth()
             
         // Конвективный приток/отток тепла

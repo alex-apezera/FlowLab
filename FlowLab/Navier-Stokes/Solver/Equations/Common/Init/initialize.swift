@@ -16,9 +16,9 @@ extension NavierStokesSolver {
         params.maxIterations = maxIterations
         
         // Интегральные характеристики
-        t_melt_phys = 0.0; delta_bar = 0
-        q_sum = 0; q_bar_step = 0; q_double = 0; W_sum = 0
-        Nu_sum = 0; Nu_int = 0; Nu_q = 0
+        let q = q_init
+        t_melt_phys = 0.0; delta_bar = initMeltWidth; q_front = q; q_sum = 0; q_bar_step = q; q_double = q; W_sum = 0
+        Nu_sum = 0; Nu_int = 1; Nu_q = 1
         
         // Вычисление h - единого шага для квадратной сетки для EPM
         if useEnthalpyMethod { calculateGridStep() }

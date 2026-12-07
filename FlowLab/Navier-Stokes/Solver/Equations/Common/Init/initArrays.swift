@@ -18,7 +18,9 @@ extension NavierStokesSolver {
         psi = [Double](repeating: 0.0, count: nx * ny)
 
         // всё заполнено жидкой фазой (применяется при EPM)
+        /// 0 - твердое тело, 1 - жидкость
         liquidFraction = [Double](repeating: 1.0, count: nx * ny)
+        /// 0 - жидкость, 1 - твердое тело
         isStone = [UInt8](repeating: 0, count: nx * ny)
         solidMask = [UInt8](repeating: 0, count: nx * ny)
 

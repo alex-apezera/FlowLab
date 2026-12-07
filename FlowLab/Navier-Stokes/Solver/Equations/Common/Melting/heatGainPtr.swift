@@ -10,8 +10,8 @@ extension NavierStokesSolver {
     
     /// Диффузионный  прирост теплового потока [W/m²], 1й порядок точности
     @inline(__always)
-    func heatGainPtr(_ r: Int, _ c: Int, _ dx: Double, _ lambda: Double, _ T_melt: Double, T: Mutable, liquidFraction: Mutable) -> Double {
-        
+    func heatGainPtr(_ r: Int, _ c: Int, _ dn: Double, _ lambda: Double, _ T_melt: Double, T: Mutable, liquidFraction: Mutable) -> Double {
+                
         /// Проверяем 4 грани ячейки
         let neighbors = [(r, c+1), (r, c-1), (r+1, c), (r-1, c)]
         
@@ -22,24 +22,25 @@ extension NavierStokesSolver {
                 let deltaT = max(0, localT - T_melt)
                 
                 /// Диффузионный вклад (Теплопроводность)  [W/m²]
-                let q_diff = lambda * (deltaT / dx)
+                let q_diff = lambda * (deltaT / dn)
                                 
                 totalHeatGain += q_diff
             }
         }
-        return totalHeatGain /// [W/m²] суммарный баланс диффузии для ячейки
+        return totalHeatGain /// [W/m²]
     }
     
     /// Диффузионный  прирост теплового потока [W/m²], схема Стефана.
     /// Требует доработки.
     @inline(__always)
-    func heatGainStePtr(_ r: Int, _ c: Int, _ dx: Double, _ k_liq: Double, _ k_sol: Double, T: Mutable, liquidFraction: Mutable) -> Double {
+    func heatGainStePtr(_ r: Int, _ c: Int, _ dn: Double, _ k_liq: Double, _ k_sol: Double, T: Mutable, liquidFraction: Mutable) -> Double {
         let currentIdx = idx(c, r)
-        let T_current = T[currentIdx]
+//        let T_current = T[currentIdx]
+        let T_current = T_melt
         let fl_current = liquidFraction[currentIdx]
         
         /// Эффективная теплопроводность текущей ячейки
-        let k_current = fl_current * k_liq + (1.0 - fl_current) * k_sol
+        let k_current = fl_current * k_liq + (1 - fl_current) * k_sol
         
         let neighbors = [(r, c+1), (r, c-1), (r+1, c), (r-1, c)]
         var totalHeatGain = 0.0
@@ -50,18 +51,18 @@ extension NavierStokesSolver {
             let fl_neighbor = liquidFraction[nIdx]
             
             /// Эффективная теплопроводность соседней ячейки
-            let k_neighbor = fl_neighbor * k_liq + (1.0 - fl_neighbor) * k_sol
+            let k_neighbor = fl_neighbor * k_liq + (1 - fl_neighbor) * k_sol
             
             /// Гармоническое среднее для границы между ячейками (СВМ/FVM)
-            let k_interface = (2.0 * k_current * k_neighbor) / (k_current + k_neighbor + tiny)
+            let k_interface = (2 * k_current * k_neighbor) / (k_current + k_neighbor)
             
             /// Поток через грань (направленный внутрь текущей ячейки)
-            let q_face = k_interface * (T_neighbor - T_current) / dx
+            let q_face = k_interface*(T_neighbor-T_current)/dn
             
-            totalHeatGain += q_face
+            totalHeatGain += max(0, q_face)  ///только приход
         }
         
-        return totalHeatGain /// [W/m²] суммарный баланс диффузии для ячейки
+        return totalHeatGain /// [W/m²]
     }
 
 }

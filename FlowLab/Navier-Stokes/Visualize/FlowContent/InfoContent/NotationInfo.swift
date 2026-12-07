@@ -31,7 +31,7 @@ struct NotationInfo: View {
                     Text("Nu: q̄・δ̄/(λ・ΔT)")
                     Text("Nu_int: (1/t_melt) ∫ [q̄(t)·δ(t)/(λ·ΔT)] dt")
                     Text("Nu_q: q̄′·δ̄′/(λ·ΔT)")
-                    Text("q:  λ・dT/dx")
+                    Text("q:  -λ・dT/dn = ρLₕ・dn/dt")
                     Text("q̄′: (1/t_melt) ∫ q̄(t) dt")
                     Text("δ̄′: (1/t_melt) ∫ δ(t) dt")
                 }
@@ -50,9 +50,10 @@ struct NotationInfo: View {
                     Text("ρ - density (liquid) [kg/m³]")
                     Text("Lₕ - latent heat [W·s/kg]≡[J/kg]")
                     Text("Cₚ - isobaric heat capacity [W·s/kg·K]")
-                    Text("ψ - stream function (integrated mode")
-                    Text("ω - stream function (Poisson-solved)")
+                    Text("ψ - stream function (integrated mode) [m²/s]")
+                    Text("ω - stream function (Poisson-solved) [m²/s]")
                     Text("q - heat flux [W/m²]")
+                    Text("n - normal to the surface [m]")
                 }
             }
             .navigationModifier("Notation info")

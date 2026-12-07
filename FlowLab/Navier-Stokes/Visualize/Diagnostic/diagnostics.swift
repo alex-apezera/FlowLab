@@ -65,7 +65,7 @@ extension Visualizator {
                     toggleDiagnostic.toggle()
                 } label: {
                     Image(systemName: "arrow.right.arrow.left.circle.fill")
-                }.keyboardShortcut(">", modifiers: [])
+                }.keyboardShortcut("`", modifiers: [.shift])
                 Button { /// кнопка отображения N̄u ↔︎ T̄   hot
                     showNusselt.toggle()
                 } label: {
