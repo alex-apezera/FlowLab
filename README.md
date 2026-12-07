@@ -370,15 +370,16 @@ front advances farther.
 
 Screenshots of typical tasks are presented here.
 
-* **fig. 1** Initial state after the first application launch
-<img width="1263" height="968" alt="Снимок экрана — 2026-09-20 в 01 16 28" src="https://github.com/user-attachments/assets/64f861a3-1f21-48c8-bccf-137ab4557ca6" />
+* **fig. 1** Verification test 1. *de Vahl Davis, 1983.* Benchmark natural convection in a square cavity filled. Thermal map
+<img width="1191" height="934" alt="Снимок экрана — 2026-12-03 в 20 10 11" src="https://github.com/user-attachments/assets/1ce9e95a-560b-40b1-ba9c-cac68390f2c1" />
 
-* Visualization screen for an ALE-based simulation with natural convection without melting in a cavity with diagnostic plots. The simulation time is 90 seconds:
+  **fig. 2** Verification test 2 *Gau & Viskanta, 1986.* Melting benchmark (Stefan + convection).  
+ **a** Тепловая карта
+<img width="1193" height="937" alt="Снимок экрана — 2026-12-07 в 22 56 33" src="https://github.com/user-attachments/assets/74fc6ea6-08a1-4566-8422-12ddee11dc97" />
+ **б** Изменение тепловых потоков во времени
+ <img width="1193" height="937" alt="Снимок экрана — 2026-12-07 в 22 56 46" src="https://github.com/user-attachments/assets/be1d40a2-0937-41b4-8954-8fe860c514f9" />
 
-  **fig. 2** intermediate state (t=60s) with streamlines shown as a thermal map  
-<img width="1256" height="973" alt="fig2" src="https://github.com/user-attachments/assets/17880486-2851-4e2e-a5a4-d2bd292ff906" />
-
-  **fig. 3** temperature field shown as a thermal map  
+ **fig. 3** Convection within domain filled an Eicosane.  Temperature field shown as a thermal map  
 <img width="1256" height="973" alt="fig3" src="https://github.com/user-attachments/assets/18d796a6-9726-47eb-b35a-5c88ac235300" />
   
 > **Comment:** It is evident that the temperature field is nearly uniform due to intense mixing, with significant gradients present only near the vertical boundaries. The streamlines are closed, indicating the cellular nature of the flow.
@@ -748,15 +749,18 @@ Gau & Viskanta: верхние слои расплава прогреты кон
 
 Здесь представлены копии экранов (скриншоты) типовых задач.
 
-* **fig. 1** Начальное состояние после первого запуска программы: 
-<img width="1263" height="968" alt="Снимок экрана — 2026-09-20 в 01 16 28" src="https://github.com/user-attachments/assets/64f861a3-1f21-48c8-bccf-137ab4557ca6" />
+* **fig. 1** Тестовый пример 1 — *de Vahl Davis, 1983.* Бенчмарк естественной конвекции в квадратной полости. Распределение температуры 
+<img width="1191" height="934" alt="Снимок экрана — 2026-12-03 в 20 10 11" src="https://github.com/user-attachments/assets/1ce9e95a-560b-40b1-ba9c-cac68390f2c1" />
 
-* Состояние экрана визуализации для задачи на основе метода ALE "Естественная конвекция (без плавления) внутри полости с Эйкозаном" с диагностическими графиками. Время моделирования - 90 секунд):
+ **fig. 2** Тестовый пример 2 - *Gau & Viskanta, 1986.* Бенчмарк плавления (Stefan + конвекция)
+ 
+**a** Тепловая карта
+<img width="1193" height="937" alt="Снимок экрана — 2026-12-07 в 22 56 33" src="https://github.com/user-attachments/assets/74fc6ea6-08a1-4566-8422-12ddee11dc97" />
 
- **fig. 2** промежуточный вариант (t=60c) с линиями тока ("тепловая карта" - ТК)  
-<img width="1256" height="973" alt="fig2" src="https://github.com/user-attachments/assets/17880486-2851-4e2e-a5a4-d2bd292ff906" />
+**б** Изменение тепловых потоков во времени
+<img width="1193" height="937" alt="Снимок экрана — 2026-12-07 в 22 56 46" src="https://github.com/user-attachments/assets/be1d40a2-0937-41b4-8954-8fe860c514f9" />
 
-  **fig. 3** поле температуры ("тепловая карта") 
+  **fig. 3** Конвекция внутри полости с Эйкозаном. Поле температуры ("тепловая карта") 
 <img width="1256" height="973" alt="fig3" src="https://github.com/user-attachments/assets/18d796a6-9726-47eb-b35a-5c88ac235300" />
   
 > **Комментарий:** Видно, что поле температуры почти однородно вследствие интенсивного перемешивания и лишь около вертикальных границ имеюся существенные градиенты. Линии тока носят замкнутый характер, что свидетельствует о ячеистой природе течения.

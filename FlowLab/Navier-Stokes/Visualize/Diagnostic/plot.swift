@@ -120,7 +120,7 @@ extension Visualizator {
                 }
                 .stroke(Color.orange, style: StrokeStyle(lineWidth: 1, dash: [5]))
                 
-                Text("Цель: \(target, specifier: "%.4f")")
+                Text("Target: \(target, specifier: "%.4f")")
                     .font(.system(size: fontValueSize))
                     .foregroundColor(.orange)
                     .position(x: width - 40, y: height - 30)
