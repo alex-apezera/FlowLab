@@ -61,8 +61,11 @@ extension NavierStokesSolver {
     }
 
     /// Температура твёрдого тела или правой границы области [ºC]
+    ///
+    /// При плавлении  - для метода ALE - переохлаждение отсутствует
+    /// При плавлении - для метода EPM - температура переохлаждения тв.ф.
     @inline(__always) var T_cold: Double { useEnthalpyMethod ?
-        (allowMelt ? T_melt - dTm : T_melt) : T_melt }
+        (allowMelt ? T_melt - deltaT * dTm : T_melt) : T_melt }
     
     // Опорная T, [ºC] равна T холодной стенки (T_cold) или T плавления (T_melt), при которой задаются постоянные свойства веществ в FluidProperties
 
@@ -85,42 +88,44 @@ extension NavierStokesSolver {
     // Параметры плавления -> params
     
     /// Разрешение на включение режима расчета плавления
-    var allowMelt: Bool {params.allowMelt}
+    var allowMelt: Bool {params.allowMelt && params.startMeltingStep <= step}
 
-    /// Интервал плавления (T melt - T cold [K])
+    /// Интервал плавления для метода EPM  ≈ 0.01÷0.1
+    ///
+    /// Количество пористой среды, при которой считается, что фаза - твердая
     var dTm: Double {params.dTm}
     ///  Начальная толщина расплава δ₀, W₀ [m]
     var initMeltWidth: Double { params.initMeltWidth }
  
     /// Оценочное время плавления  для заданной толщины расплава w, [s].
-/*    /// Опирается на средний по времени поток на стенке.
-//    func meltingTime(from w: Double) -> Double {
-//        guard w > 0 else { return 0 }
-//        let q = max(q_bar_step, tiny) // [W/m²]
-//        return rho * latentHeat * w / q //  t = ρL·w/q̄ [s]
-//    }
-*/
+    /// Опирается на средний по времени поток на стенке.
+    func meltingTime(from w: Double) -> Double {
+        guard w > 0 else { return 0 }
+        let q = max(q_bar_step, tiny) // [W/m²]
+        return rho * latentHeat * w / q //  t = ρL·w/q̄ [s]
+    }
+
     /// Полное физическое время плавления
     var fullMeltingTime: Double { t_melt_phys + initialTime }
 
-    /// Начальный тепловой поток — по начальной толщине расплава
+    /// Начальный тепловой поток — по начальной толщине расплава [W/m²]
     var q_init: Double {lambda(T_ref) * deltaT / initMeltWidth}
 
-    /// Начальное время — при плавлении - по начальной толщине расплава
+    /// Начальное время  плавления (по начальной толщине расплава) [s]
     var initialTime: Double {
-        return allowMelt ? rho*latentHeat*initMeltWidth/q_init : 0
+        return allowMelt ? rho*latentHeat*initMeltWidth/q_init * (1 + Ste/2) : 0
     }
         
-    /// Чистое (pure) время плавления
+    /// Чистое (pure) время плавления [s]
     var time: Double { allowMelt ? t_melt_phys : t }
 
-    /// Шаг плавления по физике — из теплового потока на горячей стенке
+    /// Шаг плавления по физике — из теплового потока на горячей стенке [s]
     @inline(__always)
     var dTime: Double {
         let dw = meltWidth - initMeltWidth * rx_avg_old
         let q = q_bar_step < 1e-5 ? lambda(T_ref) * deltaT / meltWidth : q_bar_step
         let dt_phys = rho * latentHeat * dw / q
-        return dt_phys > 0  ? dt_phys : dt
+        return max(dt_phys, dt) * timeScale
     }
     /// Текущая толщина расплава (W̄, δ̄) [m]
     var meltWidth: Double {initMeltWidth * rx_avg}

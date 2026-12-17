@@ -77,7 +77,7 @@ extension Visualizator {
             .padding(.top, 5)
             
             HStack {
-                Text("\(dtC): \(solver.allowMelt ? solver.useEnthalpyMethod ? solver.adaptiveDt : solver.dTime : solver.dt, specifier: solver.allowMelt ? "%.1f" : "%.4f")s")
+                Text("\(dtC): \(solver.allowMelt ? solver.useEnthalpyMethod ? solver.adaptiveDtMelt : solver.dTime : solver.dt, specifier: "%.4f")s")
                 if solver.timeScale != 1 {
                     Text("\(ts): \(solver.timeScale, specifier: "%.0f").")
                 }

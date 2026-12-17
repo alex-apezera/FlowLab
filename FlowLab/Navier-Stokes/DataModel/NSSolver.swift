@@ -95,7 +95,7 @@ final class NavierStokesSolver: ObservableObject {
     @Published var W_sum: Double = 0
     /// ∫ N̄u dt,  [s], интегральный накопитеть мгновенного числа N̄u
     @Published var Nu_sum: Double = 0
-    /// q̄ₘ, [W/m²],  мгновенный тепловой поток на шаге
+    /// q̄ₘ, [W/m²],  мгновенный тепловой поток на фронте на шаге
     @Published var q_front: Double = 0
     /// q̄, [W/m²],  мгновенный тепловой поток на шаге
     @Published var q_bar_step = 0.0
@@ -179,8 +179,8 @@ final class NavierStokesSolver: ObservableObject {
     
     /// адаптивный шаг при плавлении [s]
     var adaptiveDtMelt = 0.001
-    /// адаптивный шаг (предварительная оценка) [s]
-    var adaptiveDt = 0.001
+    /// сглаживание теплового потока на фронте плавления [W/m²]
+//    var q_front_prev = 0.0
     /// предыдущий объём расплава [m³]
     var prevTotalLiquidVol: Double = 0.0
     

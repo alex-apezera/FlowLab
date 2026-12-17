@@ -48,6 +48,9 @@ extension NavierStokesSolver {
         // Попытка ускорения при откатах ранее
         tryAcceleration()
         
+        // Пересчёт адаптивного шага плавления (CFL-melt)
+        updateAdaptiveMeltDt()
+        
         // Расчет объёма расплава,скорости плавления,тепловых потоков 
         useEnthalpyMethod ?
         frontState(&heatFluxW, &heatFluxE, &heatDiff) :

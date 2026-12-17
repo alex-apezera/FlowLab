@@ -93,10 +93,10 @@ extension Visualizator {
                     .position(x: width/2, y: height + 10)
                 
                 // Заголовок оси Y с вертикальным расположением
-                Text(yTitle)
-                    .font(.system(size: fontValueSize))
-                    .rotationEffect(.degrees(-90))
-                    .position(x: -8, y: height/2)
+//                Text(yTitle)
+//                    .font(.system(size: fontValueSize))
+//                    .rotationEffect(.degrees(-90))
+//                    .position(x: -8, y: height/2)
                 
                 // Кривая зависимости value от шага (step)
                 Path { path in
@@ -126,7 +126,7 @@ extension Visualizator {
                     .position(x: width - 40, y: height - 30)
             }
             .padding(.bottom,5)
-            .padding(.horizontal,5)
+//            .padding(.horizontal,5)
         }
         .frame(height: frameHeight)
     }
