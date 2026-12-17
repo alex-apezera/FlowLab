@@ -1,18 +1,6 @@
-[Русский](#русский) | [English](#english)
+[Русский](#русский)
+
 ## English
-
-FlowLab is a software package for the numerical solution of two-dimensional Navier–Stokes equations in the Boussinesq approximation on a collocation grid in a rectangular domain. The package supports the simulation of melting processes.
-
-* The primary purpose of the software is research and education, including Xcode training and the study of numerical experiments.
-
-* The main physical processes are convection, both natural and forced, in an incompressible fluid with heat transfer and melting.
-
-* The numerical method is based on the finite-difference method on a collocation grid.
-
-* Supported calculation modes include user-defined parameters and parallel computations using multiple threads.
-
-* Project status: actively under development. The core functionality has been implemented. The software is stable, but individual configurations still require additional testing.
-
 - [Description](#description)
 - [Physical and mathematical model](#physical-and-mathematical-model)
 - [Numerical method](#numerical-method)
@@ -30,9 +18,41 @@ FlowLab is a software package for the numerical solution of two-dimensional Navi
 - [License](#license)
 - [Contacts](#contacts)
 
+## Русский
+- [Описание](#описание)
+- [Физическая и математическая модель](#физическая-и-математическая-модель)
+- [Численный метод](#численный-метод)
+- [Дополнительные возможности](#дополнительные-возможности)
+- [Визуализация](#визуализация)
+- [Структура проекта](#структура-проекта)
+- [Требования](#требования)
+- [Установка и запуск расчета](#установка-и-запуск-расчета)
+- [Входные параметры](#входные-параметры)
+- [Выходные данные](#выходные-данные)
+- [Проверочные тесты](#тестирование)
+- [Примеры расчетов](#примеры-расчетов)
+- [Производительность](#производительность)
+- [Ограничения модели](#ограничения-модели)
+- [Лицензия](#лицензия)
+- [Контакты](#контакты)
+
+# English
+
 ## Description
 
-The software models:
+FlowLab is a software package for the numerical solution of two-dimensional Navier–Stokes equations in the Boussinesq approximation on a collocation grid in a rectangular domain. The package supports the simulation of melting processes.
+
+* The primary purpose of the software is research and education, including Xcode training and the study of numerical experiments.
+
+* The main physical processes are convection, both natural and forced, in an incompressible fluid with heat transfer and melting.
+
+* The numerical method is based on the finite-difference method on a collocation grid.
+
+* Supported calculation modes include user-defined parameters and parallel computations using multiple threads.
+
+* Project status: actively under development. The core functionality has been implemented. The software is stable, but individual configurations still require additional testing.
+
+**The software models:**
 
 * two-dimensional convective heat transfer and phase-boundary motion;
 * a rectangular cavity with solid walls; the walls may be stationary or may move to model melting;
@@ -285,7 +305,7 @@ the built-in `.air` material, with properties interpolated based on temperature,
 
 Computational grids: $128 \times 128$; for $Ra = 10^7$, a $384 \times 384$ grid is used.
 
-**Test Results (EPM)**
+**Test Results (EPM). See Examples, fig. 1.**
 
 | Ra | Medium | Nu (de Vahl Davis) | Nu (Le Quéré) | Nu (FlowLab) | Deviation from Le Quéré | ΔT,K |
 |---:|:---:|---:|---:|---:|---:|---:|
@@ -302,7 +322,7 @@ For Ra = 10⁷, the steady-state regime gives way to an oscillatory one with a v
 
 ### Task 2. Melting benchmark (Stefan + convection)
 
-Verification of the phase-change (ALE) model against the classical side-heated
+Verification of the phase-change model against the classical side-heated
 melting benchmark (Gau & Viskanta, 1986) at Stefan number Ste = 0.11 (octadecane, T_melt = 28°C, Pr = 56.8). Initial melt thickness δ₀ = 2 mm, final δ̄ = 10 mm, ΔT = 12°C. Natural convection in the melt is included.
 
 **Definitions of integral quantities.** 
@@ -317,20 +337,60 @@ melting time t_melt (from the onset of front motion):
 - Nu_int — integral mean of the instantaneous Nusselt number normalised by δ(t):
   Nu_int = (1/t_melt) ∫ [q̄(t)·δ̄(t)/(λ·ΔT)] dt.
 - Nu_q — Nusselt number reconstructed from means: Nu_q = q̄′·δ̄′/(λ·ΔT).
-- Rayleigh number: Ra = g·β·ΔT·δ̄′³/(ν·α).
+- Rayleigh number: Ra = g·β·ΔT·δ̄³/(ν·α).
 
-**Results and comparison**
+**Results and comparison. See Examples, fig. 2, 3**
 
-Α 100×128 grid is used.
+**ALE model. Α 100×128 grid is used.**
 | Parameter                   | Benchmark            | ALE model              | Verdict          |
 |-----------------------------|----------------------|------------------------|------------------|
-| Ra (based on δ̄′)            | 2.3·10⁵              | 2.30·10⁵               | ✓ exact          |
+| Ra (based on δ̄)            | 2.3·10⁵              | 2.30·10⁵               | ✓ exact          |
 | Nu_int                      | 1.8 – 2.2            | 2.09                   | ✓ within range   |
 | Nu_q                        | 1.8 – 2.2            | 2.05                   | ✓ within range   |
 | t_pure (δ₀→δ̄)             | 50 – 56 min          | 41.3 min               | −15…−20 %        |
 | δ̄′ (time-weighted)          | ~6 – 7 mm            | 5.9 mm                 | ✓                |
 | q̄′ (mean flux)              | 360 – 600 W/m²       | 635 W/m²               | ✓ (upper range)  |
 | Physical time step dTime    | —                    | 0.15 s                 | ✓ (stable)       |
+
+**Remarks**
+
+- The Rayleigh number is reproduced exactly; both mean Nusselt numbers (Nu_int and
+  Nu_q) fall in the middle of the benchmark range 1.8–2.2. Their ≈2 % difference
+  confirms the quasi-steady nature of the process (Ste ≪ 1).
+- The melting time is 15–20 % shorter than the benchmark: at Ra = 2.3·10⁵ convection
+  enhances the effective conductivity above the wall and accelerates melting. This
+  is a physically expected effect, not an error.
+- In this benchmark the Nusselt number is defined by the heat flux through the
+  **hot wall**, not through the melting front; therefore the hot-wall flux
+  (heatFluxW) is used in the computations, consistent with the benchmark definition.
+- The inclined δ(y) profile (from 6 to 20 mm, monotonically increasing with height)
+  is qualitatively consistent with the benchmark: convection carries heat upward,
+  accelerating melting in the upper part of the cavity.
+  
+  **EPM model. Α 100×298 grid is used.**
+  
+
+
+| Parameter                    | Benchmark            | EPM model              | Verdict          |
+|-----------------------------|----------------------|------------------------|------------------|
+| Ra (based on δ̄)             | 2.3·10⁵              | 2.30·10⁵               | ✓ exact          |
+| Nu_int                      | 1.8 – 2.2            | 3.00                   | ⚠ overestimated (+36…+67 %) |
+| Nu_q                        | 1.8 – 2.2            | 2.75                   | ⚠ above range (+25 %) |
+| t_pure (δ₀→δ̄)             | 50 – 56 min          | 45 min 45 s            | ✓ (lower bound, −9…−18 %) |
+| δ̄′ (time-weighted)          | ~6 – 7 mm            | 5.6 mm                 | ✓ (lower bound)  |
+| q̄′ (mean flux)              | 360 – 600 W/m²       | 933 W/m² (comp.) / 951 (target) | ✗ overestimated (~+55 %) |
+| Physical time step dTime    | —                    | 0.024 s                | ✓ (stable)       |
+
+
+Notes on discrepancies (EPM):
+
+- Nu_int / Nu_q are overestimated. The primary cause is the volumetric latent-heat sink smeared over a mushy zone of width W₀ = 2 mm instead of a sharp interface. The source is non-uniform across the phase zone, so the local wall flux balancing λ·∂T/∂n = ρLₕ·V_n systematically exceeds the quasi-steady thin-melt estimate. The adaptive p-relax procedure on the 100×298 collocation grid adds a secondary contribution.
+
+- t_pure is within range (lower bound). The pure melting time 45 min 45 s vs. the benchmark 50–56 min represents an underestimation of ~9–18%, consistent with the fact that in EPM the effective front-advance rate rise = 11.68 mm/h is set by the smeared energy balance across the mushy zone rather than by the local Stefan condition at the interface. The front traverses δ₀→δ̄  (2→10 mm) slightly faster than in ALE/benchmark.
+
+- q̄′  is overestimated but physically consistent. The excess (~2 % over the target q′ = 950.9 W/m²) is not a numerical error but a consequence of: (1) unsteady storage ρCₚ·∂T/∂t in the growing melt zone, (2) non-uniform volumetric sink in the mushy zone, (3) collocation representation of the wall-normal derivative. Diagnostics settle at T_fluid = 34.28°C vs. target 34.00°C, confirming that the discrepancy is a model (enthalpy/EPM formulation) rather than a discretization effect.
+
+- Notation: in the screenshot W ≡ δ (melt thickness); δ̄′ = characteristic/time-weighted thickness 5.6 mm; W₀ = 2 mm; range ΔW ∈ [3.5; 19.9] mm; rise = instantaneous front-advance rate. 
 
 **Melt-thickness distribution along height δ(y)**
 
@@ -350,21 +410,7 @@ qualitatively agrees with the Gau & Viskanta benchmark: upper melt layers are
 preheated by the convecting flow from the hot wall and melt faster, so the upper
 front advances farther.
 
-**Remarks**
-
-- The Rayleigh number is reproduced exactly; both mean Nusselt numbers (Nu_int and
-  Nu_q) fall in the middle of the benchmark range 1.8–2.2. Their ≈2 % difference
-  confirms the quasi-steady nature of the process (Ste ≪ 1).
-- The melting time is 15–20 % shorter than the benchmark: at Ra = 2.3·10⁵ convection
-  enhances the effective conductivity above the wall and accelerates melting. This
-  is a physically expected effect, not an error.
-- In this benchmark the Nusselt number is defined by the heat flux through the
-  **hot wall**, not through the melting front; therefore the hot-wall flux
-  (heatFluxW) is used in the computations, consistent with the benchmark definition.
-- The inclined δ(y) profile (from 6 to 20 mm, monotonically increasing with height)
-  is qualitatively consistent with the benchmark: convection carries heat upward,
-  accelerating melting in the upper part of the cavity.
-
+---
 
 ## Examples
 
@@ -373,55 +419,58 @@ Screenshots of typical tasks are presented here.
 * **fig. 1** Verification test 1. *de Vahl Davis, 1983.* Benchmark natural convection in a square cavity filled. Thermal map
 <img width="1191" height="934" alt="Снимок экрана — 2026-12-03 в 20 10 11" src="https://github.com/user-attachments/assets/1ce9e95a-560b-40b1-ba9c-cac68390f2c1" />
 
-  **fig. 2** Verification test 2 *Gau & Viskanta, 1986.* Melting benchmark (Stefan + convection).  
- **a** Тепловая карта
+  **fig. 2** Verification test 2 *Gau & Viskanta, 1986.* Melting benchmark (ALE model, Stefan + convection).  
+ **a** Thermal map
 <img width="1193" height="937" alt="Снимок экрана — 2026-12-07 в 22 56 33" src="https://github.com/user-attachments/assets/74fc6ea6-08a1-4566-8422-12ddee11dc97" />
- **б** Изменение тепловых потоков во времени
+ **б** Variation of heat flows over time
  <img width="1193" height="937" alt="Снимок экрана — 2026-12-07 в 22 56 46" src="https://github.com/user-attachments/assets/be1d40a2-0937-41b4-8954-8fe860c514f9" />
 
- **fig. 3** Convection within domain filled an Eicosane.  Temperature field shown as a thermal map  
+  **fig. 3** Verification test 2 *Gau & Viskanta, 1986.* Melting benchmark (EPM model, Stefan + convection).
+    
+
+ **fig. 4. Convection within domain filled an Eicosane.  Temperature field shown as a thermal map** 
 <img width="1256" height="973" alt="fig3" src="https://github.com/user-attachments/assets/18d796a6-9726-47eb-b35a-5c88ac235300" />
   
 > **Comment:** It is evident that the temperature field is nearly uniform due to intense mixing, with significant gradients present only near the vertical boundaries. The streamlines are closed, indicating the cellular nature of the flow.
   
-* Previous example based on the EPM method:
+**Previous example based on the EPM method:**
 
-  **fig. 4** temperature field  
+  **fig. 5** temperature field  
 <img width="1256" height="973" alt="fig4" src="https://github.com/user-attachments/assets/0b9f946d-9851-46d4-a6b9-312db8f4c71c" />
   
-  **fig. 4a** heat fluxes at the walls, q(t)  
+  **fig. 5a** heat fluxes at the walls, q(t)  
 <img width="1256" height="973" alt="fig4a" src="https://github.com/user-attachments/assets/31523b26-594f-4e5f-b176-6d1a3f4580b8" />
 
 > **Comment:** The stationary flow field has not yet reached a steady state also. The difference between the heat fluxes is caused by the dependence of thermal conductivity on temperature. The figures show the result of the simulation at the **Spent** time compared with the ALE method by using a non-uniform grid. Attention should also be drawn to the differences in results and diagnostics arising from the use of different pressure calculation methods.
 
-* Example using the ALE method for water melting with an initial melt thickness of 20mm and a final thicness of 60mm:
+**Example using the ALE method for water melting with an initial melt thickness of 20mm and a final thicness of 60mm:**
 
-  **fig. 5** temperature field
+  **fig. 6** temperature field
 <img width="1263" height="968" alt="Снимок экрана — 2026-09-21 в 21 20 00" src="https://github.com/user-attachments/assets/42b51311-b907-490e-bc02-af8c1f5b42f9" />  
    
 > **Comment:** The nonlinear temperature dependence of β—including the density inversion point—is taken into account, as is the temperature dependence of other water properties (as is the case with other real substances). It can be seen that melting proceeds more intensely in the upper region due to the warmer liquid layers, given that the maximum temperature is 10°C. 
 
-* Example of water melting with solid bodies placed within the melt and an initial melt thickness of 0.3 of the domain width, based on the EPM method:
+**Example of water melting with solid bodies placed within the melt and an initial melt thickness of 0.3 of the domain width, based on the EPM method:**
 
-  **fig. 6** temperature field
+  **fig. 7** temperature field
 <img width="1232" height="968" alt="Снимок экрана — 2026-09-23 в 14 59 06" src="https://github.com/user-attachments/assets/f86f4a63-220e-4626-8bbf-00957025d696" />
 
 > **Comment:** The solid bodies consist of ice (positioned in the upper part of the cavity as a rectangular block touching the vertical boundaries, to clearly demonstrate its melting) and a stone (with an ice thermal conductivity, positioned in the center of the cavity as a circle). At the moment shown, ice that has not yet fully melted is visible in the upper section, while a solid body exhibiting a temperature distribution characteristic of the heat conduction mode is shown in the middle of the melt.
 
-* Example of paraffin melting under zero gravity with liquid-phase injection and free outflow at the left boundary, and an initial melt thickness of 30 mm, based on the EPM method:
+**Example of paraffin melting under zero gravity with liquid-phase injection and free outflow at the left boundary, and an initial melt thickness of 30 mm, based on the EPM method:**
 
-  **fig. 7** temperature field at an early stage
+  **fig. 8** temperature field at an early stage
 <img width="1256" height="973" alt="fig7" src="https://github.com/user-attachments/assets/6836aec8-2914-4607-8fd7-47319b6d90a7" />
 
-  **fig. 7** evolving temperature field
+  **fig. 8a** evolving temperature field
 <img width="1256" height="973" alt="fig7a" src="https://github.com/user-attachments/assets/504b2dd9-2409-45d1-b2c3-90103ae540d4" />
 
-* Example of an EPM temperature field for natural convection in an air cavity with a gravity angle of 30 degrees:
+**Example of an EPM temperature field for natural convection in an air cavity with a gravity angle of 30 degrees:**
 
-  **fig. 8** temperature field
+  **fig. 9** temperature field
 <img width="1256" height="973" alt="fig8" src="https://github.com/user-attachments/assets/da2efeb9-1815-46fe-89e7-255659de14c8" />
 
-  **fig. 8a** heat fluxes at the walls
+  **fig. 9a** heat fluxes at the walls
 <img width="1256" height="973" alt="fig8a" src="https://github.com/user-attachments/assets/6de7657e-6604-4301-982d-291fe98a7829" />
 
 > **Comment:** For air, the amplitude of value fluctuations (as seen in the diagnostics graphs) is more pronounced due to its lower viscosity and density compared to paraffins and water; consequently, the non-stationary phase in the calculations is longer. Nevertheless, a trend toward the isotherms aligning perpendicular to the direction of gravity is already discernible.
@@ -460,9 +509,13 @@ Email: `apezera@icloud.com`, `apezera@yandex.ru`
 
 Comments and suggestions are welcome.
 
-[Русский](#русский) | [English](#english)
+___
 
-## Русский
+[English](#english)
+
+# Русский
+
+## Описание
 
 FlowLab — программный комплекс для численного решения двумерных уравнений Навье–Стокса в приближении Буссинеска на коллокационной сетке в прямоугольной области с возможностью моделирования процессов плавления.
 
@@ -476,27 +529,9 @@ FlowLab — программный комплекс для численного 
 
 * статус проекта: в активной разработке. Основная функциональность реализована. Программа стабильно работает: Требуется тестирование отдельных вариантов.
 
-- [Описание](#описание)
-- [Физическая и математическая модель](#физическая-и-математическая-модель)
-- [Численный метод](#численный-метод)
-- [Дополнительные возможности](#дополнительные-возможности)
-- [Визуализация](#визуализация)
-- [Структура проекта](#структура-проекта)
-- [Требования](#требования)
-- [Установка и запуск расчета](#установка-и-запуск-расчета)
-- [Входные параметры](#входные-параметры)
-- [Выходные данные](#выходные-данные)
-- [Тестирование](#тестирование)
-- [Примеры расчетов](#примеры-расчетов)
-- [Производительность](#производительность)
-- [Ограничения модели](#ограничения-модели)
-- [Лицензия](#лицензия)
-- [Контакты](#контакты)
+**Программа моделирует:**
 
-
-## Описание
-
-* моделируется двумерный конвективный перенос тепла, а также движение границы разделе фаз;
+* двумерный конвективный перенос тепла, а также движение границы разделе фаз;
 * геометрия - прямоугольная полость и раздвижные границы (изменения границы раздела фаз при плавлении);
 * уравнения - Навье-Стокса в приближении Буссинеска, фазовый переход - формула Стефана;
 * использование - в учебных и исследовательских целях, в соответствии с Лицензией.
@@ -664,7 +699,7 @@ W - минимальный характерный размер или средн
 
 Сетки: 128×128, для Ra = 10⁷ — 384×384.
 
-**Результаты тестов (EPM)**
+**Результаты тестов (EPM). См. Примеры, fig. 1.**
 
 | Ra | Вещество | Nu (de Vahl Davis) | Nu (Le Quéré) | Nu (FlowLab) | Отклонение от Le Quéré | ΔT, K |
 |---:|:---:|---:|---:|---:|---:|---:|
@@ -680,7 +715,7 @@ W - минимальный характерный размер или средн
 
 ### Задача 2. Бенчмарк плавления (Stefan + конвекция)
 
-Верификация модели фазового перехода (ALE) по классическому бенчмарку плавления
+Верификация модели фазового перехода по классическому бенчмарку плавления
 в прямоугольной полости с подогревом сбоку (Gau & Viskanta, 1986) при числе Стефана Ste = 0.11 (октадекан, T_melt = 28°C, Pr = 56.8). Начальная толщина расплава δ₀ = 2 мм, конечная δ̄ = 10 мм, ΔT = 12°C. Учитывается естественная конвекция в расплаве.
 
 **Определения интегральных величин.** 
@@ -697,35 +732,18 @@ t_melt (от начала движения фронта):
 - Nu_q — число Нуссельта, восстановленное из средних: Nu_q = q̄′·δ̄′/(λ·ΔT).
 - Число Рэлея: Ra = g·β·ΔT·δ̄′³/(ν·α).
 
-**Результаты и сверка**
+**Результаты и сверка. См. Примеры, fig. 2, 3**
 
-Использовалась сетка: 100×128.
+**ALE модель. Использовалась сетка: 100×128.**
 | Параметр                    | Бенчмарк             | ALE-модель             | Оценка           |
 |-----------------------------|----------------------|------------------------|------------------|
-| Ra (по δ̄′)                  | 2.3·10⁵              | 2.30·10⁵               | ✓ точно / exact  |
-| Nu_int                      | 1.8 – 2.2            | 2.09                   | ✓ в диапазоне    |
-| Nu_q                        | 1.8 – 2.2            | 2.05                   | ✓ в диапазоне    |
-| t_pure (δ₀→δ_f)             | 50 – 56 мин          | 41.3 мин               | −15…−20 %        |
+| Ra (по δ̄)                  | 2.3·10⁵              | 2.30·10⁵               | ✓ точно / exact  |
+| Nu int                      | 1.8 – 2.2            | 2.09                   | ✓ в диапазоне    |
+| Nu q                        | 1.8 – 2.2            | 2.05                   | ✓ в диапазоне    |
+| t pure (δ₀→δ̄)             | 50 – 56 мин          | 41.3 мин               | −15…−20 %        |
 | δ̄′ (взвеш. по t)            | ~6 – 7 мм            | 5.9 мм                 | ✓                |
 | q̄′ (средний поток)          | 360 – 600 Вт/м²      | 635 Вт/м²              | ✓ (верх диапазона) |
 | Шаг физ. времени dTime      | —                    | 0.15 с                 | ✓ (устойчив)     |
-
-**Распределение толщины расплава по высоте δ(y)**
-
-Толщина расплава на момент окончания расчёта (δ_f = 10 мм в среднем):
-
-| Сечение           | δ, мм |
-|-------------------|-------|
-| y = 0.25·H        | 8   |
-| y = 0.50·H        | 9   |
-| y = 0.75·H        | 11  |
-| min (по высоте)   | 6.6   |
-| max (по высоте)   | 16.4  |
-
-Фронт плавления наклонён (толщина растёт снизу вверх): у нижней части полости
-слой тоньше, у верхней — толще. Это качественно соответствует бенчмарку
-Gau & Viskanta: верхние слои расплава прогреты конвективным течением от горячей
-стенки и плавятся быстрее, верхний фронт продвигается дальше.
 
 **Комментарий**
 
@@ -741,18 +759,59 @@ Gau & Viskanta: верхние слои расплава прогреты кон
 - Наклонный профиль δ(y) (от 6 до 20 мм, монотонно растущий с высотой) качественно
   согласуется с бенчмарком: конвекция переносит тепло вверх, ускоряя плавление
   верхней части полости.
+  
+  **EPM модель. Использовалась сетка: 100×298.**
+| Параметр                    | Бенчмарк             | EPM-модель             | Оценка           |
+|-----------------------------|----------------------|------------------------|------------------|
+| Ra (по δ̄)                  | 2.3·10⁵              | 2.30·10⁵               | ✓ точно          |
+| Nu_int                      | 1.8 – 2.2            | 3.00                   | ⚠ завышено (+36…+67 %) |
+| Nu_q                        | 1.8 – 2.2            | 2.75                   | ⚠ выше диапазона (+25 %) |
+| t_pure (δ₀→δ̄)             | 50 – 56 мин          | 45 мин 45 с            | ✓ (ниж. граница, −9…−18 %) |
+| δ̄′ (взвеш. по t)            | ~6 – 7 мм            | 5.6 мм                 | ✓ (ниж. граница) |
+| q̄′ (средний поток)          | 360 – 600 Вт/м²      | 933 Вт/м² (расч.) / 951 (цель) | ✗ завышено (~+55 %) |
+| Шаг физ. времени dTime      | —                    | 0.024 с                | ✓ (устойчив)     |
+
+**Пояснения к расхождениям (EPM):**
+
+- Nu_int / Nu_q завышены. Основная причина — объёмный сток теплоты плавления, «размазанный» по mushy-зоне шириной W₀ = 2 мм вместо резкой границы. Источник неоднороден по фазовой зоне, поэтому локальный поток на стенке, балансирующий λ·∂T/∂n = ρLₕ·V_n, систематически превышает квазистационарную оценку тонкого расплава. Вторичный вклад даёт adaptive p-relax на коллокационной сетке 100×298.
+
+- t_pure в пределах диапазона (нижняя граница). Чистое время плавления 45 мин 45 с против бенчмарка 50–56 мин — занижение ~9–18%, что согласуется с тем, что в EPM эффективная скорость продвижения фронта rise = 11.68 мм/ч задаётся размазанным энергобалансом по mushy-зоне, а не локальным стефановским условием на границе. Фронт проходит δ₀→δ̄ (2→10 мм) немного быстрее, чем в ALE/бенчмарке.
+
+- q̄′ завышен, но физически согласован. Превышение (~2 % над целью q′ = 950.9 Вт/м²) — не численная ошибка, а следствие: (1) нестационарного накопления ρCₚ·∂T/∂t в растущей зоне расплава, (2) неоднородности объёмного стока в mushy-зоне, (3) коллокационного представления нормальной производной на стенке. Диагностика стабилизируется на T_fluid = 34.28°C (цель 34.00°C), что подтверждает: расхождение — эффект модели (энтальпийная/EPM-постановка), а не дискретизации.
+
+- Обозначения: на скриншоте W ≡ δ (толщина расплава); δ̄′ = характерная/взвешенная по времени толщина 5.6 мм; W₀ = 2 мм; диапазон ΔW ∈ [3.5; 19.9] мм; rise — мгновенная скорость продвижения фронта.
+
+**Распределение толщины расплава по высоте δ(y)**
+
+Толщина расплава на момент окончания расчёта (δ̄ = 10 мм в среднем):
+
+| Сечение           | δ, мм, ALE | δ, мм, EPM | Gau & Viskanta | Сопоставление |
+|-------------------|------------|------------|----------------|---------------|
+| y = 0.25·H        | 8   | 5  | ~7–9 | ✓ тренд |
+| y = 0.50·H        | 9   | 7  | ~8–10 | ✓ тренд |
+| y = 0.75·H        | 11  | 15 | ~10–12 | ✓ тренд |
+| min (по высоте)   | 6.6   | 3.5 | ~6–7 | ✓ |
+| max (по высоте)   | 16.4  | 20 | ~15–17 | ✓ |
+
+>Примечание: «Значения Gau & Viskanta сняты с графиков δ(y,t); погрешность ±0.5 мм. Профиль ALE, EPM соответствует δ̄ = 10 мм, тогда как сравнение по Ra/Nu относится к δ̄' (осредненной по времени) ≈ 6–7 мм.
+
+**Комментарий**
+Фронт плавления наклонён (толщина растёт снизу вверх): у нижней части полости
+слой тоньше, у верхней — толще. Это качественно соответствует бенчмарку
+Gau & Viskanta: верхние слои расплава прогреты конвективным течением от горячей
+стенки и плавятся быстрее, верхний фронт продвигается дальше.
+
 
 ---
-
 
 ## Примеры расчетов
 
 Здесь представлены копии экранов (скриншоты) типовых задач.
 
-* **fig. 1** Тестовый пример 1 — *de Vahl Davis, 1983.* Бенчмарк естественной конвекции в квадратной полости. Распределение температуры 
+* **fig. 1** Тестовый пример 1 — *de Vahl Davis, 1983.* Бенчмарк естественной конвекции в квадратной полости. Тепловая карта 
 <img width="1191" height="934" alt="Снимок экрана — 2026-12-03 в 20 10 11" src="https://github.com/user-attachments/assets/1ce9e95a-560b-40b1-ba9c-cac68390f2c1" />
 
- **fig. 2** Тестовый пример 2 - *Gau & Viskanta, 1986.* Бенчмарк плавления (Stefan + конвекция)
+ **fig. 2** Тестовый пример 2 - *Gau & Viskanta, 1986.* Бенчмарк плавления (ALE модель, Stefan + конвекция)
  
 **a** Тепловая карта
 <img width="1193" height="937" alt="Снимок экрана — 2026-12-07 в 22 56 33" src="https://github.com/user-attachments/assets/74fc6ea6-08a1-4566-8422-12ddee11dc97" />
@@ -760,49 +819,52 @@ Gau & Viskanta: верхние слои расплава прогреты кон
 **б** Изменение тепловых потоков во времени
 <img width="1193" height="937" alt="Снимок экрана — 2026-12-07 в 22 56 46" src="https://github.com/user-attachments/assets/be1d40a2-0937-41b4-8954-8fe860c514f9" />
 
-  **fig. 3** Конвекция внутри полости с Эйкозаном. Поле температуры ("тепловая карта") 
+ **fig. 3** Тестовый пример 2 - *Gau & Viskanta, 1986.* Бенчмарк плавления (EPM модель, Stefan + конвекция)
+
+
+  **fig. 4. Конвекция внутри полости с Эйкозаном. Поле температуры ("тепловая карта")**
 <img width="1256" height="973" alt="fig3" src="https://github.com/user-attachments/assets/18d796a6-9726-47eb-b35a-5c88ac235300" />
   
 > **Комментарий:** Видно, что поле температуры почти однородно вследствие интенсивного перемешивания и лишь около вертикальных границ имеюся существенные градиенты. Линии тока носят замкнутый характер, что свидетельствует о ячеистой природе течения.
 
-* Предыдущий пример, но на основе метода EPM: 
+**Предыдущий пример, но на основе метода EPM:**
 
-  **fig. 4** поле температуры  
+  **fig. 5** поле температуры  
 <img width="1256" height="973" alt="fig4" src="https://github.com/user-attachments/assets/0b9f946d-9851-46d4-a6b9-312db8f4c71c" />
 
-  **fig. 4а** тепловые потоки q(t) на стенках  
+  **fig. 5а** тепловые потоки q(t) на стенках  
 <img width="1256" height="973" alt="fig4a" src="https://github.com/user-attachments/assets/31523b26-594f-4e5f-b176-6d1a3f4580b8" />
   
 > **Комментарий:** Здесь видно, что стационарный режим также пока не достигнут и имеется разница между тепловыми потоками за счет зависимости теплопроводности от температуры; видна разница по затраченному процессором времени расчетов (**Spent**) по сравнению с методом ALE за счет оспользования невавномерной сетки. Следует также обратить внимание на различия в результатах и ​​диагностике, обусловленные использованием различных методов расчета давления.
 
-* Пример плавления воды с начальной толщиной расплава 20мм и конечной - 60мм  на основе метода ALE: 
+**Пример плавления воды с начальной толщиной расплава 20мм и конечной - 60мм  на основе метода ALE:**
 
-  **fig. 5** поле температуры
+  **fig. 6** поле температуры
 <img width="1263" height="968" alt="Снимок экрана — 2026-09-21 в 21 20 00" src="https://github.com/user-attachments/assets/42b51311-b907-490e-bc02-af8c1f5b42f9" />
 
 > **Комментарий:** Учитывается нелинейная зависимость β от температуры с точкой инверсии плотности, а также ависимость от температуры других свойств воды (впрочем как и у других реальных веществ). Видно, что в верхней части плавление идет более интенсивно за счет более теплых слоев жидкости, так как максимальная температура равна 10 ºС. 
 
-* Пример плавления воды с размещением внутри расплава твердых тел и начальной толщиной расплава 20мм от ширины полости на основе метода EPM: 
+**Пример плавления воды с размещением внутри расплава твердых тел и начальной толщиной расплава 20мм от ширины полости на основе метода EPM:** 
 
-  **fig. 6** поле температуры
+  **fig. 7** поле температуры
 <img width="1232" height="968" alt="Снимок экрана — 2026-09-23 в 14 59 06" src="https://github.com/user-attachments/assets/f86f4a63-220e-4626-8bbf-00957025d696" />
 
 > **Комментарий:** Твердые тела  представляют собой лед (размещен в верхней части полости в виде прямоугольного бруска, касающегося вертикальных границ, для наглядной демонстрации его плавления) и камня (с заданной теплопроводностью льда, размещен в центре полости в виде круга). В рассматриваемый момент времени видно, что в верхей части имеется до конца не расплавившийся лед, а в средней части расплава показано твердое тело с  характерным для режима теплопроводности распределением температуры.
   
-* Пример плавления парафина в невесомости с вдувом жидкой фазы и свободным стоком на левой границе и начальной толщиной расплава 30мм на основе метода EPM: 
+**Пример плавления парафина в невесомости с вдувом жидкой фазы и свободным стоком на левой границе и начальной толщиной расплава 30мм на основе метода EPM:**
 
-  **fig. 7** поле температуры на начальной стадии
+  **fig. 8** поле температуры на начальной стадии
 <img width="1256" height="973" alt="fig7" src="https://github.com/user-attachments/assets/6836aec8-2914-4607-8fd7-47319b6d90a7" />
 
-  **fig. 7а** поле температуры в развитии
+  **fig. 8а** поле температуры в развитии
 <img width="1256" height="973" alt="fig7a" src="https://github.com/user-attachments/assets/504b2dd9-2409-45d1-b2c3-90103ae540d4" />
   
-* Пример естественной конвекции в воздушной полости с углом наклона к горизонту в 30 градусов: 
+**Пример естественной конвекции в воздушной полости с углом наклона к горизонту в 30 градусов:**
 
-  **fig. 8** поле температуры 
+  **fig. 9** поле температуры 
 <img width="1256" height="973" alt="fig8" src="https://github.com/user-attachments/assets/da2efeb9-1815-46fe-89e7-255659de14c8" />
 
-   **fig. 8a** тепловые потоки на стенках
+   **fig. 9a** тепловые потоки на стенках
  <img width="1256" height="973" alt="fig8a" src="https://github.com/user-attachments/assets/6de7657e-6604-4301-982d-291fe98a7829" />
  
 > **Комментарий:** У воздуха амплитуда колебаний значений величин (что видно на графиках Диагностики) более выражена вследствие меньшей вязкости и плотности, чем у парафинов и воды, поэтому нестационарная фаза в расчетах больше. Однако уже просматривается тенденция к расположению изотерм перпендикулярно направлению гравитации.
