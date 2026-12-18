@@ -416,17 +416,17 @@ Melt thickness at the end of the simulation (δ̄ = 10 mm on average):
 
 Screenshots of typical tasks are presented here.
 
-* **fig. 1** Verification test 1. *de Vahl Davis, 1983.* Benchmark natural convection in a square cavity filled. Thermal map
+**fig. 1** Verification test 1. *de Vahl Davis, 1983.* Benchmark natural convection in a square cavity filled. Thermal map
 <img width="1191" height="934" alt="Снимок экрана — 2026-12-03 в 20 10 11" src="https://github.com/user-attachments/assets/1ce9e95a-560b-40b1-ba9c-cac68390f2c1" />
 
-  **fig. 2** Verification test 2 *Gau & Viskanta, 1986.* Melting benchmark (ALE model, Stefan + convection).  
- **a** Thermal map
+**fig. 2** Verification test 2 *Gau & Viskanta, 1986.* Melting benchmark (ALE model, Stefan + convection).  
+**a** Thermal map
 <img width="1193" height="937" alt="Снимок экрана — 2026-12-07 в 22 56 33" src="https://github.com/user-attachments/assets/74fc6ea6-08a1-4566-8422-12ddee11dc97" />
  **б** Variation of heat flows over time
  <img width="1193" height="937" alt="Снимок экрана — 2026-12-07 в 22 56 46" src="https://github.com/user-attachments/assets/be1d40a2-0937-41b4-8954-8fe860c514f9" />
 
-  **fig. 3** Verification test 2 *Gau & Viskanta, 1986.* Melting benchmark (EPM model, Stefan + convection).
-    
+**fig. 3** Verification test 2 *Gau & Viskanta, 1986.* Melting benchmark (EPM model, Stefan + convection).
+<img width="1191" height="934" alt="Снимок экрана — 2026-12-03 в 20 10 11" src="https://github.com/user-attachments/assets/54b06083-03f4-4f74-8016-96aa519383d7" />   
 
  **fig. 4. Convection within domain filled an Eicosane.  Temperature field shown as a thermal map** 
 <img width="1256" height="973" alt="fig3" src="https://github.com/user-attachments/assets/18d796a6-9726-47eb-b35a-5c88ac235300" />
@@ -435,42 +435,42 @@ Screenshots of typical tasks are presented here.
   
 **Previous example based on the EPM method:**
 
-  **fig. 5** temperature field  
+**fig. 5** temperature field  
 <img width="1256" height="973" alt="fig4" src="https://github.com/user-attachments/assets/0b9f946d-9851-46d4-a6b9-312db8f4c71c" />
   
-  **fig. 5a** heat fluxes at the walls, q(t)  
+**fig. 5a** heat fluxes at the walls, q(t)  
 <img width="1256" height="973" alt="fig4a" src="https://github.com/user-attachments/assets/31523b26-594f-4e5f-b176-6d1a3f4580b8" />
 
 > **Comment:** The stationary flow field has not yet reached a steady state also. The difference between the heat fluxes is caused by the dependence of thermal conductivity on temperature. The figures show the result of the simulation at the **Spent** time compared with the ALE method by using a non-uniform grid. Attention should also be drawn to the differences in results and diagnostics arising from the use of different pressure calculation methods.
 
 **Example using the ALE method for water melting with an initial melt thickness of 20mm and a final thicness of 60mm:**
 
-  **fig. 6** temperature field
+**fig. 6** temperature field
 <img width="1263" height="968" alt="Снимок экрана — 2026-09-21 в 21 20 00" src="https://github.com/user-attachments/assets/42b51311-b907-490e-bc02-af8c1f5b42f9" />  
    
 > **Comment:** The nonlinear temperature dependence of β—including the density inversion point—is taken into account, as is the temperature dependence of other water properties (as is the case with other real substances). It can be seen that melting proceeds more intensely in the upper region due to the warmer liquid layers, given that the maximum temperature is 10°C. 
 
 **Example of water melting with solid bodies placed within the melt and an initial melt thickness of 0.3 of the domain width, based on the EPM method:**
 
-  **fig. 7** temperature field
+**fig. 7** temperature field
 <img width="1232" height="968" alt="Снимок экрана — 2026-09-23 в 14 59 06" src="https://github.com/user-attachments/assets/f86f4a63-220e-4626-8bbf-00957025d696" />
 
 > **Comment:** The solid bodies consist of ice (positioned in the upper part of the cavity as a rectangular block touching the vertical boundaries, to clearly demonstrate its melting) and a stone (with an ice thermal conductivity, positioned in the center of the cavity as a circle). At the moment shown, ice that has not yet fully melted is visible in the upper section, while a solid body exhibiting a temperature distribution characteristic of the heat conduction mode is shown in the middle of the melt.
 
 **Example of paraffin melting under zero gravity with liquid-phase injection and free outflow at the left boundary, and an initial melt thickness of 30 mm, based on the EPM method:**
 
-  **fig. 8** temperature field at an early stage
+**fig. 8** temperature field at an early stage
 <img width="1256" height="973" alt="fig7" src="https://github.com/user-attachments/assets/6836aec8-2914-4607-8fd7-47319b6d90a7" />
 
-  **fig. 8a** evolving temperature field
+**fig. 8a** evolving temperature field
 <img width="1256" height="973" alt="fig7a" src="https://github.com/user-attachments/assets/504b2dd9-2409-45d1-b2c3-90103ae540d4" />
 
 **Example of an EPM temperature field for natural convection in an air cavity with a gravity angle of 30 degrees:**
 
-  **fig. 9** temperature field
+**fig. 9** temperature field
 <img width="1256" height="973" alt="fig8" src="https://github.com/user-attachments/assets/da2efeb9-1815-46fe-89e7-255659de14c8" />
 
-  **fig. 9a** heat fluxes at the walls
+**fig. 9a** heat fluxes at the walls
 <img width="1256" height="973" alt="fig8a" src="https://github.com/user-attachments/assets/6de7657e-6604-4301-982d-291fe98a7829" />
 
 > **Comment:** For air, the amplitude of value fluctuations (as seen in the diagnostics graphs) is more pronounced due to its lower viscosity and density compared to paraffins and water; consequently, the non-stationary phase in the calculations is longer. Nevertheless, a trend toward the isotherms aligning perpendicular to the direction of gravity is already discernible.
@@ -807,10 +807,10 @@ t_melt (от начала движения фронта):
 
 Здесь представлены копии экранов (скриншоты) типовых задач.
 
-* **fig. 1** Тестовый пример 1 — *de Vahl Davis, 1983.* Бенчмарк естественной конвекции в квадратной полости. Тепловая карта 
+**fig. 1** Тестовый пример 1 — *de Vahl Davis, 1983.* Бенчмарк естественной конвекции в квадратной полости. Тепловая карта 
 <img width="1191" height="934" alt="Снимок экрана — 2026-12-03 в 20 10 11" src="https://github.com/user-attachments/assets/1ce9e95a-560b-40b1-ba9c-cac68390f2c1" />
 
- **fig. 2** Тестовый пример 2 - *Gau & Viskanta, 1986.* Бенчмарк плавления (ALE модель, Stefan + конвекция)
+**fig. 2** Тестовый пример 2 - *Gau & Viskanta, 1986.* Бенчмарк плавления (ALE модель, Stefan + конвекция)
  
 **a** Тепловая карта
 <img width="1193" height="937" alt="Снимок экрана — 2026-12-07 в 22 56 33" src="https://github.com/user-attachments/assets/74fc6ea6-08a1-4566-8422-12ddee11dc97" />
@@ -818,52 +818,52 @@ t_melt (от начала движения фронта):
 **б** Изменение тепловых потоков во времени
 <img width="1193" height="937" alt="Снимок экрана — 2026-12-07 в 22 56 46" src="https://github.com/user-attachments/assets/be1d40a2-0937-41b4-8954-8fe860c514f9" />
 
- **fig. 3** Тестовый пример 2 - *Gau & Viskanta, 1986.* Бенчмарк плавления (EPM модель, Stefan + конвекция)
+**fig. 3** Тестовый пример 2 - *Gau & Viskanta, 1986.* Бенчмарк плавления (EPM модель, Stefan + конвекция)
+<img width="1191" height="934" alt="Снимок экрана — 2026-12-03 в 20 10 11" src="https://github.com/user-attachments/assets/54b06083-03f4-4f74-8016-96aa519383d7" />
 
-
-  **fig. 4. Конвекция внутри полости с Эйкозаном. Поле температуры ("тепловая карта")**
+**fig. 4. Конвекция внутри полости с Эйкозаном. Поле температуры ("тепловая карта")**
 <img width="1256" height="973" alt="fig3" src="https://github.com/user-attachments/assets/18d796a6-9726-47eb-b35a-5c88ac235300" />
   
 > **Комментарий:** Видно, что поле температуры почти однородно вследствие интенсивного перемешивания и лишь около вертикальных границ имеюся существенные градиенты. Линии тока носят замкнутый характер, что свидетельствует о ячеистой природе течения.
 
 **Предыдущий пример, но на основе метода EPM:**
 
-  **fig. 5** поле температуры  
+**fig. 5** поле температуры  
 <img width="1256" height="973" alt="fig4" src="https://github.com/user-attachments/assets/0b9f946d-9851-46d4-a6b9-312db8f4c71c" />
 
-  **fig. 5а** тепловые потоки q(t) на стенках  
+**fig. 5а** тепловые потоки q(t) на стенках  
 <img width="1256" height="973" alt="fig4a" src="https://github.com/user-attachments/assets/31523b26-594f-4e5f-b176-6d1a3f4580b8" />
   
 > **Комментарий:** Здесь видно, что стационарный режим также пока не достигнут и имеется разница между тепловыми потоками за счет зависимости теплопроводности от температуры; видна разница по затраченному процессором времени расчетов (**Spent**) по сравнению с методом ALE за счет оспользования невавномерной сетки. Следует также обратить внимание на различия в результатах и ​​диагностике, обусловленные использованием различных методов расчета давления.
 
 **Пример плавления воды с начальной толщиной расплава 20мм и конечной - 60мм  на основе метода ALE:**
 
-  **fig. 6** поле температуры
+**fig. 6** поле температуры
 <img width="1263" height="968" alt="Снимок экрана — 2026-09-21 в 21 20 00" src="https://github.com/user-attachments/assets/42b51311-b907-490e-bc02-af8c1f5b42f9" />
 
 > **Комментарий:** Учитывается нелинейная зависимость β от температуры с точкой инверсии плотности, а также ависимость от температуры других свойств воды (впрочем как и у других реальных веществ). Видно, что в верхней части плавление идет более интенсивно за счет более теплых слоев жидкости, так как максимальная температура равна 10 ºС. 
 
 **Пример плавления воды с размещением внутри расплава твердых тел и начальной толщиной расплава 20мм от ширины полости на основе метода EPM:** 
 
-  **fig. 7** поле температуры
+**fig. 7** поле температуры
 <img width="1232" height="968" alt="Снимок экрана — 2026-09-23 в 14 59 06" src="https://github.com/user-attachments/assets/f86f4a63-220e-4626-8bbf-00957025d696" />
 
 > **Комментарий:** Твердые тела  представляют собой лед (размещен в верхней части полости в виде прямоугольного бруска, касающегося вертикальных границ, для наглядной демонстрации его плавления) и камня (с заданной теплопроводностью льда, размещен в центре полости в виде круга). В рассматриваемый момент времени видно, что в верхей части имеется до конца не расплавившийся лед, а в средней части расплава показано твердое тело с  характерным для режима теплопроводности распределением температуры.
   
 **Пример плавления парафина в невесомости с вдувом жидкой фазы и свободным стоком на левой границе и начальной толщиной расплава 30мм на основе метода EPM:**
 
-  **fig. 8** поле температуры на начальной стадии
+**fig. 8** поле температуры на начальной стадии
 <img width="1256" height="973" alt="fig7" src="https://github.com/user-attachments/assets/6836aec8-2914-4607-8fd7-47319b6d90a7" />
 
-  **fig. 8а** поле температуры в развитии
+**fig. 8а** поле температуры в развитии
 <img width="1256" height="973" alt="fig7a" src="https://github.com/user-attachments/assets/504b2dd9-2409-45d1-b2c3-90103ae540d4" />
   
 **Пример естественной конвекции в воздушной полости с углом наклона к горизонту в 30 градусов:**
 
-  **fig. 9** поле температуры 
+**fig. 9** поле температуры 
 <img width="1256" height="973" alt="fig8" src="https://github.com/user-attachments/assets/da2efeb9-1815-46fe-89e7-255659de14c8" />
 
-   **fig. 9a** тепловые потоки на стенках
+**fig. 9a** тепловые потоки на стенках
  <img width="1256" height="973" alt="fig8a" src="https://github.com/user-attachments/assets/6de7657e-6604-4301-982d-291fe98a7829" />
  
 > **Комментарий:** У воздуха амплитуда колебаний значений величин (что видно на графиках Диагностики) более выражена вследствие меньшей вязкости и плотности, чем у парафинов и воды, поэтому нестационарная фаза в расчетах больше. Однако уже просматривается тенденция к расположению изотерм перпендикулярно направлению гравитации.
