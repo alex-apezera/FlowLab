@@ -67,6 +67,8 @@ FlowLab is a software package for the numerical solution of two-dimensional Navi
 
 T - temperature, [K]≡[ºC];
 
+ΔΤ - heating value, [ºC];
+
 p - pressure, [Pa];
 
 t - time, [s];
@@ -81,7 +83,9 @@ $\mathbf{g}$ - gravity vector, [m/s²];
 
 ν - cinematic viscosity, [m²/s];
 
-L - latent heat, [W·s/kg], [J/kg];
+Lₕ - latent heat, [W·s/kg], [J/kg];
+
+Cₚ - изобарная теплоемкость, [W·s/(kg·K)];
 
 n - normal to the melt surface, [m];
 
@@ -89,7 +93,9 @@ n - normal to the melt surface, [m];
 
 ψ, ω - stream function;
 
-W - minimal width/height or average melting width, [m].
+W, δ - width of melting zone (melting thickness), [m];
+
+q - heat flux, [W/m²].
 
 
 The following equations are solved:
@@ -164,7 +170,7 @@ $$
 * The EPM model uses a uniform square grid.
 
 * The time step is adjusted automatically. The settings include control parameters for the iterative pressure solver and automatic time-step reduction when divergence is detected.
-- At the left and right boundaries, the heat fluxes (q) are calculated using a second-order three-point scheme.
+- At the left and right boundaries, the heat fluxes (q) are calculated using a first-order two-point scheme (P²), while with the Stefan scheme (C¹) enabled, they are calculated using a second-order three-point scheme (P³).
 
 * The calculation is stopped when a specified time or a specified melt volume or melt thickness is reached.
 
@@ -173,7 +179,7 @@ $$
 The EPM model supports the simulation of solid objects being introduced into a fluid, both with and without melting. An effective thermal-conductivity model is used in case of solid object.
 
 The solid object may initially have the melting temperature $T_{\{cold}}$. It then undergoes the melting process under the influence of thermal duffusivity. In a solid object, the thermal diffusivity can also be set to zero (α = 0) if it is necessary to simulate specific conditions.
-> **Note:** The EPM method assumes the existence of a "melting interval" where $T_{\{cold}}$ is lower than $T_{\{melt}}$ by a small amount (0.01°C by default).
+> **Note:** The EPM method assumes the existence of a "melting interval (dTm: 0.01 by default)," where $T_{cold}$ is lower than $T_{melt}$ by a small amount: $T_{cold} = T_{melt} - dTm \cdot \Delta T$, where $\Delta T$ is the heating magnitude, defined as the temperature difference between the hot and cold walls. In the case of a constant heat flux $q_0$ at the hot wall, $\Delta T = \bar{\delta} \cdot q_0 / \lambda$.
 
 During the simulation, the state of the time step is saved at specified time intervals. This data is used to generate the simulation history.
 
@@ -556,6 +562,8 @@ FlowLab — программный комплекс для численного 
 
 T - температура, [K]≡[ºC]
 
+ΔΤ - величина нагрева, [ºC]
+
 p - давление, [Pa]
 
 t - время, [s] 
@@ -570,13 +578,17 @@ t - время, [s]
 
 ν - кинематическая вязкость, [m²/s] 
 
-L - скрытая теплота плавления, [W·s/kg], [J/kg]
+Lₕ - скрытая теплота плавления, [W·s/kg], [J/kg]
+
+Cₚ - изобарная теплоемкость, [W·s/(kg·K)]
 
 n - нормаль к поверхности плавления, [m]
 
 ρ - плотность жидкой фазы, [kg/m³]
 
-W - минимальный характерный размер или средняя толщина расплава, [m]
+W, δ - толщина расплава, [m]
+
+q - тепловой поток, [W/m²]
 
 ψ, ω - функция тока. 
 
@@ -604,7 +616,7 @@ W - минимальный характерный размер или средн
 * Для ALE применяется неравномерная сетка с увеличением шага от границ к центру по формуле гиперболического синуса.
 * Для EPM для уменьшения времени расчетов используется равномерная квадратная сетка.
 * В расчетах используются автоматически настраиваемые параметры временного шага, параметры управления итерационным процессом для давления, а также автоматические откаты при появлении признаков расходимости.
-- На левой и правой границах вычисление тепловых потоков (q) производится по трехточечной схеме второго порядка.
+- На левой и правой границах вычисление тепловых потоков (q) производится по двухточечной схеме первого порядке P², а при включенной схеме Стефана (C¹) - по трехточечной схеме второго порядке P³.
  * Прекращение расчетов задается когда достигается определенное время или определенный объем (или толщина) расплава.
 
 ## Дополнительные возможности
@@ -613,7 +625,7 @@ W - минимальный характерный размер или средн
 
 Предполагается что твердый объект с плавлением имеет температуру плавления $T_{\{cold}}$. Твердый объект без плавления имеет начальную температуру плавления $T_{\{cold}}$, а далее прогревается под воздействием температуропроводности; также в твердом объекте температуропроводность можно задать нулевой (α = 0), ели требуется смоделировать особые условия.
 
-> **Примечание:** Метод EPM предполагает, что имеется "интервал плавления", где $T_{\{cold}}$ меньше $T_{\{melt}}$ на небольшую величину (по умолчанию 0,01ºС)
+> **Примечание:** Метод EPM предполагает, что имеется "интервал плавления (dTm: по умолчанию 0,01)", где $T_{\{cold}}$ меньше $T_{\{melt}}$ на небольшую величину: $T_{\{cold}}$ = $T_{\{melt}}$ - dTm・ΔT, где ΔT - величина нагрева, равная перепаду температур на горячей и холодной стенках. В случае постоянного теплового потока на горячей стенке q₀, ΔT = δ̄·q₀/λ.
 
 Также в процессе решения происходит запоминание  текущего состояния решения через определенные промежутки времени (История).
 
