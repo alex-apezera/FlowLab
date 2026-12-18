@@ -417,16 +417,20 @@ Melt thickness at the end of the simulation (δ̄ = 10 mm on average):
 Screenshots of typical tasks are presented here.
 
 **fig. 1** Verification test 1. *de Vahl Davis, 1983.* Benchmark natural convection in a square cavity filled. Thermal map
+
 <img width="1191" height="934" alt="Снимок экрана — 2026-12-03 в 20 10 11" src="https://github.com/user-attachments/assets/1ce9e95a-560b-40b1-ba9c-cac68390f2c1" />
 
-**fig. 2** Verification test 2 *Gau & Viskanta, 1986.* Melting benchmark (ALE model, Stefan + convection).  
+**fig. 2** Verification test 2 *Gau & Viskanta, 1986.* Melting benchmark (ALE model, Stefan + convection). 
+ 
 **a** Thermal map
 <img width="1193" height="937" alt="Снимок экрана — 2026-12-07 в 22 56 33" src="https://github.com/user-attachments/assets/74fc6ea6-08a1-4566-8422-12ddee11dc97" />
+
  **б** Variation of heat flows over time
  <img width="1193" height="937" alt="Снимок экрана — 2026-12-07 в 22 56 46" src="https://github.com/user-attachments/assets/be1d40a2-0937-41b4-8954-8fe860c514f9" />
 
 **fig. 3** Verification test 2 *Gau & Viskanta, 1986.* Melting benchmark (EPM model, Stefan + convection).
-<img width="1191" height="934" alt="Снимок экрана — 2026-12-03 в 20 10 11" src="https://github.com/user-attachments/assets/54b06083-03f4-4f74-8016-96aa519383d7" />   
+
+<img width="1193" height="937" alt="Снимок экрана — 2026-12-17 в 22 31 24" src="https://github.com/user-attachments/assets/5ead684b-566d-430e-9536-99e96b813505" />  
 
  **fig. 4. Convection within domain filled an Eicosane.  Temperature field shown as a thermal map** 
 <img width="1256" height="973" alt="fig3" src="https://github.com/user-attachments/assets/18d796a6-9726-47eb-b35a-5c88ac235300" />
@@ -819,7 +823,8 @@ t_melt (от начала движения фронта):
 <img width="1193" height="937" alt="Снимок экрана — 2026-12-07 в 22 56 46" src="https://github.com/user-attachments/assets/be1d40a2-0937-41b4-8954-8fe860c514f9" />
 
 **fig. 3** Тестовый пример 2 - *Gau & Viskanta, 1986.* Бенчмарк плавления (EPM модель, Stefan + конвекция)
-<img width="1191" height="934" alt="Снимок экрана — 2026-12-03 в 20 10 11" src="https://github.com/user-attachments/assets/54b06083-03f4-4f74-8016-96aa519383d7" />
+
+<img width="1193" height="937" alt="Снимок экрана — 2026-12-17 в 22 31 24" src="https://github.com/user-attachments/assets/5ead684b-566d-430e-9536-99e96b813505" />
 
 **fig. 4. Конвекция внутри полости с Эйкозаном. Поле температуры ("тепловая карта")**
 <img width="1256" height="973" alt="fig3" src="https://github.com/user-attachments/assets/18d796a6-9726-47eb-b35a-5c88ac235300" />
