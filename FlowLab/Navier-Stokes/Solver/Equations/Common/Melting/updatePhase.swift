@@ -123,7 +123,7 @@ extension NavierStokesSolver {
         let invEnergy = dtEff / (L * rho * h)
 
         let wallZone = 1
-        let relax_df = 0.8; let relax_q = 0.8
+        let relax_df = 0.8/*, relax_q = 0.8*/
         let dfMax = 0.5
 
         // ✚ Параметры накопления q_front

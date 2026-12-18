@@ -73,7 +73,7 @@ p - pressure, [Pa];
 
 t - time, [s];
 
-$\mathbf{g}$ - gravity vector, [m/s²];
+𝐠 - gravity vector, ḡ - magnitude [m/s²];
 
 α - thermal diffusivity, [m²/s];
 
@@ -81,24 +81,49 @@ $\mathbf{g}$ - gravity vector, [m/s²];
 
 β - volume expansion, [K⁻¹];
 
-ν - cinematic viscosity, [m²/s];
+ν - kinematic viscosity, [m²/s];
 
 Lₕ - latent heat, [W·s/kg], [J/kg];
 
-Cₚ - изобарная теплоемкость, [W·s/(kg·K)];
+Cₚ - specific heat, [W·s/(kg·K)];
 
 n - normal to the melt surface, [m];
 
 ρ - density (liquid), [kg/m³];
 
-ψ, ω - stream function;
+ψ - stream function (integrated mode) [m²/s];
+
+ω - stream function (Poisson-solved) [m²/s];
 
 W, δ - width of melting zone (melting thickness), [m];
 
 q - heat flux, [W/m²].
 
+**Numbers used**
 
-The following equations are solved:
+Ra: 𝐠βΔTδ̄³/(να)
+
+Re: Vₘδ̄/ν
+
+Pr: ν/α
+
+Ste: CₚΔT/Lₕ
+
+Fo: αt/δ̄²
+
+Nu: q̄・δ̄/(λ・ΔT)
+
+Nu_int: (1/t_melt) ∫ [q̄(t)·δ̄(t)/(λ·ΔT)] dt
+
+Nu_q: q̄′·δ̄′/(λ·ΔT)
+
+q:  -λ・dT/dn = ρLₕ・dn/dt
+
+q̄′: (1/t_melt) ∫ q̄(t) dt
+
+δ̄′: (1/t_melt) ∫ δ̄(t) dt
+
+**The following equations are solved:**
 
 * Momentum equation:
 
@@ -140,7 +165,7 @@ $$
 * Melting is calculated using the Stefan condition:
 
 $$
--\lambda\frac{dT}{dn}=\rho L\frac{dn}{dt}.
+-\lambda\frac{dT}{dn}=\rho L_h\frac{dn}{dt}.
 $$
 
 * The gravitational acceleration is assumed to have a constant magnitude and a direction that is either constant in time or changes according to the specified configuration.
@@ -179,7 +204,7 @@ $$
 The EPM model supports the simulation of solid objects being introduced into a fluid, both with and without melting. An effective thermal-conductivity model is used in case of solid object.
 
 The solid object may initially have the melting temperature $T_{\{cold}}$. It then undergoes the melting process under the influence of thermal duffusivity. In a solid object, the thermal diffusivity can also be set to zero (α = 0) if it is necessary to simulate specific conditions.
-> **Note:** The EPM method assumes the existence of a "melting interval (dTm: 0.01 by default)," where $T_{cold}$ is lower than $T_{melt}$ by a small amount: $T_{cold} = T_{melt} - dTm \cdot \Delta T$, where $\Delta T$ is the heating magnitude, defined as the temperature difference between the hot and cold walls. In the case of a constant heat flux $q_0$ at the hot wall, $\Delta T = \bar{\delta} \cdot q_0 / \lambda$.
+> **Note:** The EPM method assumes the existence of a "melting interval (dTm: 0.01 by default)," where $T_{cold}$ is lower than $T_{melt}$ by a small amount: $T_{cold} = T_{melt} - dTm \cdot \Delta T$, where $\Delta T$ is the heating magnitude, defined as the temperature difference between the hot and cold walls. In the case of a constant heat flux q₀ at the hot wall, ΔT = δ̄·q₀/λ.
 
 During the simulation, the state of the time step is saved at specified time intervals. This data is used to generate the simulation history.
 
@@ -568,7 +593,7 @@ p - давление, [Pa]
 
 t - время, [s] 
 
-ḡ - вектор гравитации, [m/s²]
+𝐆 - вектор гравитации, ḡ - магнитуда [m/s²]
 
 α - температуропроводность, [m²/s] 
 
@@ -588,22 +613,48 @@ n - нормаль к поверхности плавления, [m]
 
 W, δ - толщина расплава, [m]
 
-q - тепловой поток, [W/m²]
+q - тепловой поток (-λ・dT/dn = ρLₕ・dn/dt), [W/m²]
 
-ψ, ω - функция тока. 
+ψ - функция тока (полученная интегрированием) [m²/s]
 
-Решаются уравнения
-* Импульса: ∂𝐕/∂t + (𝐕・∇)𝐕 = -(1/ρ)∇p + ν∇²𝐕 + ḡβ(Τ-Τ₀).
+ω - функция тока (полученная решением уравнения Пуассона) [m²/s]
+
+**Числа подобия**
+
+Ra: 𝐠βΔTδ̄³/(να)
+
+Re: Vₘδ̄/ν
+
+Pr: ν/α
+
+Ste: CₚΔT/Lₕ
+
+Fo: αt/δ̄²
+
+Nu: q̄・δ̄/(λ・ΔT)
+
+Nu_int: (1/t_melt) ∫ [q̄(t)·δ̄(t)/(λ·ΔT)] dt
+
+Nu_q: q̄′·δ̄′/(λ·ΔT)
+
+q:  -λ・dT/dn = ρLₕ・dn/dt
+
+q̄′: (1/t_melt) ∫ q̄(t) dt
+
+δ̄′: (1/t_melt) ∫ δ̄(t) dt
+
+**Решаются уравнения:**
+* Импульса: ∂𝐕/∂t + (𝐕・∇)𝐕 = -(1/ρ)∇p + ν∇²𝐕 + 𝐠β(Τ-Τ₀).
 * Энергии: ∂T/∂t + (𝐕·∇)T = α∇²T.
 * Неразрывности: ∇𝐕 = 0.
 * Начальные условия: 𝐕 = 0, T - постоянная температура или линейное по ширине распределение от $T_{max}$ до $T_{min}$, а также 𝐕 = const на определенном участке горячей стенки.
 * Граничные условия: прилипание на всех границах (за исключением участков с вынужденной конвекцией со вдувом и свободным стоком); постоянная температура или тепловой поток на левой и правой границах и адиабатные условия на горизонтальных стенках.
 * Обозначения стандартные для задач теплофизики. Опорная температура: $T_0=\frac{T_{\max}+T_{\min}}{2}$.
 
-* Плавление: при плавлении на границе раздела фаз используется формула Стефана: $-\lambda\frac{dT}{dn}=\rho L\frac{dn}{dt}$.
+* Плавление: при плавлении на границе раздела фаз используется формула Стефана: $-\lambda\frac{dT}{dn}=\rho L_h\frac{dn}{dt}$.
 
 * Гравитация ḡ: применяется вектор гравитации, имеющий постоянную магнитуду и переменный во времени или постоянный угол.
-* Теплофизические свойства: α, ν, β, λ - предполагаются зависящими от температуры (для реальных веществ - применятся интерполяционные формулы).
+* Теплофизические свойства: α, ν, β, λ - предполагаются зависящими от температуры (для реальных веществ - применяются интерполяционные формулы).
 * Вещество: предусмотрено моделирование таких веществ как вода, воздух (без плавления), разные типы парафинов, а также вещества с любыми (но не зависящими от температуры) пользовательскими свойствами.
 
 ## Численный метод

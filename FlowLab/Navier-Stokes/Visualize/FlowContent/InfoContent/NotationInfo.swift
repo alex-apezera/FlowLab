@@ -23,7 +23,7 @@ struct NotationInfo: View {
                 
                 // Формулы для чисел подобия
                 Section(header: Text("Numbers used")) {
-                    Text("Ra:  gβΔTδ̄³/(να)")
+                    Text("Ra:  𝐠βΔTδ̄³/(να)")
                     Text("Re: Vₘδ̄/ν")
                     Text("Pr: ν/α")
                     Text("Ste: CₚΔT/Lₕ")
@@ -42,10 +42,9 @@ struct NotationInfo: View {
                     Text("T - temperature [K]≡[ºC]")
                     Text("p - pressure [Pa]")
                     Text("t - time [s]")
-                    Text("t_melt - melting pure time [s]")
-                    Text("𝐆 - gravity vector (g - magnitude) [m/s²]")
+                    Text("𝐠 - gravity vector (ḡ - magnitude) [m/s²]")
                     Text("α - thermal diffusivity [m²/s]")
-                    Text("ν - cinematic viscosity [m²/s]")
+                    Text("ν - kinematic viscosity [m²/s]")
                     Text("λ - thermal conductivity [W/m·K]")
                     Text("ρ - density (liquid) [kg/m³]")
                     Text("Lₕ - latent heat [W·s/kg]≡[J/kg]")
