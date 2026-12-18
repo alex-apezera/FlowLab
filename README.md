@@ -1,6 +1,6 @@
 [Русский](#русский)
 
-## English
+### English
 - [Description](#description)
 - [Physical and mathematical model](#physical-and-mathematical-model)
 - [Numerical method](#numerical-method)
@@ -18,7 +18,7 @@
 - [License](#license)
 - [Contacts](#contacts)
 
-## Русский
+### Русский
 - [Описание](#описание)
 - [Физическая и математическая модель](#физическая-и-математическая-модель)
 - [Численный метод](#численный-метод)
@@ -29,7 +29,7 @@
 - [Установка и запуск расчета](#установка-и-запуск-расчета)
 - [Входные параметры](#входные-параметры)
 - [Выходные данные](#выходные-данные)
-- [Проверочные тесты](#тестирование)
+- [Тестирование](#тестирование)
 - [Примеры расчетов](#примеры-расчетов)
 - [Производительность](#производительность)
 - [Ограничения модели](#ограничения-модели)
@@ -367,9 +367,7 @@ melting time t_melt (from the onset of front motion):
   is qualitatively consistent with the benchmark: convection carries heat upward,
   accelerating melting in the upper part of the cavity.
   
-  **EPM model. Α 100×298 grid is used.**
-  
-
+**EPM model. Α 100×298 grid is used.**
 
 | Parameter                    | Benchmark            | EPM model              | Verdict          |
 |-----------------------------|----------------------|------------------------|------------------|
@@ -390,25 +388,27 @@ Notes on discrepancies (EPM):
 
 - q̄′  is overestimated but physically consistent. The excess (~2 % over the target q′ = 950.9 W/m²) is not a numerical error but a consequence of: (1) unsteady storage ρCₚ·∂T/∂t in the growing melt zone, (2) non-uniform volumetric sink in the mushy zone, (3) collocation representation of the wall-normal derivative. Diagnostics settle at T_fluid = 34.28°C vs. target 34.00°C, confirming that the discrepancy is a model (enthalpy/EPM formulation) rather than a discretization effect.
 
-- Notation: in the screenshot W ≡ δ (melt thickness); δ̄′ = characteristic/time-weighted thickness 5.6 mm; W₀ = 2 mm; range ΔW ∈ [3.5; 19.9] mm; rise = instantaneous front-advance rate. 
+- Notation: in the screenshot W ≡ δ (melt thickness); δ̄′ = characteristic/time-weighted thickness 5.6 mm; W₀ = 2 mm; range ΔW ∈ [3.5; 19.9] mm; rise = instantaneous front-advance rate (see `Example, screens`. 
 
 **Melt-thickness distribution along height δ(y)**
 
 Melt thickness at the end of the simulation (δ̄ = 10 mm on average):
 
-| Section           | δ, mm |
-|-------------------|-------|
-| y = 0.25·H        | 8   |
-| y = 0.50·H        | 9  |
-| y = 0.75·H        | 11  |
-| min (over height) | 6.6   |
-| max (over height) | 16.4  |
+| Section           | δ, mm, ALE | δ, mm, EPM | Gau & Viskanta | Comparison |
+|-------------------|------------|------------|----------------|------------|
+| y = 0.25·H        | 8   | 5  | ~7–9 | ✓ trend |
+| y = 0.50·H        | 9   | 7  | ~8–10 | ✓ trend |
+| y = 0.75·H        | 11  | 15 | ~10–12 | ✓ trend |
+| min (by height)   | 6.6   | 3.5 | ~6–7 | ✓ |
+| max (by height)   | 16.4  | 20 | ~15–17 | ✓ |
 
-The melting front is inclined (thickness grows from bottom to top): the melt layer
-is thinner in the lower part of the cavity and thicker in the upper part. This
-qualitatively agrees with the Gau & Viskanta benchmark: upper melt layers are
-preheated by the convecting flow from the hot wall and melt faster, so the upper
-front advances farther.
+
+>Note: The values ​​from Gau & Viskanta are taken from the δ(y,t) plots; the margin of error is ±0.5 mm. The ALE and EPM profiles correspond to δ̄ = 10 mm, whereas the comparison based on Ra/Nu relates to δ̄' (time-averaged) ≈ 6–7 mm.
+
+**Remarks**
+
+- The melting front is inclined (thickness grows from bottom to top): the melt layer is thinner in the lower part of the cavity and thicker in the upper part. 
+- This qualitatively agrees with the Gau & Viskanta benchmark: upper melt layers are preheated by the convecting flow from the hot wall and melt faster, so the upper front advances farther.
 
 ---
 
@@ -682,7 +682,7 @@ W - минимальный характерный размер или средн
 
 Большинство входных и выходных параметров наглядно представлены в верхней части стартовой страницы. Помимо блока управления процессом решения (запуск решения, графики диагностики, файлы истории, сброс, настройки, ускорение, а также заморозка скорости) и отображения информации о гравитации, - представлены строки по следующим группам параметров: Метод решения с геометрией и другими опцииями, Числа подобия с формулами, Параметры вещества, Параметры процесса плавления (объем расплава, скорость плавления, время плавления), Статистика хода решения.
 
-## Тестирование (верификация)
+## Тестирование
 
 ### Задача 1. Естественная конвекция в квадратной полости
 
@@ -780,14 +780,14 @@ t_melt (от начала движения фронта):
 
 - q̄′ завышен, но физически согласован. Превышение (~2 % над целью q′ = 950.9 Вт/м²) — не численная ошибка, а следствие: (1) нестационарного накопления ρCₚ·∂T/∂t в растущей зоне расплава, (2) неоднородности объёмного стока в mushy-зоне, (3) коллокационного представления нормальной производной на стенке. Диагностика стабилизируется на T_fluid = 34.28°C (цель 34.00°C), что подтверждает: расхождение — эффект модели (энтальпийная/EPM-постановка), а не дискретизации.
 
-- Обозначения: на скриншоте W ≡ δ (толщина расплава); δ̄′ = характерная/взвешенная по времени толщина 5.6 мм; W₀ = 2 мм; диапазон ΔW ∈ [3.5; 19.9] мм; rise — мгновенная скорость продвижения фронта.
+- Обозначения: на скриншоте W ≡ δ (толщина расплава); δ̄′ = характерная/взвешенная по времени толщина 5.6 мм; W₀ = 2 мм; диапазон ΔW ∈ [3.5; 19.9] мм; rise — мгновенная скорость продвижения фронта (см. `Примеры, копии экранов`).
 
 **Распределение толщины расплава по высоте δ(y)**
 
 Толщина расплава на момент окончания расчёта (δ̄ = 10 мм в среднем):
 
-| Сечение           | δ, мм, ALE | δ, мм, EPM | Gau & Viskanta | Сопоставление |
-|-------------------|------------|------------|----------------|---------------|
+| Сечение           | δ, мм, ALE | δ, мм, EPM | Gau & Viskanta | Сравнение |
+|-------------------|------------|------------|----------------|-----------|
 | y = 0.25·H        | 8   | 5  | ~7–9 | ✓ тренд |
 | y = 0.50·H        | 9   | 7  | ~8–10 | ✓ тренд |
 | y = 0.75·H        | 11  | 15 | ~10–12 | ✓ тренд |
@@ -797,11 +797,9 @@ t_melt (от начала движения фронта):
 >Примечание: «Значения Gau & Viskanta сняты с графиков δ(y,t); погрешность ±0.5 мм. Профиль ALE, EPM соответствует δ̄ = 10 мм, тогда как сравнение по Ra/Nu относится к δ̄' (осредненной по времени) ≈ 6–7 мм.
 
 **Комментарий**
-Фронт плавления наклонён (толщина растёт снизу вверх): у нижней части полости
-слой тоньше, у верхней — толще. Это качественно соответствует бенчмарку
-Gau & Viskanta: верхние слои расплава прогреты конвективным течением от горячей
-стенки и плавятся быстрее, верхний фронт продвигается дальше.
 
+- Фронт плавления наклонён (толщина растёт снизу вверх): у нижней части полости слой тоньше, у верхней — толще. 
+- Это качественно соответствует бенчмарку Gau & Viskanta: верхние слои расплава прогреты конвективным течением от горячей стенки и плавятся быстрее, верхний фронт продвигается дальше.
 
 ---
 
