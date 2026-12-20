@@ -22,7 +22,7 @@ extension Visualizator {
             centralContext.translateBy(x: size.width/2, y: size.height/2)
             
             var field: [Double]
-            switch selectedVisualization {
+            switch selectedObject {
             case 0: field = frame.temperature
             case 1: field = frame.pressure
             case 2: field = solver.streamFunction(u: frame.velocityX, v: frame.velocityY, rx: frame.rx, fl: frame.liquidFraction)

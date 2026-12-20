@@ -12,7 +12,7 @@ extension Visualizator {
     /// Отрисовка и редактирование распределения твердой фазы
     @ViewBuilder var editFractionContent: some View {
         
-        if selectedVisualization == 5 {
+        if selectedObject == 5 {
             if solver.useEnthalpyMethod {
                 LiquidFractionEditor(rows: solver.ny, cols: solver.nx)
                     .environmentObject(solver)

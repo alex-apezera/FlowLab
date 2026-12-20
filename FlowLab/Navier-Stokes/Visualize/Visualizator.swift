@@ -52,7 +52,7 @@ struct Visualizator: View {
     // Для кнопок управления состоянием полей и графиками
     @State var showDiagnostics = false /// показать  диагностику
     @State var toggleDiagnostic: Bool = false /// режимы диагн.
-    @State var addVelocityField: Bool = true /// наложение поля 𝐕
+    @State var addVelocityField: Bool = false /// наложение поля 𝐕
     @State var toggleColorScheme: Bool = true /// цветовая схема
     @State var toggleVelocityColor: Bool = true /// цвета для 𝐕
     @State var arrowDensity: Int = 4 /// прореживание стрелок
@@ -66,8 +66,8 @@ struct Visualizator: View {
     @State var showNusselt = true /// показать среднее число Нуссельта
     
     // Выбор объекта демонстрации
-    @State var selectedVisualization = 0
-    let visualizationOptions = ["T", "p", "ψ", "T(x)", "q̄(t)", "🟦", "ω"]
+    @State var selectedObject = 0
+    let visualizationObjects: [String] = ["T", "p", "ψ", "ω", "T(x)", "q̄(t)", "N̄u(t)", "🟦"]
 
     /// Заголовок задачи
     @State var showHeader = true

@@ -178,11 +178,11 @@ final class NavierStokesSolver: ObservableObject {
     // Новые вычисляемые диагностические параметры (EPM)
     
     /// адаптивный шаг при плавлении [s]
-    var adaptiveDtMelt = 0.001
+    @Published var adaptiveDtMelt = 0.001
     /// сглаживание теплового потока на фронте плавления [W/m²]
 //    var q_front_prev = 0.0
     /// предыдущий объём расплава [m³]
-    var prevTotalLiquidVol: Double = 0.0
+    @Published var prevTotalLiquidVol: Double = 0.0
     
     // Очередь последних стабильных состояний для возобновления расчетов
     

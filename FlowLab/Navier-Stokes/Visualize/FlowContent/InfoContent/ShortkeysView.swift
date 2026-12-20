@@ -15,6 +15,11 @@ struct ShortKeysView: View {
     var body: some View {
         NavigationView {
             Form {
+                // Получение информации внутри поля
+                Section(header: Text("Retrieving information within a field")) {
+                    Text("Place the cursor at the desired point to obtain information about coordinates and variables.")
+                }
+
                 // Управление контрольной панелью
                 Section(header: Text("Control panel buttons").font(.headline)) {
                     Text("q: Start/Pause solving")
@@ -25,14 +30,24 @@ struct ShortKeysView: View {
                     Text(".tab: Accelerate mode")
                 }
                 
-                // Информация о процессе плавления
-                Section(header: Text("Melting")) {
-                    Text("m: Activate/deactivate melting process")
-                    Text("f: Toggle melt width dimension info")
-                }
                 // Заморозка скоростей
                 Section(header: Text("Velocity")) {
                     Text("v: Velocity freezing/unfreezing")
+                }
+                
+                // Переключатель процесса конвекция/+плавление
+                Section(header: Text("Switching convection/+melting")) {
+                    Text("m: Activate/deactivate melting process")
+                }
+
+                // Всплывающее окно-инфо по формулам и обозначениям
+                Section(header: Text("Notation shortkey window")) {
+                    Text("⌥ + ?: Notation info")
+                }
+                
+                // Информация о процессе плавления
+                Section(header: Text("Melting")) {
+                    Text("f: Toggle melt width dimension info")
                 }
                 // Управление шагом по времени
                 Section(header: Text("Time step Δt")) {
@@ -41,14 +56,19 @@ struct ShortKeysView: View {
                     Text("]: Time step increase")
                 }
                 // Действия в строке-переключателе объекта
-                Section(header: Text("Switching raw")) {
+                Section(header: Text("Switching objects")) {
                     Text("? (⇧ + /): Shortkeys info")
-                    Text("⌥ + /: Notation info")
-                    Text("1..7: Selection of the object")
-                    Text("m: Activate/deactivate melting process")
-                    Text("⌥ + 1..4: Selection toggles")
-                    Text("⌥ + 5..7: Increase a value in steppers")
-                    Text("⇧ + ⌥ + 5..7: Decrease a value in steppers")
+                    Text("1..8: Selection of the object")
+                    Text("⌥ + c: Toggle thermal map color scheme")
+                    Text("➕: Increase the scale of thermal map")
+                    Text("➖: Reduce the scale of thermal map")
+                    Text("⌥ + f: Show melting front line")
+                    Text("⌥ + v: Velocity arrows overlay")
+                    Text("⇧ + ⌥ + v: Velocity color cheme toggle")
+                    Text("⌥ + ➡️: Increase arrows density")
+                    Text("⌥ + ⬅️: Reduce arrows density")
+                    Text("⌥ + ⬆️: Increase arrows scale")
+                    Text("⌥ + ⬇️: Reduce arrows scale")
                     Text(".escape: Reset thermal map transformation ")
                     // Редактирование объектов в жидкости
                     Text("For editing objects in liquid, see 🟦")

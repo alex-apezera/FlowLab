@@ -32,15 +32,17 @@ extension NavierStokesSolver {
             }
             
             /// Холодная стенка
-            /// ALE - фронт коснулся стенки
-            if params.useNeiman && !useEnthalpyMethod && rx.max()! >= Rx {
-                T[idxE] = T[idxE-1] /// теперь здесь -  адиабата (условие Неймана)
-            /// ALE + EPM: стандартное условие
-            } else { /// условие Дирихле
-                T[idxE] = T_cold
+            if params.useNeiman &&
+                !useEnthalpyMethod &&
+                rx.max()! >= Rx {
+                /// ALE - фронт коснулся стенки - условие Неймана
+                T[idxE] = T[idxE-1] /// теперь здесь -  адиабата
+            } else {
+                /// ALE + EPM: стандартное условие
+               T[idxE] = T_cold /// условие Дирихле
             }
             
-            /// Учет плавления с условием Неймана  (поток тепла вправо 0)
+            /// Учет плавления с условием Неймана  (поток тепла вправо = 0)
             if useEnthalpyMethod && liquidFraction[idxE-1] > dTm && params.useNeiman && allowMelt {
                 /// Если ячейка у правой стенки всё еще твердая - держим T cold
                 /// Если фронт подошел близко - изолируем её (адиабата)
@@ -61,9 +63,5 @@ extension NavierStokesSolver {
         T[idx(nx-1,0)] = T_cold
         T[idx(nx-1,ny-1)] = T_cold
         
-//        print("ℹ️T[row=50] = \(T[idx(0,ny/2)])")
-    }
-    }///ptr
+    }}///ptr
 }
-//    var T: MutPtr!
-//    self.T.withUnsafeMutableBufferPointer { ptr in T = ptr.baseAddress! }

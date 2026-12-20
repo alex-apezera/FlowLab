@@ -22,7 +22,7 @@ extension Visualizator {
             .font(.system(.caption, design: .monospaced))
             .padding(6)
             .foregroundColor(solver.isFrozen ? .orange : .blue)
-            .background(.ultraThinMaterial)
+            .background(.thickMaterial)
             .cornerRadius(6)
             .opacity(0.85)
         }
@@ -39,5 +39,6 @@ extension Visualizator {
             solver.isFrozen ?
             Text("now frozen: 𝐕 = 0") : Text("now unfrozen: 𝐕 ≠ 0")
         }
+        .help("v: Velocity freezing/unfreezing")
     }
 }

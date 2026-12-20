@@ -74,7 +74,9 @@ extension Visualizator {
             Button { withAnimation(.easeInOut(duration: 0.5)) {notationMark.toggle()}
             } label: {
                 Image(systemName:  "questionmark.square")
-            }.keyboardShortcut("/", modifiers: [.option])
+            }
+            .keyboardShortcut("/", modifiers: [.option])
+            .help("⌥ + ?: Notation info")
             
             Text("Ra:").bold()
             Text("\(solver.Ra, specifier: "%.3e"),")
@@ -83,17 +85,18 @@ extension Visualizator {
             if solver.allowMelt {
                 Text("Ste: \(solver.Ste, specifier: "%.2f"),")
                 Text("Fo: \(solver.Fo, specifier: "%.2f"),")
+                
+                Text("Nu_int:").bold()
+                Text("\(solver.Nu_int, specifier: "%.2f").")
+                Text("Nu_q:").bold()
+                Text("\(solver.Nu_q, specifier: "%.2f").")
+                Text("q̄:").bold()
+                Text("\(solver.q_bar_step, specifier: "%.2f")[W/m²],")
+                Text("q̄':").bold()
+                Text("\(solver.q_double, specifier: "%.2f")[W/m²],")
+                Text("δ̄'=W̄':").bold()
+                Text("\(solver.delta_bar*1000, specifier: "%.1f")[mm]")
             }
-            Text("Nu_int:").bold()
-            Text("\(solver.Nu_int, specifier: "%.2f").")
-            Text("Nu_q:").bold()
-            Text("\(solver.Nu_q, specifier: "%.2f").")
-            Text("q̄:").bold()
-            Text("\(solver.q_bar_step, specifier: "%.2f")[W/m²],")
-            Text("q̄':").bold()
-            Text("\(solver.q_double, specifier: "%.2f")[W/m²],")
-            Text("δ̄'=W̄':").bold()
-            Text("\(solver.delta_bar*1000, specifier: "%.1f")[mm]")
         }
     }
     

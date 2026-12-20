@@ -19,7 +19,8 @@ extension Visualizator {
                         controlButtons
                         VStack {
                             gravityLegend /// управление вектором гравитации
-                            buttonFreeze.padding(.top, 20)
+                            buttonFreeze /// заморозка скорости
+                            toggleMelt /// процесс плавления
                         }
                     }
                     ScrollView(.horizontal, showsIndicators: false) {

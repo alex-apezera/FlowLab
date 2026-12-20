@@ -30,9 +30,12 @@ extension Visualizator {
                 .cornerRadius(6)
             }
             .keyboardShortcut("t", modifiers: [])
+            .help("t: Set default time step, [: reduce, ]: increase")
             
-            Button("") { solver.dt *= dtUp }.keyboardShortcut("]", modifiers: [])
-            Button("") { solver.dt *= dtDown }.keyboardShortcut("[", modifiers: [])
+            Button("") { solver.dt *= dtUp }
+                .keyboardShortcut("]", modifiers: [])
+            Button("") { solver.dt *= dtDown }
+                .keyboardShortcut("[", modifiers: [])
         }
     }
 }

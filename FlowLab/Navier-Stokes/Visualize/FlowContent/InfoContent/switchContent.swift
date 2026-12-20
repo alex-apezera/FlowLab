@@ -11,98 +11,58 @@ extension Visualizator {
     
     /// Управление просмотром результатов решения
     var switchContent: some View {
-        let step: CGFloat = 0.1
-        let minimumScale: CGFloat = 0.5
-        let maximumScale: CGFloat = 2.0
         
         return ScrollView(.horizontal, showsIndicators: false) {
-            HStack {
+            HStack/*(spacing: 5)*/ {
                 
                 // Всплывающее окно-инфо по горячим клавишам
                 Button { withAnimation(.easeInOut(duration: 0.5)) {shortKeys.toggle()}
                 } label: {
                     Image(systemName:  "questionmark.square")
-                }.keyboardShortcut("/", modifiers: [.shift])
+                }
+                .keyboardShortcut("/", modifiers: [.shift])
+                .help("? (⇧ + /): Shortkeys info")
                 
                 // Переключение объекта наблюдения
-                Picker("Switcher", selection: $selectedVisualization) {
-                    ForEach(0..<visualizationOptions.count, id: \.self) { index in
-                        Text(visualizationOptions[index]).tag(index)
+                Picker("Switcher", selection: $selectedObject) {
+                    ForEach(0..<visualizationObjects.count, id: \.self) { index in
+                        Text(visualizationObjects[index]).tag(index)
                     }
                 }
                 .pickerStyle(SegmentedPickerStyle())
-                .help("Select object to visualize")
+                .help("Select object to visualize: 1..8")
                 
-                // Переключатели режимов решения и просмотра (ВКЛ/ВЫКЛ)
-                
-                /// процесс плавления
-                Toggle(solver.params.allowMelt ? "𝗆❄️" : "𝗆💧", isOn: $solver.params.allowMelt).clipMode()
-                    .keyboardShortcut("m", modifiers: [])
-                    .help("Start melting")
-                
-                /// линия фронта плавления на тепловых картах
-                Toggle("🌗", isOn: $showFrontLine).clipMode()
-                    .help("Show melting front line")
-                    .keyboardShortcut("1", modifiers: [.option])
-                
-                /// наложение скоростей на тепловые карты
-                Toggle("+𝐕", isOn: $addVelocityField).clipMode()
-                    .help("Velocity overlay")
-                    .keyboardShortcut("2", modifiers: [.option])
-                
+                // Переключатели режимов просмотра
+
                 /// цветовая схема тепловой карты
                 Toggle("🌈", isOn: $toggleColorScheme).clipMode()
-                    .help("Toggle thermal map color scheme")
-                    .keyboardShortcut("3", modifiers: [.option])
-                
-                /// цвет стрелок вектора скорости
-                Toggle("🚥 𝐕", isOn: $toggleVelocityColor).clipMode()
-                    .help("Velocity color cheme toggle")
-                    .keyboardShortcut("4", modifiers: [.option])
-                
-                // Плотность стрелок для скоростей
-                Stepper("⇶ \(arrowDensity)") {
-                    arrowDensity += 1
-                } onDecrement: {
-                    if arrowDensity > 1 {
-                        arrowDensity  -= 1
-                    }
+                    .help("Toggle thermal map color scheme: ⌥ + c")
+                    .keyboardShortcut("c", modifiers: [.option])
+ 
+                /// наложение линии фронта плавления на тепловых картах
+                if solver.allowMelt && solver.useEnthalpyMethod {
+                    Toggle("🌗", isOn: $showFrontLine).clipMode()
+                        .help("Show melting front line: ⌥ + f")
+                        .keyboardShortcut("f", modifiers: [.option])
                 }
-                .help("Arrows density of the velocity")
-                .clipMode(150)
                 
-                // Масштаб стрелок для скоростей
-                Stepper("⇡ \(arrowScale, specifier: "%.1f")") {
-                    arrowScale *= 2
-                } onDecrement: {
-                    if arrowScale >= 0.5 {
-                        arrowScale /= 2
-                    }
-                }
-                .keyboardShortcut("6", modifiers: [.option])
-                .help("Arrows scale of the velocity")
-                .clipMode(170)
+                /// наложение скоростей на тепловые карты
+                Toggle("⌥𝐕", isOn: $addVelocityField).clipMode()
+                    .help("Velocity arrows overlay: ⌥ + v")
+                    .keyboardShortcut("v", modifiers: [.option])
                 
-                // Масштаб тепловой карты
-                Stepper("↕️\(scale, specifier: "%.1f")") {
-                    if scale < maximumScale {
-                        withAnimation(.easeInOut(duration: 0.5)) { scale += step }
-                    }
-                } onDecrement: {
-                    if scale > minimumScale {
-                        withAnimation(.easeInOut(duration: 0.5)) { scale -= step }
-                    }
-                }
-                .keyboardShortcut("7", modifiers: [.option])
-                .help("Thermal map scale")
-                .clipMode(160)
-                
+                /// управление стрелками вектора скорости
+                if addVelocityField { arrows }
+
+                // масштаб тепловой карты
+                thermalMapScale(step: 0.1, maximumScale: 2.0, minimumScale: 0.5)
+                Spacer()
                 // Сброс трансформаций тепловой карты
                 Button(action: resetTransformations) {
                     Image(systemName: "arrow.2.circlepath.circle")
                 }
                 .keyboardShortcut(.escape, modifiers: [])
-                .help("Reset transformations")
+                .help("Reset transformations: .escape")
             }
         }
         .onChange(of: solver.params.allowMelt) { _, newValue in
@@ -117,45 +77,89 @@ extension Visualizator {
         .padding(.horizontal)
         .background { /// горячие клавиши: дублирование действий
             // Дублирование Picker
-            ForEach(0..<visualizationOptions.count, id: \.self) { index in
-                Button("") { selectedVisualization = index }
+            ForEach(0..<visualizationObjects.count, id: \.self) { index in
+                Button("") { selectedObject = index }
                     .keyboardShortcut(
                         KeyEquivalent(Character("\(index + 1)")),
                         modifiers: []
                     )
                     .hidden()
             }
-            
-            // Дублирование: плотность стрелок для скоростей
-            Button("") { arrowDensity += 1 }
-                .keyboardShortcut("5", modifiers: [.option])
-            Button("") {
-                if arrowDensity > 1 { arrowDensity  -= 1 }
-            }
-            .keyboardShortcut("5", modifiers: [.shift, .option])
-
-            // Дублирование: масштаб стрелок для скоростей
-            Button("") { arrowScale *= 2 }
-                .keyboardShortcut("6", modifiers: [.option])
-            Button("") {
-                if arrowScale >= 0.5 { arrowScale /= 2 }
-            }
-            .keyboardShortcut("6", modifiers: [.shift, .option])
-
-            // Дублирование: масштаб тепловой карты
-            Button("") {
-                if scale < maximumScale {
-                    withAnimation(.easeInOut(duration: 0.5)) { scale += step }
-                }
-            }
-            .keyboardShortcut("7", modifiers: [.option])
-            Button("") {
-                if scale > minimumScale {
-                    withAnimation(.easeInOut(duration: 0.5)) { scale -= step }
-                }
-            }
-            .keyboardShortcut("7", modifiers: [.shift, .option])
-
         }
+    }
+    
+    /// Масштаб тепловой карты
+    @ViewBuilder
+    private func thermalMapScale(step: CGFloat, maximumScale: CGFloat, minimumScale: CGFloat) -> some View {
+        // Масштаб тепловой карты
+        Stepper("±: 🔳 \(scale, specifier: "%.1f")") {
+            if scale < maximumScale {
+                withAnimation(.easeInOut(duration: 0.5)) { scale += step }
+            }
+        }
+        onDecrement: {
+            if scale > minimumScale {
+                withAnimation(.easeInOut(duration: 0.5)) { scale -= step }
+            }
+        }
+        .help("Thermal map scale: +, -")
+        .clipMode(190)
+        
+        // Дублирование с горячими клавишами: масштаб тепловой карты
+        Button("") {
+            if scale < maximumScale {
+                withAnimation(.easeInOut(duration: 0.5)) { scale += step }
+            }
+        }
+        .keyboardShortcut("+", modifiers: [])
+        Button("") {
+            if scale > minimumScale {
+                withAnimation(.easeInOut(duration: 0.5)) { scale -= step }
+            }
+        }
+        .keyboardShortcut("-", modifiers: [])
+    }
+    
+    /// Управление стрелками вектора скоростей на тепловых картах
+    @ViewBuilder private var arrows: some View {
+
+        /// Цвет стрелок вектора скорости
+        Toggle("🚥𝐕", isOn: $toggleVelocityColor).clipMode()
+            .help("Velocity color cheme toggle: ⇧ + ⌥ + v")
+            .keyboardShortcut("v", modifiers: [.shift,  .option])
+
+        // Плотность стрелок для скоростей
+        Stepper("⌥↔️ \(arrowDensity)") {
+            arrowDensity += 1
+        } onDecrement: {
+            if arrowDensity > 1 {
+                arrowDensity  -= 1
+            }
+        }
+        .help("Arrows density of the velocity: ⌥ + ↔️")
+        .clipMode(190)
+        
+        // Масштаб стрелок для скоростей
+        Stepper("⌥↕️ \(arrowScale, specifier: "%.1f")") {
+            arrowScale *= 2
+        } onDecrement: {
+            if arrowScale >= 0.5 {
+                arrowScale /= 2
+            }
+        }
+        .help("Arrows scale of the velocity: ↕️")
+        .clipMode(190)
+        
+        // Дублирование: плотность стрелок для скоростей
+        Button("") { arrowDensity += 1 }
+            .keyboardShortcut(.rightArrow, modifiers: [.option])
+        Button("") { if arrowDensity > 1 {arrowDensity  -= 1} }
+            .keyboardShortcut(.leftArrow, modifiers: [.option])
+
+        // Дублирование: масштаб стрелок для скоростей
+        Button("") { arrowScale *= 2 }
+            .keyboardShortcut(.upArrow, modifiers: [.option])
+        Button("") { if arrowScale >= 0.5 { arrowScale /= 2 } }
+            .keyboardShortcut(.downArrow, modifiers: [.option])
     }
 }

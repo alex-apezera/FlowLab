@@ -70,7 +70,7 @@ extension Visualizator {
     fileprivate func flowDirection(_ i: Int, _ j: Int, _ p0: CGPoint, _ p1: CGPoint, _ field: [Double], _ context: inout GraphicsContext) {
         let nx = solver.nx; let ny = solver.ny
         if i % (nx/5) == 0 && j % (ny/10) == 0 /// частота отрисовки
-            && selectedVisualization > 1 { /// условие отрисовки (только для ψ)
+            && selectedObject > 1 { /// условие отрисовки (только для ψ)
             let mid = CGPoint(x: (p0.x + p1.x) / 2, y: (p0.y + p1.y) / 2)
             
             /// Геометрический вектор сегмента (экранный)

@@ -25,7 +25,7 @@ extension Visualizator {
             let s_rightWall = solver.allowMelt ? "Melt front" : "Cold wall"
             let q_hot = values.last ?? 0
             let T_hot = solver.T_cold + solver.deltaT
-            let H = solver.H
+            let H = solver.allowMelt ? solver.initMeltWidth : solver.H
             let deltaT = solver.deltaT
             let Nu_hot = q_hot * H / solver.lambda(T_hot) / deltaT
             let q_cold = values1.last ?? 0

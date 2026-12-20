@@ -65,12 +65,16 @@ extension Visualizator {
                     toggleDiagnostic.toggle()
                 } label: {
                     Image(systemName: "arrow.right.arrow.left.circle.fill")
-                }.keyboardShortcut("`", modifiers: [.shift])
+                }
+                .keyboardShortcut("`", modifiers: [.shift])
+                .help("⇧ + `: Toggle plots group")
                 Button { /// кнопка отображения N̄u ↔︎ T̄   hot
                     showNusselt.toggle()
                 } label: {
-                    Image(systemName: "heater.vertical")
-                }.keyboardShortcut("n", modifiers: [.option])
+                    Text("N̄u ↔︎ T̄")
+                }
+                .keyboardShortcut("n", modifiers: [.option])
+                .help("⌥ + N: Toggle N̄uₕ ↔︎ T̄ₕ")
             }
             .buttonStyle(.borderless)
             .font(iPadDevice ? .headline: .body)
@@ -95,6 +99,7 @@ extension Visualizator {
                 }
                 .keyboardShortcut("p", modifiers: [])
                 .foregroundColor(solver.params.useAdaptiveRelax ? .green : .blue)
+                .help("p: Pressure iterations increase/reduce")
                 
                 Text("\(psiC) \(solver.iterationsPsi)")
                 psiDivergence()
