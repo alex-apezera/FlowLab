@@ -200,6 +200,6 @@ extension NavierStokesSolver {
     var Re: Double { maxVelocityValue * rho * L / mu }
     var Ste: Double { Cp * deltaT / latentHeat }
     var Fo: Double { alpha * self.time / (L*L) }
-    func Nu(q: Double) -> Double {q*meltWidth/lambda(T_melt)/deltaT}
+    func Nu(q: Double) -> Double {q*meltWidth/lambda(T_ref)/deltaT}
 
 }

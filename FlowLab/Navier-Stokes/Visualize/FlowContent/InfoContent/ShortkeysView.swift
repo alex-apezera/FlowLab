@@ -79,7 +79,7 @@ struct ShortKeysView: View {
                     Text("p: Pressure iterations increase/reduce")
                     Text("⇧ + `: Toggle plots group")
                     Text(".space: Play/Pause History frames")
-                    Text("⌥ + N: Toggle N̄u ↔︎ T̄   hot")
+                    Text("⌥ + N: Toggle Nu ↔︎ T̄   hot")
                 }
             }
             .navigationModifier("Shortkeys info")

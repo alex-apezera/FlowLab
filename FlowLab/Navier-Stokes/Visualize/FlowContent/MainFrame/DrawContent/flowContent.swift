@@ -9,7 +9,7 @@
 import SwiftUI
 extension Visualizator {
     
-    /// Визуализация полей переменных с наложением поля скоростей
+    /// Визуализация для выбранного объекта [T, p, ψ, ω] = [0...3]
     @ViewBuilder func flowContent(for frame: HistoryFrame) -> some View {
         let Lx = CGFloat(solver.Lx), Ly = CGFloat(solver.Ly)
 
@@ -17,7 +17,7 @@ extension Visualizator {
             let scaleX = size.width / Lx, scaleY = size.height / Ly
             let scale = min(scaleX, scaleY)
             
-            // Переносим начало координат в центр Canvas для всех отрисовок
+            // Начало координат -> в центр Canvas для всех отрисовок
             var centralContext = context
             centralContext.translateBy(x: size.width/2, y: size.height/2)
             
@@ -25,17 +25,20 @@ extension Visualizator {
             switch selectedObject {
             case 0: field = frame.temperature
             case 1: field = frame.pressure
-            case 2: field = solver.streamFunction(u: frame.velocityX, v: frame.velocityY, rx: frame.rx, fl: frame.liquidFraction)
-            case 6: if needsStream { /// функция тока на основе  уравнения Пуассона
-                    solver.updateStreamFunctionAsync(u: frame.velocityX, v: frame.velocityY, rx: frame.rx)
+            case 2: field =
+                // функция тока на основе интегрирования вектора 𝐕
+                solver.streamFunction(u: frame.velocityX, v: frame.velocityY, rx: frame.rx, fl: frame.liquidFraction)
+            case 3: if needsStream {
+                // функция тока на основе решения уравнения Пуассона
+                solver.updateStreamFunctionAsync(u: frame.velocityX, v: frame.velocityY, rx: frame.rx)
                     DispatchQueue.main.async {self.needsStream = false} }
                 field = solver.psi
             default: return }
             
-            // 1. Отрисовка фонового поля (Heatmap)
+            // 1. Отрисовка тепловой карты основного поля (Heatmap)
             drawField(field, in: &centralContext, scale: scale, rx: frame.rx)
             
-            // 2. Отрисовка вектора скорости (и наложение если нужно)
+            // 2. Наложение стрелок вектора скорости
             if addVelocityField {
                 drawVelocity(for: frame, in: &centralContext, size: size, scale: scale) }
             

@@ -9,7 +9,7 @@
 import SwiftUI
 extension Visualizator {
   
-    /// Всплывающее сообщение о состоянии расходимости
+    // Всплывающее сообщение в случае расходимости
     @ViewBuilder var alertMessage: some View {
         
         if !solver.statusMessage.isEmpty {

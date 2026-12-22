@@ -26,7 +26,7 @@ extension NavierStokesSolver {
         q_double = q_sum / time
         delta_bar = W_sum / time
         Nu_int = Nu_sum / time
-        Nu_q = q_double * delta_bar / (lambda(T_max) * deltaT)
+        Nu_q = q_double * delta_bar / (lambda(T_ref) * deltaT)
     }
     
     /// Добавление в диагностику и историю, принцип FIFO

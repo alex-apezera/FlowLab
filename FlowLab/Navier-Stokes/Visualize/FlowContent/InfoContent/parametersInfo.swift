@@ -86,7 +86,7 @@ extension Visualizator {
                 Text("Ste: \(solver.Ste, specifier: "%.2f"),")
                 Text("Fo: \(solver.Fo, specifier: "%.2f"),")
                 
-                Text("Nu_int:").bold()
+                Text("Nu':").bold()
                 Text("\(solver.Nu_int, specifier: "%.2f").")
                 Text("Nu_q:").bold()
                 Text("\(solver.Nu_q, specifier: "%.2f").")

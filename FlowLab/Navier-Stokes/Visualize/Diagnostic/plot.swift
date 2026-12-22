@@ -51,17 +51,20 @@ extension Visualizator {
                 .stroke(Color.black, lineWidth: 1)
                 
                 // Линии сетки и подписи
-                ForEach(0..<5, id: \.self) { i in
-                    let yValue = minValue + range * Double(i)/4
-                    let yPos = height * (1 - CGFloat(i)/4)
+                /// количество горизонтальных линий минус одна
+                let hLines = iPadDevice ? 6 : 4
+
+                ForEach(0...hLines, id: \.self) { i in
+                    let yValue = minValue + range * Double(i)/Double(hLines)
+                    let yPos = height * (1 - CGFloat(i)/CGFloat(hLines))
                     
                     // Горизонтальные линии
                     Path { path in
                         path.move(to: CGPoint(x: 0, y: yPos))
                         path.addLine(to: CGPoint(x: width, y: yPos))
                     }
-                    .stroke(Color.gray.opacity(0.8), lineWidth: 0.5)
-                    
+                    .stroke(Color.black.opacity(0.5), lineWidth: 0.5)
+
                     // Подписи оси Y со сдвигом внутрь графика
                     Text("\(yValue, specifier: "%.2e")")
                         .font(.system(size: fontValueSize))
@@ -69,25 +72,43 @@ extension Visualizator {
                 }
                 
                 // Значения величин по оси X
-                ForEach(0..<4, id: \.self) { i in
-                    let xValue = minStep + rangeStep * (3-i)/3
-                    let xPos = width * (1 - CGFloat(i)/3)
+                /// количество вертикальных линий минус одна
+                let vLines = iPadDevice ? 5 : 3
+                
+                ForEach(0...vLines, id: \.self) { i in
+                    let xValue = minStep + rangeStep * (vLines-i)/vLines
+                    let xPos = width * (1 - CGFloat(i)/CGFloat(vLines))
                     
-                    Path { path in /// засечка высотой в 4 пункта
+                    // Вертикальные линии сетки (X)
+                    Path { path in
+                        path.move(to: CGPoint(x: xPos, y: 0))
+                        path.addLine(to: CGPoint(x: xPos, y: height))
+                    }
+                    .stroke(Color.black.opacity(0.5), lineWidth: 0.5)
+                    
+                    Path { path in /// засечки высотой в 4 пункта
                         path.move(to: CGPoint(x: xPos, y: height))
                         path.addLine(to: CGPoint(x: xPos, y: height + 4))
                     }
                     .stroke(lineWidth: 1)
+                    
+                    // Вертикальная координатная линия
+//                    Path { path in
+//                        path.move(to: CGPoint(x: xPos, y: height))
+//                        path.addLine(to: CGPoint(x: xPos, y: 0))
+//                    }
+//                    .stroke(Color.black/*.opacity(0.5)*/, lineWidth: 0.5)
 
                     let xPosShift = /// корректировка позиции
                         i == 0 ? xPos - 8 :
-                        i == 3 ? xPos + 8 : xPos
-                    Text("\(Double(xValue), specifier: "%.f")") /// значение
+                        i == vLines ? xPos + 8 : xPos
+                    /// значение со сдвигом вниз от оси х
+                    Text("\(Double(xValue), specifier: "%.f")")
                         .font(.system(size: fontValueSize))
                         .position(x: xPosShift, y: height + 10)
                 }
                 
-                // Заголовок оси X по центру
+                // Заголовок оси X по центру со сдвигом вниз
                 Text("step")
                     .font(.system(size: fontValueSize))
                     .position(x: width/2, y: height + 10)

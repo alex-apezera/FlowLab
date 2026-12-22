@@ -67,7 +67,7 @@ struct Visualizator: View {
     
     // Выбор объекта демонстрации
     @State var selectedObject = 0
-    let visualizationObjects: [String] = ["T", "p", "ψ", "ω", "T(x)", "q̄(t)", "N̄u(t)", "🟦"]
+    let visualizationObjects: [String] = ["T", "p", "ψ", "ω", "T(x)", "q̄(t)", "Nu(t)", "🟦"]
 
     /// Заголовок задачи
     @State var showHeader = true

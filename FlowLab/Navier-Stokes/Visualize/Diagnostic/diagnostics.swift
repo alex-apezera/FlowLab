@@ -47,16 +47,16 @@ extension Visualizator {
             let pressureC = "Pressure(p):"
             let dtC = solver.allowMelt ? solver.useEnthalpyMethod ? "adaptiveDt" : "dTime" : "dt"
             let iterC = "iterations"
-            let tempAvgWall = "T̄_hot wall [ºC]"
-            let nuAvgWall = "Nu_int: (∫ q̄・W̄/(λ・ΔT) dTime) / time"
-            let tempAvgTotal =  "T̄ fluid [ºC]"
+            let tempAvgWall = "T̄ₕₒₜ(wall) [ºC]"
+            let nuAvgWall = "Nu': (∫ q̄・W̄/(λ・ΔT) dTime) / time"
+            let tempAvgTotal =  "T̄ᵥ(fluid) [ºC]"
             let dtS =  "simulation step dt [s]"
             let dtM = "dTime"
             let ts = "tScale"
             let deltaQ = "q̄_cold/q̄_hot on walls [%]"
             let courantC = "CFL"
             let divC = "p-residual error"
-            let maxV = "max velocity Vₘ [m/s]"
+            let maxV = "max velocity Vₘₐₓ [m/s]"
             let psiC = "Stream function ω: iterations"
             
             HStack (spacing: 10) {
@@ -68,13 +68,13 @@ extension Visualizator {
                 }
                 .keyboardShortcut("`", modifiers: [.shift])
                 .help("⇧ + `: Toggle plots group")
-                Button { /// кнопка отображения N̄u ↔︎ T̄   hot
+                Button { /// кнопка отображения Nu ↔︎ T̄ₕₒₜ
                     showNusselt.toggle()
                 } label: {
-                    Text("N̄u ↔︎ T̄")
+                    Text("Nu ↔︎ T̄ₕₒₜ")
                 }
                 .keyboardShortcut("n", modifiers: [.option])
-                .help("⌥ + N: Toggle N̄uₕ ↔︎ T̄ₕ")
+                .help("⌥ + N: Toggle Nu ↔︎ T̄ₕₒₜ")
             }
             .buttonStyle(.borderless)
             .font(iPadDevice ? .headline: .body)

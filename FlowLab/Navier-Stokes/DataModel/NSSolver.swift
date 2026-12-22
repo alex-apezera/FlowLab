@@ -93,7 +93,7 @@ final class NavierStokesSolver: ObservableObject {
     /// ∫ W̄ dt,  [m•s], интегральный накопитеть W̄ толщины расплава
     /// delta sum
     @Published var W_sum: Double = 0
-    /// ∫ N̄u dt,  [s], интегральный накопитеть мгновенного числа N̄u
+    /// ∫ Nu dt,  [s], интегральный накопитеть мгновенного числа Nu
     @Published var Nu_sum: Double = 0
     /// q̄ₘ, [W/m²],  мгновенный тепловой поток на фронте на шаге
     @Published var q_front: Double = 0
@@ -101,7 +101,7 @@ final class NavierStokesSolver: ObservableObject {
     @Published var q_bar_step = 0.0
     /// q̄", [W/m²],  средний во времени тепловой поток =  (∫ q̄ dt)/t
     @Published var q_double = 0.0
-    /// Nu int - интегральное среднее Nu = (∫ N̄u dt)/t
+    /// Nu int ≡ Nu' - интегральное среднее Nu = (∫ Nu dt)/t
     @Published var  Nu_int = 0.0
     /// Nu q - Nu по средним тепловому потоку и толщине (опционально)
     @Published var  Nu_q = 0.0

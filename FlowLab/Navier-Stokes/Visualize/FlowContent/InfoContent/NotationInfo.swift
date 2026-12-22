@@ -23,13 +23,13 @@ struct NotationInfo: View {
                 
                 // Формулы для чисел подобия
                 Section(header: Text("Numbers used")) {
-                    Text("Ra:  𝐠βΔTδ̄³/(να)")
+                    Text("Ra:  ḡβΔTδ̄³/(να)")
                     Text("Re: Vₘδ̄/ν")
                     Text("Pr: ν/α")
                     Text("Ste: CₚΔT/Lₕ")
                     Text("Fo: αt/δ̄²")
                     Text("Nu: q̄・δ̄/(λ・ΔT)")
-                    Text("Nu_int: (1/t_melt) ∫ [q̄(t)·δ(t)/(λ·ΔT)] dt")
+                    Text("Nu': (1/t_melt) ∫ [q̄(t)·δ(t)/(λ·ΔT)] dt")
                     Text("Nu_q: q̄′·δ̄′/(λ·ΔT)")
                     Text("q:  -λ・dT/dn = ρLₕ・dn/dt")
                     Text("q̄′: (1/t_melt) ∫ q̄(t) dt")
@@ -38,11 +38,11 @@ struct NotationInfo: View {
                 // Используемые обозначения
                 Section(header: Text("Notation used (SI system)")) {
                     Text("𝐕 - velocity vector [m/s]")
-                    Text("Vₘ - velocity maximum in time")
+                    Text("Vₘ - velocity maximum in time point")
                     Text("T - temperature [K]≡[ºC]")
                     Text("p - pressure [Pa]")
                     Text("t - time [s]")
-                    Text("𝐠 - gravity vector (ḡ - magnitude) [m/s²]")
+                    Text("𝐠 - gravity vector (ḡ: magnitude) [m/s²]")
                     Text("α - thermal diffusivity [m²/s]")
                     Text("ν - kinematic viscosity [m²/s]")
                     Text("λ - thermal conductivity [W/m·K]")
@@ -53,6 +53,8 @@ struct NotationInfo: View {
                     Text("ω - stream function (Poisson-solved) [m²/s]")
                     Text("q - heat flux [W/m²]")
                     Text("n - normal to the surface [m]")
+                    Text("ΔT - heating value [K]")
+                    Text("t_melt - pure melting time [s]")
                 }
             }
             .navigationModifier("Notation info")

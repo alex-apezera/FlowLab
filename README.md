@@ -113,7 +113,7 @@ Fo: αt/δ̄²
 
 Nu: q̄・δ̄/(λ・ΔT)
 
-Nu_int: (1/t_melt) ∫ [q̄(t)·δ̄(t)/(λ·ΔT)] dt
+Nu_int ≡ Nu': (1/t_melt) ∫ [q̄(t)·δ̄(t)/(λ·ΔT)] dt
 
 Nu_q: q̄′·δ̄′/(λ·ΔT)
 
@@ -342,7 +342,7 @@ Computational grids: $128 \times 128$; for $Ra = 10^7$, a $384 \times 384$ grid 
 |---:|:---:|---:|---:|---:|---:|---:|
 | 10⁵ | .air | 4.519 | — | 4.510 | −0.2% | 0.2039 |
 | 10⁶ | .custom | 8.800 | 8.825 | 8.707 | −1.3% | 3.134 |
-| 10⁶ | .air | 8.800 | 8.825 | 8.703 | −1.4% | 2.046 |
+| 10⁶ | .air | 8.800 | 8.825 | 8.723 | −1.15% | 2.046 |
 | 10⁶ | .air(ALE) | 8.800 | 8.825 | 8.485 | −3.85% | 2.046 |
 | 10⁷ | .air | — | 16.523 | 16.794 | +1.6% | 21.1 |
 
@@ -365,8 +365,8 @@ melting time t_melt (from the onset of front motion):
   instantaneous height-averaged flux through the hot wall.
 - Time-averaged melt thickness: δ̄′ = (1/t_melt) ∫ δ̄(t) dt
   (time-weighted, not (δ₀+δ̄)/2).
-- Nu_int — integral mean of the instantaneous Nusselt number normalised by δ(t):
-  Nu_int = (1/t_melt) ∫ [q̄(t)·δ̄(t)/(λ·ΔT)] dt.
+- Nu_int≡Nu' — integral mean of the instantaneous Nusselt number normalised by δ(t):
+  Nu' = (1/t_melt) ∫ [q̄(t)·δ̄(t)/(λ·ΔT)] dt.
 - Nu_q — Nusselt number reconstructed from means: Nu_q = q̄′·δ̄′/(λ·ΔT).
 - Rayleigh number: Ra = g·β·ΔT·δ̄³/(ν·α).
 
@@ -376,7 +376,7 @@ melting time t_melt (from the onset of front motion):
 | Parameter                   | Benchmark            | ALE model              | Verdict          |
 |-----------------------------|----------------------|------------------------|------------------|
 | Ra (based on δ̄)            | 2.3·10⁵              | 2.30·10⁵               | ✓ exact          |
-| Nu_int                      | 1.8 – 2.2            | 2.09                   | ✓ within range   |
+| Nu'                      | 1.8 – 2.2            | 2.09                   | ✓ within range   |
 | Nu_q                        | 1.8 – 2.2            | 2.05                   | ✓ within range   |
 | t_pure (δ₀→δ̄)             | 50 – 56 min          | 41.3 min               | −15…−20 %        |
 | δ̄′ (time-weighted)          | ~6 – 7 mm            | 5.9 mm                 | ✓                |
@@ -385,7 +385,7 @@ melting time t_melt (from the onset of front motion):
 
 **Remarks**
 
-- The Rayleigh number is reproduced exactly; both mean Nusselt numbers (Nu_int and
+- The Rayleigh number is reproduced exactly; both mean Nusselt numbers (Nu' and
   Nu_q) fall in the middle of the benchmark range 1.8–2.2. Their ≈2 % difference
   confirms the quasi-steady nature of the process (Ste ≪ 1).
 - The melting time is 15–20 % shorter than the benchmark: at Ra = 2.3·10⁵ convection
@@ -403,7 +403,7 @@ melting time t_melt (from the onset of front motion):
 | Parameter                    | Benchmark            | EPM model              | Verdict          |
 |-----------------------------|----------------------|------------------------|------------------|
 | Ra (based on δ̄)             | 2.3·10⁵              | 2.30·10⁵               | ✓ exact          |
-| Nu_int                      | 1.8 – 2.2            | 3.00                   | ⚠ overestimated (+36…+67 %) |
+| Nu'                     | 1.8 – 2.2            | 3.00                   | ⚠ overestimated (+36…+67 %) |
 | Nu_q                        | 1.8 – 2.2            | 2.75                   | ⚠ above range (+25 %) |
 | t_pure (δ₀→δ̄)             | 50 – 56 min          | 45 min 45 s            | ✓ (lower bound, −9…−18 %) |
 | δ̄′ (time-weighted)          | ~6 – 7 mm            | 5.6 mm                 | ✓ (lower bound)  |
@@ -413,7 +413,7 @@ melting time t_melt (from the onset of front motion):
 
 Notes on discrepancies (EPM):
 
-- Nu_int / Nu_q are overestimated. The primary cause is the volumetric latent-heat sink smeared over a mushy zone of width W₀ = 2 mm instead of a sharp interface. The source is non-uniform across the phase zone, so the local wall flux balancing λ·∂T/∂n = ρLₕ·V_n systematically exceeds the quasi-steady thin-melt estimate. The adaptive p-relax procedure on the 100×298 collocation grid adds a secondary contribution.
+- Nu'/ Nu_q are overestimated. The primary cause is the volumetric latent-heat sink smeared over a mushy zone of width W₀ = 2 mm instead of a sharp interface. The source is non-uniform across the phase zone, so the local wall flux balancing λ·∂T/∂n = ρLₕ·V_n systematically exceeds the quasi-steady thin-melt estimate. The adaptive p-relax procedure on the 100×298 collocation grid adds a secondary contribution.
 
 - t_pure is within range (lower bound). The pure melting time 45 min 45 s vs. the benchmark 50–56 min represents an underestimation of ~9–18%, consistent with the fact that in EPM the effective front-advance rate rise = 11.68 mm/h is set by the smeared energy balance across the mushy zone rather than by the local Stefan condition at the interface. The front traverses δ₀→δ̄  (2→10 mm) slightly faster than in ALE/benchmark.
 
@@ -633,7 +633,7 @@ Fo: αt/δ̄²
 
 Nu: q̄・δ̄/(λ・ΔT)
 
-Nu_int: (1/t_melt) ∫ [q̄(t)·δ̄(t)/(λ·ΔT)] dt
+Nu_int ≡ Nu': (1/t_melt) ∫ [q̄(t)·δ̄(t)/(λ·ΔT)] dt
 
 Nu_q: q̄′·δ̄′/(λ·ΔT)
 
@@ -801,8 +801,8 @@ t_melt (от начала движения фронта):
   поток через горячую стенку, осреднённый по высоте.
 - Средняя по времени толщина расплава: δ̄′ = (1/t_melt) ∫ δ̄(t) dt
   (взвешенное по времени, не (δ₀+δ̄)/2).
-- Nu_int — интегральное среднее мгновенного числа Нуссельта, нормированного по δ(t):
-  Nu_int = (1/t_melt) ∫ [q̄(t)·δ̄(t)/(λ·ΔT)] dt.
+- Nu_int ≡ Nu' — интегральное среднее мгновенного числа Нуссельта, нормированного по δ(t):
+  Nu' = (1/t_melt) ∫ [q̄(t)·δ̄(t)/(λ·ΔT)] dt.
 - Nu_q — число Нуссельта, восстановленное из средних: Nu_q = q̄′·δ̄′/(λ·ΔT).
 - Число Рэлея: Ra = g·β·ΔT·δ̄′³/(ν·α).
 
@@ -812,7 +812,7 @@ t_melt (от начала движения фронта):
 | Параметр                    | Бенчмарк             | ALE-модель             | Оценка           |
 |-----------------------------|----------------------|------------------------|------------------|
 | Ra (по δ̄)                  | 2.3·10⁵              | 2.30·10⁵               | ✓ точно / exact  |
-| Nu_int                      | 1.8 – 2.2            | 2.09                   | ✓ в диапазоне    |
+| Nu'                      | 1.8 – 2.2            | 2.09                   | ✓ в диапазоне    |
 | Nu_q                        | 1.8 – 2.2            | 2.05                   | ✓ в диапазоне    |
 | t_pure (δ₀→δ̄)             | 50 – 56 мин          | 41.3 мин               | −15…−20 %        |
 | δ̄′ (взвеш. по t)            | ~6 – 7 мм            | 5.9 мм                 | ✓                |
@@ -821,7 +821,7 @@ t_melt (от начала движения фронта):
 
 **Комментарий**
 
-- Число Рэлея воспроизводится точно; оба средних числа Нуссельта (Nu_int и Nu_q)
+- Число Рэлея воспроизводится точно; оба средних числа Нуссельта (Nu' и Nu_q)
   лежат в середине бенчмаркового диапазона 1.8–2.2; их различие ≈2 % подтверждает
   квазистационарность процесса (Ste ≪ 1).
 - Время плавления короче бенчмарка на 15–20 %: при Ra = 2.3·10⁵ конвекция повышает
@@ -848,7 +848,7 @@ t_melt (от начала движения фронта):
 
 **Пояснения к расхождениям (EPM):**
 
-- Nu_int / Nu_q завышены. Основная причина — объёмный сток теплоты плавления, «размазанный» по mushy-зоне шириной W₀ = 2 мм вместо резкой границы. Источник неоднороден по фазовой зоне, поэтому локальный поток на стенке, балансирующий λ·∂T/∂n = ρLₕ·V_n, систематически превышает квазистационарную оценку тонкого расплава. Вторичный вклад даёт adaptive p-relax на коллокационной сетке 100×298.
+- Nu' / Nu_q завышены. Основная причина — объёмный сток теплоты плавления, «размазанный» по mushy-зоне шириной W₀ = 2 мм вместо резкой границы. Источник неоднороден по фазовой зоне, поэтому локальный поток на стенке, балансирующий λ·∂T/∂n = ρLₕ·V_n, систематически превышает квазистационарную оценку тонкого расплава. Вторичный вклад даёт adaptive p-relax на коллокационной сетке 100×298.
 
 - t_pure в пределах диапазона (нижняя граница). Чистое время плавления 45 мин 45 с против бенчмарка 50–56 мин — занижение ~9–18%, что согласуется с тем, что в EPM эффективная скорость продвижения фронта rise = 11.68 мм/ч задаётся размазанным энергобалансом по mushy-зоне, а не локальным стефановским условием на границе. Фронт проходит δ₀→δ̄ (2→10 мм) немного быстрее, чем в ALE/бенчмарке.
 

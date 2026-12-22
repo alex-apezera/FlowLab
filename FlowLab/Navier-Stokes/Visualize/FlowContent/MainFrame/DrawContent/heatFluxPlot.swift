@@ -9,16 +9,16 @@
 import SwiftUI
 extension Visualizator {
     
-    /// График зависимости тепловых потоков на границах от времени
+    /// График зависимости средних тепловых потоков на границах от времени
     @ViewBuilder
-    func heatFluxPlot(_ heatFluxE: [Double], _ heatFluxW: [Double], _ time: Double, _ timeFirst: Double) -> some View {
+    func heatFluxPlot(_ heatFluxE: [Double], _ heatFluxW: [Double], _ time: Double, _ timeFirst: Double, header: String, title: String) -> some View {
         
         let meltingTime = solver.allowMelt ? "Melting time " : "Simulation time [s] "
         let timeString = solver.allowMelt ? formattedTime(time) : String(format: "%.3f", time)
 
         GeometryReader { geometry in
             VStack {
-                Text("Average heat fluxes on boundaries")
+                Text(header)
                 .buttonStyle(.borderless)
                 .font(iPadDevice ? .headline: .caption)
                 .padding(.top, 5)
@@ -26,7 +26,7 @@ extension Visualizator {
 
                 HStack {
                     let frameHeight: CGFloat = iPadDevice ? geometry.size.height*0.85: geometry.size.height*0.75
-                    plotForHeat(heatFluxW, heatFluxE, time, timeFirst, xTitle: "time", yTitle:  "q̄ = λ・dT/dx [W/m²]", yTitleNu: "Nu = q̄・H/(λ・ΔT)", frameHeight)
+                    plotForHeat(heatFluxW, heatFluxE, time, timeFirst, xTitle: "time", yTitle: title, frameHeight)
                 }
                 .font(iPadDevice ? .caption : .footnote)
                 .padding(.bottom, 20)

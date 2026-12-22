@@ -18,15 +18,26 @@ extension Visualizator {
                 .fill(Color.gray.opacity(0.25))
                 .border(Color.blue, width: 1)
             
+            // Для ранее выбранных объектов selectedObject ∈ [0...7]
             if useMaxAccelerate { disableView } else {
                 
-                drawFieldsContent /// Отрисовка полей переменных
+                // Отрисовка полей переменных [0...3]
+                drawFieldsContent
                 
-                drawPlotsContent /// Графики для температуры и градиента на границах
+                // График температуры в горизонтальном сечении
+                if selectedObject == 4 { drawTProfile }
                 
-                editFractionContent /// Редактирование  твердой фазы в жидкости
+                // График для тепловых потоков на границах
+                if selectedObject == 5 { drawHeatFluxes }
                 
-                alertMessage /// Сообщение о расходимости
+                // График для чисел Нуссельта на границах
+                if selectedObject == 6 { drawNusselts }
+
+                // Редактирование объектов твердой фазы в жидкости
+                if selectedObject == 7 { editFractionContent }
+                
+                // Всплывающее сообщение в случае расходимости
+                alertMessage
             }
         }
         .padding(.bottom,10)
