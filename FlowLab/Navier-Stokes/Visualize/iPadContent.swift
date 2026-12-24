@@ -16,7 +16,7 @@ extension Visualizator {
                 VStack {
                     gravityLegend /// управление вектором гравитации
                     buttonFreeze /// заморозка скорости
-                    toggleMelt /// процесс плавления
+                    toggleMelt /// ВКЛ/ВЫКЛ процесса плавления
 
                 }
                 ScrollView(.horizontal, showsIndicators: false) {

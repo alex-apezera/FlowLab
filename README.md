@@ -329,20 +329,20 @@ A classic test case is that of *de Vahl Davis (1983)*, with refinements by *Le Q
 
 The literature typically cites the Nusselt number ($Nu$) averaged over the hot wall. For a cavity width $W = 0.15$ m containing air at 300 K, the properties are: $\nu \approx 1.57 \times 10^{-5}$ m²/s, $\alpha \approx 2.2 \times 10^{-5}$ m²/s, $\beta \approx 1/300$ K⁻¹, and $\lambda \approx 0.026$ W/(m·K). Consequently, the Rayleigh number (.custom) $Ra = g\beta\Delta T W^3 / (\nu\alpha)$ reaches $10^6$ at $\Delta T \approx 3.134$ K.
 
-Two problem formulations are considered:
+Two problem formulations are considered at $T_c = 18$ °C (300 K):
 
-constant material properties for an air (defined as `.custom`) at $T_c = 18$ °C (300 K);
-the built-in `.air` material, with properties interpolated based on temperature, at $T_c = 0$ °C (273.15 K).
+constant material properties for an air (defined as `.custom`);
+the built-in `.air` material, with properties interpolated based on temperature.
 
 Computational grids: $128 \times 128$; for $Ra = 10^7$, a $384 \times 384$ grid is used.
 
-**Test Results (EPM). See [Examples](#examples), fig. 1.**
+**Test Results (EPM, ALE). See [Examples](#examples), fig. 1.**
 
 | Ra | Medium | Nu (de Vahl Davis) | Nu (Le Quéré) | Nu (FlowLab) | Deviation from Le Quéré | ΔT,K |
 |---:|:---:|---:|---:|---:|---:|---:|
 | 10⁵ | .air | 4.519 | — | 4.510 | −0.2% | 0.2039 |
 | 10⁶ | .custom | 8.800 | 8.825 | 8.707 | −1.3% | 3.134 |
-| 10⁶ | .air | 8.800 | 8.825 | 8.723 | −1.15% | 2.046 |
+| 10⁶ | .air | 8.800 | 8.825 | 8.787 | −0.43% | 2.15 |
 | 10⁶ | .air(ALE) | 8.800 | 8.825 | 8.485 | −3.85% | 2.046 |
 | 10⁷ | .air | — | 16.523 | 16.794 | +1.6% | 21.1 |
 
@@ -766,10 +766,10 @@ q̄′: (1/t_melt) ∫ q̄(t) dt
 
 В литературе приводят осреднённый по горячей стенке Nu. При W = 0,15 м и воздухе при 300 K: ν ≈ 1,57·10⁻⁵ м²/с, α ≈ 2,2·10⁻⁵ м²/с, β ≈ 1/300 K⁻¹, λ ≈ 0,026 Вт/(м·К). Тогда число Рэлея (.custom) Ra = gβΔT·W³/(να) равен 10⁶ при ΔT ≈ 3,134 K.
 
-Рассмотрены два варианта постановки:
+Рассмотрены два варианта постановки при T_c = 18 °C (300 K):
 
-постоянные свойства для воздуха, заданные для материала `.custom` при T_c = 18 °C (300 K);
-предустановленный материал `.air` с интерполированными по температуре свойствами, T_c = 0 °C (273,15 K).
+постоянные свойства для воздуха, заданные для материала `.custom`;
+предустановленный материал `.air` с интерполированными по температуре свойствами.
 
 Сетки: 128×128, для Ra = 10⁷ — 384×384.
 
@@ -779,7 +779,7 @@ q̄′: (1/t_melt) ∫ q̄(t) dt
 |---:|:---:|---:|---:|---:|---:|---:|
 | 10⁵ | .air | 4,519 | — | 4,510 | −0,2 % | 0,2039 |
 | 10⁶ | .custom | 8,800 | 8,825 | 8,707 | −1,3 % | 3,134 |
-| 10⁶ | .air | 8,800 | 8,825 | 8,703 | −1,4 % | 2,046 |
+| 10⁶ | .air | 8,800 | 8,825 | 8,787 | −0.43 % | 2,046 |
 | 10⁶ | .air(ALE) | 8.800 | 8.825 | 8.485 | −3.85% | 2.046 |
 | 10⁷ | .air | — | 16,523 | 16,794 | +1,6 % | 21,1 |
 

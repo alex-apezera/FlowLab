@@ -25,21 +25,23 @@ struct GridSettings: View {
     
     var body: some View {
         let settingsNotActive: Bool = solver.step > 0
-        let mode = solver.allowMelt && !solver.useEnthalpyMethod
+        let epm = solver.useEnthalpyMethod
+        let melting = solver.allowMelt
+        let meltALE = melting && !epm
         NavigationView {
             Form {
                 Section(header: Text("Geometry")) {
                     VStack {
                         EditIntValue(text: "Width nodes", value: $nodesX)
-                        if !solver.params.useEnthalpyMethod {
+                        if !epm {
                             EditIntValue(text: "Height nodes", value: $nodesY)
                             EditValue(text: "Width stretch", value: $stretchX)
                             EditValue(text: "Height stretch", value: $stretchY)
                         }
-                        EditValue(text: mode ? thickness : "Width [mm]", value: $lenghtX)
-                        if solver.params.useEnthalpyMethod {
+                        EditValue(text: meltALE ? thickness : "Width [mm]", value: $lenghtX)
+                        if epm {
                             EditValue(text: thickness, value: $initMeltWidth)
-                        } else if solver.allowMelt {
+                        } else if melting {
                             EditValue(text: "Range for melt domain width: \(width)", value: $rangeX)
 
                         }

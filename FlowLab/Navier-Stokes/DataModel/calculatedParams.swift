@@ -195,11 +195,11 @@ extension NavierStokesSolver {
     /// μ - динамическая вязкость [Pa•s = kg//m•s] = ν•ρ
     var mu: Double {nu * rho}
 
-    var Ra: Double { params.gMagnitude * beta * deltaT * L*L*L / (nu * alpha) }
+    var Ra: Double { params.gMagnitude * beta * deltaT * W_size*W_size*W_size / (nu * alpha) }
     var Pr: Double { nu / alpha }
-    var Re: Double { maxVelocityValue * rho * L / mu }
+    var Re: Double { maxVelocityValue * rho * W_size / mu }
     var Ste: Double { Cp * deltaT / latentHeat }
-    var Fo: Double { alpha * self.time / (L*L) }
-    func Nu(q: Double) -> Double {q*meltWidth/lambda(T_ref)/deltaT}
+    var Fo: Double { alpha * self.time / (W_size*W_size) }
+    func Nu(q: Double) -> Double {q*W_size/lambda(T_ref)/deltaT}
 
 }

@@ -30,31 +30,34 @@ extension NavierStokesSolver {
         while !isStepStable && attempts < maxAttempts {
             do {
                 try await solveΕquations()
+                /// Выявление расходимости
                 try detectDivergence(&isStepStable, &currentMaxV)
                 /// Небольшая задержка для контроля асинхронности
                 try await Task.sleep(nanoseconds: 500_000)
                 
             } catch {
+                /// Попытка восстановления состояния при расходимости
                 await attemptRestoreState(&attempts)
             }
         }
+        
+        // Если шаг нестабилен - прекращаем расчет с уведомлением
         if !isStepStable { await updateStatus(fatalError)
-            return false // Прекращаем расчет
-        }
+            return false }
         
         // Адаптация релаксации для давления
         if useAdaptiveRelax { adaptiveFactor(maxPressureResidual) }
         
-        // Попытка ускорения при откатах ранее
+        // Попытка ускорения при наличии предыдущих откатов
         tryAcceleration()
-        
-        // Пересчёт адаптивного шага плавления (CFL-melt)
-        updateAdaptiveMeltDt()
-        
-        // Расчет объёма расплава,скорости плавления,тепловых потоков 
+                
+        // Расчет характеристик плавления, тепловых потоков
         useEnthalpyMethod ?
         frontState(&heatFluxW, &heatFluxE, &heatDiff) :
         coldWallState(&heatFluxW, &heatFluxE, &heatDiff)
+        
+        // Пересчёт адаптивного шага плавления (CFL-melt)
+        updateAdaptiveMeltDt()
         
         // Стабилизация и расчет адаптивного шага симуляции dt
         applyStability(currentMaxV, &currentCourant)
@@ -71,21 +74,13 @@ extension NavierStokesSolver {
         // Переход к следующему шагу расчетов
         t += dt; params.timeStep = dt; state.t_melt_phys = time
         state.t = t; step += 1; state.step = step
-        
-        // ВКЛ/ВЫКЛ режима плавления
-        if step >= params.startMeltingStep && !(latentHeat >= 1e6 ) {
-            params.allowMelt = true
-            params.startMeltingStep = 0
-        } else {
-            params.allowMelt = false
-        }
     }
 
     /// ОШИБКА: расходимость
     enum SolverError: Error {
-        case divergenceDetected    /// Обнаружена расходимость (NaN или Inf)
+        case divergenceDetected    /// Обнаружена расходимость
         case pressureNotConverged  /// Метод давления не сошелся
-        case temperatureOutOfBounds /// Температура вышла за физические пределы
+        case temperatureOutOfBounds /// Т вышла за физические пределы
     }
     
     /// УСПЕШНЫЙ ШАГ: попытка ускорения
@@ -93,7 +88,7 @@ extension NavierStokesSolver {
         stableStepCount += 1
         if stableStepCount >= accelerationThreshold {
             /// Плавно наращиваем dt на 5%, если все стабильно
-            dt = min(dt * 1.05, timeGap) /// timeGap — ваш предел макс. шага
+            dt = min(dt * 1.05, timeGap) ///timeGap — предел макс. шага
             stableStepCount = 0
         }
     }
@@ -107,15 +102,16 @@ extension NavierStokesSolver {
         }
         dt /= 5.0 /// аварийное уменьшение шага по времени
         stableStepCount = 0 /// Сброс режима ускорения при ошибке
+        // Уведомление о нестабильности состояния расчетов
         await updateStatus("⚠️ Rollback by \(bufferLimit) steps. Attempt \(attempts). dt = \(String(format: "%.2e",dt))")
     }
     
     ///  КОНТРОЛЬ: Проверка расходимости
     fileprivate func detectDivergence(_ isStepStable: inout Bool, _ currentMaxV: inout Double) throws {
-        // При заморозке скоростей - обнуляем V max и продолжаем расчет
+        /// При заморозке скоростей - обнуляем V max и продолжаем расчет
         if isFrozen {currentMaxV = 0.0; isStepStable = true; return}
         
-        // Проверка на расходимость  (аномальный рост V, Ra, t)
+        /// Проверка на расходимость  (аномальный рост V, Ra, t)
         currentMaxV = maxVelocityValue
         if currentMaxV.isNaN  || currentMaxV > 1e5 || Ra.isNaN || t > 1e8 {
             throw SolverError.divergenceDetected

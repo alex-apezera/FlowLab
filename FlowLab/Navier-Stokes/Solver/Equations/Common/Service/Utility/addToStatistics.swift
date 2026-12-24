@@ -9,10 +9,10 @@
 extension NavierStokesSolver {
     
     /// Расчет интегральных характеристик
-    fileprivate func timeWeightedNumbers(_ heatFluxW: Double) {
+    fileprivate func timeWeightedNumbers(_ heatFlux: Double) {
         
         /// q̄: мгновенный q bar
-        q_bar_step = abs(heatFluxW)
+        q_bar_step = abs(heatFlux)
         
         // на каждом шаге, только когда идёт плавление (dw > 0):
         let dt = dTime /// вычисляемая в calculatedVars переменная [s]
@@ -26,6 +26,7 @@ extension NavierStokesSolver {
         q_double = q_sum / time
         delta_bar = W_sum / time
         Nu_int = Nu_sum / time
+        // Оценочное число Нуссельта
         Nu_q = q_double * delta_bar / (lambda(T_ref) * deltaT)
     }
     

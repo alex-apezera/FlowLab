@@ -12,7 +12,15 @@ extension Visualizator {
     var toggleMelt: some View {
         Toggle("Melt", isOn: $solver.params.allowMelt).clipMode()
             .keyboardShortcut("m", modifiers: [])
-            .help("Start melting: m")
+            .help("M: ON/OFF melting process")
+            .onChange(of: solver.params.allowMelt) { _, newValue in
+                if newValue {
+                    if solver.latentHeat >= 1e6 { solver.params.allowMelt = false }
+                    else { solver.params.startMeltingStep = 0 }
+                } else {
+                    solver.params.startMeltingStep =  1000000
+                }
+            }
     }
     
 }

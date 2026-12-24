@@ -17,13 +17,10 @@ extension NavierStokesSolver {
     var Rx: Double {params.Rx}  /// максимальная ширина расплава ( > 1 )
 
     /// Средняя толщина (линейный объем) расплава [m]
-    ///
+    /// Характерный размер для чисел Подобия
     /// В формулах также может обозначаться как - W̄ и δ̄
-    var L: Double { meltWidth }
-    
-    /// Характерный рамер (равный высоте области) [m]
-    var H: Double {params.Ly}
-    
+    var W_size: Double { meltWidth }
+        
     // Коэффициенты растяжения сетки к центру области (от 0 до 10)
     var stretch_x: Double {params.stretch_x} ///  = 0 для равномерной сетки
     var stretch_y: Double {params.stretch_y}
@@ -88,14 +85,32 @@ extension NavierStokesSolver {
     // Параметры плавления -> params
     
     /// Разрешение на включение режима расчета плавления
-    var allowMelt: Bool {params.allowMelt && params.startMeltingStep <= step}
+    var allowMelt: Bool {params.allowMelt}
 
     /// Интервал плавления для метода EPM  ≈ 0.01÷0.1
     ///
     /// Количество пористой среды, при которой считается, что фаза - твердая
     var dTm: Double {params.dTm}
+    
     ///  Начальная толщина расплава δ₀, W₀ [m]
     var initMeltWidth: Double { params.initMeltWidth }
+    
+    /// Текущая толщина расплава (W̄, δ̄) [m]
+    var meltWidth: Double {initMeltWidth * rx_avg}
+    
+    /// Начальный тепловой поток — по начальной толщине расплава [W/m²]
+    var q_init: Double {lambda(T_ref) * deltaT / initMeltWidth}
+
+    /// Начальное время  плавления (по начальной толщине расплава) [s]
+    var initialTime: Double {
+        return allowMelt ? rho*latentHeat*initMeltWidth/q_init * (1 + Ste/2) : 0
+    }
+    
+    /// Чистое (pure) время плавления [s]
+    var time: Double { allowMelt ? t_melt_phys : t }
+    
+    /// Полное физическое время плавления
+    var fullMeltingTime: Double { t_melt_phys + initialTime }
  
     /// Оценочное время плавления  для заданной толщины расплава w, [s].
     /// Опирается на средний по времени поток на стенке.
@@ -104,21 +119,7 @@ extension NavierStokesSolver {
         let q = max(q_bar_step, tiny) // [W/m²]
         return rho * latentHeat * w / q //  t = ρL·w/q̄ [s]
     }
-
-    /// Полное физическое время плавления
-    var fullMeltingTime: Double { t_melt_phys + initialTime }
-
-    /// Начальный тепловой поток — по начальной толщине расплава [W/m²]
-    var q_init: Double {lambda(T_ref) * deltaT / initMeltWidth}
-
-    /// Начальное время  плавления (по начальной толщине расплава) [s]
-    var initialTime: Double {
-        return allowMelt ? rho*latentHeat*initMeltWidth/q_init * (1 + Ste/2) : 0
-    }
         
-    /// Чистое (pure) время плавления [s]
-    var time: Double { allowMelt ? t_melt_phys : t }
-
     /// Шаг плавления по физике — из теплового потока на горячей стенке [s]
     @inline(__always)
     var dTime: Double {
@@ -127,8 +128,6 @@ extension NavierStokesSolver {
         let dt_phys = rho * latentHeat * dw / q
         return max(dt_phys, dt) * timeScale
     }
-    /// Текущая толщина расплава (W̄, δ̄) [m]
-    var meltWidth: Double {initMeltWidth * rx_avg}
     
     /// Масштабирование шага по времени при фазовом переходе -> params
     var timeScale: Double { allowMelt ? params.timeScale : 1.0 }

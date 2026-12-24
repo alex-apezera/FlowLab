@@ -65,14 +65,6 @@ extension Visualizator {
                 .help("Reset transformations: .escape")
             }
         }
-        .onChange(of: solver.params.allowMelt) { _, newValue in
-            if newValue {
-                if solver.latentHeat >= 1e6 { solver.params.allowMelt = false }
-                else { solver.params.startMeltingStep = 0 }
-            } else {
-                solver.params.startMeltingStep =  1000000
-            }
-        }
         .contentShape(Rectangle())  /// зона кликабельности
         .padding(.horizontal)
         .background { /// горячие клавиши: дублирование действий

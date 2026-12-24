@@ -118,6 +118,10 @@ struct Visualizator: View {
             if playing { startHistoryPlayback()
             } else { stopHistoryPlayback() }
         }
+        // Контроль переключения режима запуска плавления
+        .onChange(of: solver.allowMelt) { _, newValue in
+            solver.allowMeltControl(newValue) }
+        
         // Отменяем все задачи при исчезновении view
         .onDisappear { stopSolving(); stopHistoryPlayback() }
     }

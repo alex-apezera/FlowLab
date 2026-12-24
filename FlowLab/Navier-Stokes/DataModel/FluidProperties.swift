@@ -124,7 +124,7 @@ struct FluidProperties: Codable, Sendable {
             thermalConductivity: 0.026,
             specificHeat: 1006,
             expansionCoefficient: 1/273.15,
-            T_melt: 0.0, /// условная температура
+            T_melt: 18.0, /// условная температура
             latentHeat: 1e10, ///  [W•s/kg]
             rho_solid: 810, /// not used
             lambda_solid: 0.27,/// not used

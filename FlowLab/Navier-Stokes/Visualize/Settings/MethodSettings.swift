@@ -21,7 +21,7 @@ struct MethodSettings: View {
                 Section(header: Text("Main method: \(solver.useEnthalpyMethod ? "Enthalpy-Porous Media (EPM)" : "Arbitrary Lagrangian-Eulerian (ALE)")")) {
                     Toggle("ON: EPM / OFF: ALE", isOn: $solver.params.useEnthalpyMethod)
                         .disabled(solver.step > 0)
-                    Toggle("ON/OFF: Melting process", isOn: $solver.params.allowMelt)
+//                    Toggle("ON/OFF: Activate melting process", isOn: $solver.params.allowMelt)
                     EditIntValue(text: "Step to activate melting", value: $solver.params.startMeltingStep)
                     Toggle("ON/OFF: Wall derivatives P³/P², +/- Stephan C¹", isOn: $solver.params.useStephanScheme)
                     if solver.useEnthalpyMethod {
@@ -53,15 +53,4 @@ struct MethodSettings: View {
         .done
     }
     
-    /// Переключение параметров
-    fileprivate func toggleParams(_ value: Bool) {
-        if value {
-            solver.params.useParallelDiffusion = true
-            solver.params.useParallelPressure = true
-        } else {
-            solver.params.useParallelDiffusion = false
-            solver.params.useParallelPressure = false
-        }
-    }
-
 }
