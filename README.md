@@ -343,7 +343,7 @@ Computational grids: $128 \times 128$; for $Ra = 10^7$, a $384 \times 384$ grid 
 | 10⁵ | .air | 4.519 | — | 4.510 | −0.2% | 0.2039 |
 | 10⁶ | .custom | 8.800 | 8.825 | 8.707 | −1.3% | 3.134 |
 | 10⁶ | .air | 8.800 | 8.825 | 8.787 | −0.43% | 2.15 |
-| 10⁶ | .air(ALE) | 8.800 | 8.825 | 8.485 | −3.85% | 2.046 |
+| 10⁶ | .air(ALE) | 8.800 | 8.825 | 8.567 | −2.92% | 2.046 |
 | 10⁷ | .air | — | 16.523 | 16.794 | +1.6% | 21.1 |
 
 >**Notes:** In the "Deviation from Le Quéré" column, the value provided by de Vahl Davis (4.519) is used as the reference for Ra = 10⁵, as data from Le Quéré for this regime are not included in the table.
@@ -447,19 +447,22 @@ Melt thickness at the end of the simulation (δ̄ = 10 mm on average):
 
 Screenshots of typical tasks are presented here.
 
-**fig. 1.** Verification test 1. *de Vahl Davis, 1983.* Benchmark natural convection in a square cavity filled. Thermal map
+**fig. 1.** Verification test 1. *de Vahl Davis, 1983.* Benchmark natural convection in a square cavity filled.
 
-<img width="1191" height="934" alt="Снимок экрана — 2026-12-03 в 20 10 11" src="https://github.com/user-attachments/assets/1ce9e95a-560b-40b1-ba9c-cac68390f2c1" />
+**a.** Heat map, ALE method.
+<img width="1216" height="953" alt="Снимок экрана — 2026-12-24 в 19 19 07" src="https://github.com/user-attachments/assets/17e1ac8f-a2f3-4c3b-80b1-e8741070ca45" />
 
+ **б.** Variation of heat flows over time. EPM method.
+<img width="1216" height="953" alt="Снимок экрана — 2026-12-24 в 18 13 55" src="https://github.com/user-attachments/assets/ab1099d1-c776-4c31-b4fd-06cd4723102b" />
 
-**fig. 2.** Verification test 2 *Gau & Viskanta, 1986.* Melting benchmark (ALE model, Stefan + convection). 
+**fig. 2.** Verification test 2 *Gau & Viskanta, 1986.* Melting benchmark octadecane (ALE model, Stefan + convection). 
  
-**a.** Thermal map
+**a.** Heat map.
 <img width="1193" height="937" alt="Снимок экрана — 2026-12-07 в 22 56 33" src="https://github.com/user-attachments/assets/74fc6ea6-08a1-4566-8422-12ddee11dc97" />
 
 
- **б.** Variation of heat flows over time
- <img width="1193" height="937" alt="Снимок экрана — 2026-12-07 в 22 56 46" src="https://github.com/user-attachments/assets/be1d40a2-0937-41b4-8954-8fe860c514f9" />
+**б.** Variation of heat flows over time.
+<img width="1193" height="937" alt="Снимок экрана — 2026-12-07 в 22 56 46" src="https://github.com/user-attachments/assets/be1d40a2-0937-41b4-8954-8fe860c514f9" />
 
 
 **fig. 3.** Verification test 2 *Gau & Viskanta, 1986.* Melting benchmark (EPM model, Stefan + convection).
@@ -779,8 +782,8 @@ q̄′: (1/t_melt) ∫ q̄(t) dt
 |---:|:---:|---:|---:|---:|---:|---:|
 | 10⁵ | .air | 4,519 | — | 4,510 | −0,2 % | 0,2039 |
 | 10⁶ | .custom | 8,800 | 8,825 | 8,707 | −1,3 % | 3,134 |
-| 10⁶ | .air | 8,800 | 8,825 | 8,787 | −0.43 % | 2,046 |
-| 10⁶ | .air(ALE) | 8.800 | 8.825 | 8.485 | −3.85% | 2.046 |
+| 10⁶ | .air | 8,800 | 8,825 | 8,787 | −0.43 % | 2,15 |
+| 10⁶ | .air(ALE) | 8.800 | 8.825 | 8.567 | −2.92% | 2.046 |
 | 10⁷ | .air | — | 16,523 | 16,794 | +1,6 % | 21,1 |
 
 >**Примечания:** В столбце «Отклонение от Le Quéré» для Ra = 10⁵ опорным принято значение de Vahl Davis (4,519), так как данные Le Quéré для этого режима в таблице отсутствуют.
@@ -881,18 +884,21 @@ t_melt (от начала движения фронта):
 
 Здесь представлены копии экранов (скриншоты) типовых задач.
 
-**fig. 1.** Тестовый пример 1 — *de Vahl Davis, 1983.* Бенчмарк естественной конвекции в квадратной полости. Тепловая карта 
+**fig. 1.** Тестовый пример 1 — *de Vahl Davis, 1983.* Бенчмарк естественной конвекции в квадратной полости. 
 
-<img width="1191" height="934" alt="Снимок экрана — 2026-12-03 в 20 10 11" src="https://github.com/user-attachments/assets/1ce9e95a-560b-40b1-ba9c-cac68390f2c1" />
+**a.** Тепловая карта. Метод ALE.
+<img width="1216" height="953" alt="Снимок экрана — 2026-12-24 в 19 19 07" src="https://github.com/user-attachments/assets/17e1ac8f-a2f3-4c3b-80b1-e8741070ca45" />
 
+**б.** Изменение тепловых потоков во времени. Метод EPM.
+<img width="1216" height="953" alt="Снимок экрана — 2026-12-24 в 18 13 55" src="https://github.com/user-attachments/assets/ab1099d1-c776-4c31-b4fd-06cd4723102b" />
 
-**fig. 2.** Тестовый пример 2 - *Gau & Viskanta, 1986.* Бенчмарк плавления (ALE модель, Stefan + конвекция)
+**fig. 2.** Тестовый пример 2 - *Gau & Viskanta, 1986.* Бенчмарк плавления октадекана (ALE модель, Stefan + конвекция).
  
-**a.** Тепловая карта
+**a.** Тепловая карта.
 <img width="1193" height="937" alt="Снимок экрана — 2026-12-07 в 22 56 33" src="https://github.com/user-attachments/assets/74fc6ea6-08a1-4566-8422-12ddee11dc97" />
 
 
-**б.** Изменение тепловых потоков во времени
+**б.** Изменение тепловых потоков во времени.
 <img width="1193" height="937" alt="Снимок экрана — 2026-12-07 в 22 56 46" src="https://github.com/user-attachments/assets/be1d40a2-0937-41b4-8954-8fe860c514f9" />
 
 
