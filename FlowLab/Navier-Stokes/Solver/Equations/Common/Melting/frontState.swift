@@ -40,11 +40,11 @@ extension NavierStokesSolver {
             /// Градиенты температуры на вертикальных границах [K/m]
             var dTdx_cold: Double = 0, dTdx_hot: Double = 0
             if useStephanScheme {
-                /// аппроксимация II порядка по трем точкам P³
+                /// аппроксимация второго порядка по трем точкам P³
                 dTdx_hot = frontDerivative(T[idxW], T[idxW+1], T[idxW+2], inv_dx)/// на горячей стенке
                 dTdx_cold = frontDerivative(T[idxE], T[idxE-1], T[idxE-2], inv_dx)/// на холодной стенке
             } else {
-                /// аппроксимация I порядка по двум точкам P²
+                /// аппроксимация первого порядка по двум точкам P²
                 dTdx_hot = (T[idxW] - T[idxW+1]) / dx
                 dTdx_cold =  (T[idxE] - T[idxE-1]) / dx
             }
@@ -58,6 +58,9 @@ extension NavierStokesSolver {
         
         // При активном процессе плавления
             
+        // Пересчёт адаптивного шага плавления (CFL-melt)
+        updateAdaptiveMeltDt()
+            
         // Обновление пористой среды (фазы) и температуры
         updatePhase(T, fl)
         // Вычисление  rx avg  [1] и  V melt avg [1/s]
@@ -70,9 +73,10 @@ extension NavierStokesSolver {
         let qAvg_hot = abs(totalQ_hot/counterY) + q_conv
         let qAvg_cold = abs(totalQ_cold/counterY)
  
-        //  Тепловые потоки на левой и правой границе [W/m²]
-        heatFluxW = qAvg_hot
-        heatFluxE = allowMelt ? q_front : qAvg_cold
+        // Тепловые потоки на левой и правой границе [W/m²]
+        // Начальные потоки на обоих границах равны
+        heatFluxW = step == 0 ? q_init : qAvg_hot
+            heatFluxE = step == 0 ? q_init : allowMelt ? q_front : qAvg_cold
                     
         // КПД плавления <qCold>/<qHot> [%]
         heatDiff = updateHeatDiff(heatFluxW, heatFluxE)

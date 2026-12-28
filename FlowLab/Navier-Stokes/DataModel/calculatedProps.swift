@@ -100,37 +100,50 @@ extension NavierStokesSolver {
     
     /// Начальный тепловой поток — по начальной толщине расплава [W/m²]
     var q_init: Double {lambda(T_ref) * deltaT / initMeltWidth}
+    
+    ///  Тепловой поток на основе теплопроводности по (W̄, δ̄) [W/m²]
+    var q_conduct: Double {lambda(T_ref) * deltaT / meltWidth}
 
     /// Начальное время  плавления (по начальной толщине расплава) [s]
-    var initialTime: Double {
-        return allowMelt ? rho*latentHeat*initMeltWidth/q_init * (1 + Ste/2) : 0
-    }
+    var initialTime: Double { return allowMelt ? rho*latentHeat*initMeltWidth/q_init * (1 + Ste/2) : 0 }
     
     /// Чистое (pure) время плавления [s]
     var time: Double { allowMelt ? t_melt_phys : t }
     
     /// Полное физическое время плавления
     var fullMeltingTime: Double { t_melt_phys + initialTime }
- 
-    /// Оценочное время плавления  для заданной толщины расплава w, [s].
-    /// Опирается на средний по времени поток на стенке.
+    
+    /// Условие ненулевого потока вначале:
+    /// если тепловой поток нулевой, берем из режима теплопроводности
+    var q: Double {q_bar_step < q_min+tiny ? q_conduct:q_bar_step}
+    
+    /// Оценочное время плавления  для заданной толщины расплава w, [s]:
+    /// вычисляется по среднему по времени потоку на границе.
     func meltingTime(from w: Double) -> Double {
         guard w > 0 else { return 0 }
-        let q = max(q_bar_step, tiny) // [W/m²]
-        return rho * latentHeat * w / q //  t = ρL·w/q̄ [s]
+        return rho * latentHeat * w / q ///  t = ρL·w/q̄ [s]
     }
         
     /// Шаг плавления по физике — из теплового потока на горячей стенке [s]
     @inline(__always)
     var dTime: Double {
-        let dw = meltWidth - initMeltWidth * rx_avg_old
-        let q = q_bar_step < 1e-5 ? lambda(T_ref) * deltaT / meltWidth : q_bar_step
-        let dt_phys = rho * latentHeat * dw / q
-        return max(dt_phys, dt) * timeScale
+        let dt_phys = meltingTime(from: meltWidth) - meltingTime(from: initMeltWidth * rx_avg_old)
+//        let dw = meltWidth - initMeltWidth * rx_avg_old
+//        guard dw > 0 else { return dt }
+//        let dt_phys = rho * latentHeat * dw / q
+        print(#function, step, rx_avg, rx_avg_old, q, dt_phys, adaptiveDtMelt)
+        return max(dt_phys, adaptiveDtMelt)/*.clamped(to: dt...adaptiveDtMelt)*/
     }
     
     /// Масштабирование шага по времени при фазовом переходе -> params
     var timeScale: Double { allowMelt ? params.timeScale : 1.0 }
+    
+    // Ограничения при вычислении тепловых потоков
+    /// qₘₐₓ, [W/m²],  разумное ограничение сверху (для клампинга)
+    var q_max: Double { q_init * mult }
+    /// qₘᵢₙ, [W/m²],  разумное ограничение снизу (для клампинга)
+    var q_min: Double { q_init / mult }
+
     
     // Параметры времени и истории -> params
     var timeGap: Double {params.timeGap} /// интервал занесения в историю [s]

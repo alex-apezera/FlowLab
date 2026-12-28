@@ -6,12 +6,12 @@
 //
 
 //MARK: - Характеристики на на стенках и фронте плавления (EPM)
-/*
+
 import Foundation
 extension NavierStokesSolver {
     
     /// Вычисление характеристик и тепловых потоков на стенках и фронте плавления (EPM)
-    func frontState(_ heatFluxW: inout Double, _ heatFluxE: inout Double, _ heatDiff: inout Double)  {
+    func frontMelt(_ heatFluxW: inout Double, _ heatFluxE: inout Double, _ heatDiff: inout Double)  {
         
         // Solver parameters
         let dx = h, dy = h, dx_inv2 = 1 / (2*dx), dy_inv2 = 1 / (2*dy)
@@ -89,16 +89,16 @@ extension NavierStokesSolver {
         /// Вычисление адаптивного шага (CFL для плавления) для расчета фазы
         /// Шаг плавления не должен позволять фронту пройти более 0.5 ячейки
         let adaptiveDt = V_melt_avg > 1e-8 ? (0.5 * min(dx, dy)) / V_melt_avg : 1.0 /// [s] используется в updatePhase()
-        adaptiveDtMelt = min(adaptiveDt /** timeScale*/, timeScale)/// ограничение
+//        let dtEff = max(adaptiveDtMelt, dTime) /// ограничение
 
         // Данные для статистики
 
         /// Усреднение по высоте
         let qAvg_hot = totalQ_hot / Double(counterY)
         let qAvg_cold = totalQ_cold / Double(counterY)
-//        let qAvg = totalArea > 0 ? totalQ / totalArea : 0.0
+        let qAvg = totalArea > 0 ? totalQ / totalArea : 0.0
         heatFluxW = qAvg_hot /// левая стенка [W/m²]
-//        heatFluxE = allowMelt ? qAvg : qAvg_cold /// граница плавления/правая стенка [W/m²]
+        heatFluxE = allowMelt ? qAvg : qAvg_cold /// граница плавления/правая стенка [W/m²]
                 
         /// Получение  теплового потока на фронте плавления из формулы Стефана [W/m²]
         let q_front = V_melt_avg / meltCoef
@@ -112,7 +112,7 @@ extension NavierStokesSolver {
     
     /// Определение границы (фронта) плавления по координатам j, i
     @inline(__always)
-    private func isInterface(_ idx: Int, _ lf: Pointer) -> Bool {
+    private func isInterface(_ idx: Int, _ lf: ReadOnly) -> Bool {
         let val = lf[idx]
         if val > 0.001 && val < 0.999 { return true }
         /// Проверка соседей на резкий переход (актуально для чистых веществ)
@@ -121,4 +121,4 @@ extension NavierStokesSolver {
     }
 
 }
-*/
+

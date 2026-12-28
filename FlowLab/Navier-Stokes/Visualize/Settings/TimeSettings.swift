@@ -16,7 +16,7 @@ struct TimeSettings: View {
     @State private var dt = ""
     @State private var dtInterval = ""
     @State private var time_scale = ""
-    @State private var rangeX: String = ""
+//    @State private var rangeX: String = ""
     @State private var meltVolumeLimit: String = ""
 
     var body: some View {
@@ -38,7 +38,7 @@ struct TimeSettings: View {
         dt = "\(solver.params.timeStep)"
         dtInterval = "\(solver.params.timeGap)"
         time_scale = "\(solver.params.timeScale)"
-        rangeX = "\(solver.params.Rx)"
+//        rangeX = "\(solver.params.Rx)"
         meltVolumeLimit = "\(solver.params.meltVolumeLimit)"
     }
     
@@ -49,7 +49,7 @@ struct TimeSettings: View {
         if let dt = Double(dt) { solver.params.timeStep = dt }
         if let di = Double(dtInterval) { solver.params.timeGap = di }
         if let ts = Double(time_scale) {  solver.params.timeScale = ts }
-        if let rx = Double(rangeX) { solver.params.Rx = rx }
+//        if let rx = Double(rangeX) { solver.params.Rx = rx }
         if let dt = Double(dt) { solver.dt = dt }
         if let ml = Double(meltVolumeLimit) { solver.params.meltVolumeLimit = ml }
     }
@@ -62,7 +62,7 @@ struct TimeSettings: View {
             editStringValue("Solving time step, Δt [s]", $dt)
             editStringValue("History time interval [s]", $dtInterval)
             editStringValue("Melting time scale", $time_scale)
-            editStringValue("ALE melt volume range limit", $rangeX)
+//            editStringValue("ALE melt volume range limit", $rangeX)
         }
         .padding()
     }

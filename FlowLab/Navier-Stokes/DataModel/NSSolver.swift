@@ -38,6 +38,8 @@ final class NavierStokesSolver: ObservableObject {
     @Published var t: Double = 0.0
     /// начальный шаг по времени [s]
     @Published var dt: Double = 0.001
+    /// текущий шаг по времени [s]
+    @Published var dt_init: Double = 0.001
     /// итерация (шаг) по решению всех уравнений
     @Published var step: Int = 0
     
@@ -105,11 +107,11 @@ final class NavierStokesSolver: ObservableObject {
     @Published var  Nu_int = 0.0
     /// Nu q - Nu по средним тепловому потоку и толщине (опционально)
     @Published var  Nu_q = 0.0
-
-    /// δ̄, W̄ [m], мгновенная средняя толщина расплава = meltWidth
-    /// delta i = meltWidth
     /// δ̄", W̄" [m], накопленная  толщина расплава = (∫ W̄ dt)/t
     @Published var delta_bar = 0.0
+
+    /// мультипликатор для ограничений диапазона
+    let mult = 3.0
     
     // Массивы для отслеживания параметров решения на каждом шаге
     

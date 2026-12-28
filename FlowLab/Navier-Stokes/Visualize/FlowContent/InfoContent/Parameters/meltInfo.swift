@@ -15,7 +15,11 @@ extension Visualizator {
                 if isSolving || history.frames.isEmpty {
                     // Режим решения: используем текущие данные
                     let (avg, min, max) = solver.liquidWidth(solver.liquidFraction, solver.rx, solver.rx_avg)
-                    displayParams(solver.initialTime, solver.fullMeltingTime, solver.dTime, avg, min, max, solver.V_melt_avg)
+                    let meltingTime = solver.t_melt_phys
+                    let initTime = solver.initialTime
+                    let fullTime =  meltingTime + initTime
+
+                    displayParams(initTime, fullTime, solver.dTime, avg, min, max, solver.V_melt_avg)
                     
                 } else {
                     // Режим истории: используем выбранный кадр
@@ -29,6 +33,7 @@ extension Visualizator {
                     let initTime = solver.initialTime
                     let fullTime =  meltingTime + initTime
                     let dTime = historyFrame.dTime
+ 
                     displayParams(initTime, fullTime, dTime, avg, min, max, historyFrame.V_melt_avg)
                 }
             }

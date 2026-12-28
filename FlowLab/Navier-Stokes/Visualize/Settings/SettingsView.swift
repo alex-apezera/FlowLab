@@ -16,32 +16,31 @@ struct SettingsView: View {
         NavigationView {
             List {
                 NavigationLink("Methods") {
-                    MethodSettings(solver: solver)
-                }
+                    MethodSettings(solver: solver) }
+
                 NavigationLink("Geometry") {
-                    GridSettings(solver: solver)
-                }
+                    GridSettings(solver: solver) }
 
                 NavigationLink("Gravity") {
-                    GravitySettings(solver: solver)
-                }
+                    GravitySettings(solver: solver) }
 
                 NavigationLink("Time") {
-                    TimeSettings(solver: solver)
-                }
+                    TimeSettings(solver: solver) }
                 
                 NavigationLink("Process") {
-                    SolveSettings(solver: solver)
-                }
+                    SolveSettings(solver: solver) }
                                 
                 NavigationLink("Subject") {
-                    PhysicalSettings(solver: solver)
-                }
+                    PhysicalSettings(solver: solver) }
                 
                 NavigationLink("Wind") {
-                    Wind(solver: solver)
+                    switch solver.heatingType {
+                    case .temperature:
+                        Wind(solver: solver)
+                    case .heatFlux:
+                        Text("The Wind mode only works when the heatingType is set to .temperature.")
+                    }
                 }
-                
             }
             .navigationModifier("Settings")
             .done

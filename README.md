@@ -372,16 +372,16 @@ melting time t_melt (from the onset of front motion):
 
 **Results and comparison. See [Examples](#examples), fig. 2, 3**
 
-**ALE model. Α 100×128 grid is used.**
+**ALE model. Α 128×192 grid is used.**
 | Parameter                   | Benchmark            | ALE model              | Verdict          |
 |-----------------------------|----------------------|------------------------|------------------|
 | Ra (based on δ̄)            | 2.3·10⁵              | 2.30·10⁵               | ✓ exact          |
-| Nu'                      | 1.8 – 2.2            | 2.09                   | ✓ within range   |
-| Nu_q                        | 1.8 – 2.2            | 2.05                   | ✓ within range   |
-| t_pure (δ₀→δ̄)             | 50 – 56 min          | 41.3 min               | −15…−20 %        |
-| δ̄′ (time-weighted)          | ~6 – 7 mm            | 5.9 mm                 | ✓                |
-| q̄′ (mean flux)              | 360 – 600 W/m²       | 635 W/m²               | ✓ (upper range)  |
-| Physical time step dTime    | —                    | 0.15 s                 | ✓ (stable)       |
+| Nu'                      | 1.8 – 2.2            | 1.87                   | ✓ within range   |
+| Nu_q                        | 1.8 – 2.2            | 1.85                   | ✓ within range   |
+| t_pure (δ₀→δ̄)             | 50 – 56 min          | 46 min               | −8 %        |
+| δ̄′ (time-weighted)          | ~6 – 7 mm            |  5.9 mm                 | ✓                  |
+| q̄′ (mean flux)              | 360 – 600 W/m²       |  569W/m²               | ✓ within range  |
+| Physical time step dTime    | —                    | 0.19 s                 | ✓ (stable)       |
 
 **Remarks**
 
@@ -430,8 +430,8 @@ Melt thickness at the end of the simulation (δ̄ = 10 mm on average):
 | y = 0.25·H        | 8   | 5  | ~7–9 | ✓ trend |
 | y = 0.50·H        | 9   | 7  | ~8–10 | ✓ trend |
 | y = 0.75·H        | 11  | 15 | ~10–12 | ✓ trend |
-| min (by height)   | 6.6   | 3.5 | ~6–7 | ✓ |
-| max (by height)   | 16.4  | 20 | ~15–17 | ✓ |
+| min (by height)   | 6.5   | 3.5 | ~6–7 | ✓ |
+| max (by height)   | 16.6  | 20 | ~15–17 | ✓ |
 
 
 >Note: The values ​​from Gau & Viskanta are taken from the δ(y,t) plots; the margin of error is ±0.5 mm. The ALE and EPM profiles correspond to δ̄ = 10 mm, whereas the comparison based on Ra/Nu relates to δ̄' (time-averaged) ≈ 6–7 mm.
@@ -455,15 +455,12 @@ Screenshots of typical tasks are presented here.
  **б.** Variation of heat flows over time. EPM method.
 <img width="1216" height="953" alt="Снимок экрана — 2026-12-24 в 18 13 55" src="https://github.com/user-attachments/assets/ab1099d1-c776-4c31-b4fd-06cd4723102b" />
 
-**fig. 2.** Verification test 2 *Gau & Viskanta, 1986.* Melting benchmark octadecane (ALE model, Stefan + convection). 
- 
+**fig. 2.** Verification test 2 *Gau & Viskanta, 1986.* Melting benchmark octadecane (ALE model, Stefan + convection).  
 **a.** Heat map.
-<img width="1193" height="937" alt="Снимок экрана — 2026-12-07 в 22 56 33" src="https://github.com/user-attachments/assets/74fc6ea6-08a1-4566-8422-12ddee11dc97" />
-
+<img width="1216" height="953" alt="Снимок экрана — 2026-12-28 в 15 06 55" src="https://github.com/user-attachments/assets/429850e0-e164-4800-9b85-8431a24add77" />
 
 **б.** Variation of heat flows over time.
-<img width="1193" height="937" alt="Снимок экрана — 2026-12-07 в 22 56 46" src="https://github.com/user-attachments/assets/be1d40a2-0937-41b4-8954-8fe860c514f9" />
-
+<img width="1216" height="953" alt="Снимок экрана — 2026-12-28 в 15 07 23" src="https://github.com/user-attachments/assets/95bc9155-7e18-49f7-bc00-e1f7749a7646" />
 
 **fig. 3.** Verification test 2 *Gau & Viskanta, 1986.* Melting benchmark (EPM model, Stefan + convection).
 
@@ -811,16 +808,16 @@ t_melt (от начала движения фронта):
 
 **Результаты и сверка. См. [Примеры расчетов](#примеры-расчетов), fig. 2, 3**
 
-**ALE модель. Использовалась сетка: 100×128.**
+**ALE модель. Использовалась сетка: 128×192.**
 | Параметр                    | Бенчмарк             | ALE-модель             | Оценка           |
 |-----------------------------|----------------------|------------------------|------------------|
-| Ra (по δ̄)                  | 2.3·10⁵              | 2.30·10⁵               | ✓ точно / exact  |
-| Nu'                      | 1.8 – 2.2            | 2.09                   | ✓ в диапазоне    |
-| Nu_q                        | 1.8 – 2.2            | 2.05                   | ✓ в диапазоне    |
-| t_pure (δ₀→δ̄)             | 50 – 56 мин          | 41.3 мин               | −15…−20 %        |
-| δ̄′ (взвеш. по t)            | ~6 – 7 мм            | 5.9 мм                 | ✓                |
-| q̄′ (средний поток)          | 360 – 600 Вт/м²      | 635 Вт/м²              | ✓ (верх диапазона) |
-| Шаг физ. времени dTime      | —                    | 0.15 с                 | ✓ (устойчив)     |
+| Ra (по δ̄)                  | 2.3·10⁵              | 2.30·10⁵               | ✓ точно  |
+| Nu'                      | 1.8 – 2.2            | 1.92                   | ✓ в диапазоне    |
+| Nu_q                        | 1.8 – 2.2            | 1.92                   | ✓ в диапазоне    |
+| t_pure (δ₀→δ̄)             | 50 – 56 мин          | 46 мин               | −8 %        |
+| δ̄′ (взвеш. по t)            | ~6 – 7 мм            |  5.9 мм                 | ✓                 |
+| q̄′ (средний поток)          | 360 – 600 Вт/м²      |  569 Вт/м²              | ✓ в диапазоне |
+| Шаг физ. времени dTime      | —                    | 0.19 с                 | ✓ (устойчив)     |
 
 **Комментарий**
 
@@ -868,8 +865,8 @@ t_melt (от начала движения фронта):
 | y = 0.25·H        | 8   | 5  | ~7–9 | ✓ тренд |
 | y = 0.50·H        | 9   | 7  | ~8–10 | ✓ тренд |
 | y = 0.75·H        | 11  | 15 | ~10–12 | ✓ тренд |
-| min (по высоте)   | 6.6   | 3.5 | ~6–7 | ✓ |
-| max (по высоте)   | 16.4  | 20 | ~15–17 | ✓ |
+| min (по высоте)   | 6.5   | 3.5 | ~6–7 | ✓ |
+| max (по высоте)   | 16.6  | 20 | ~15–17 | ✓ |
 
 >Примечание: «Значения Gau & Viskanta сняты с графиков δ(y,t); погрешность ±0.5 мм. Профиль ALE, EPM соответствует δ̄ = 10 мм, тогда как сравнение по Ra/Nu относится к δ̄' (осредненной по времени) ≈ 6–7 мм.
 
@@ -888,19 +885,15 @@ t_melt (от начала движения фронта):
 
 **a.** Тепловая карта. Метод ALE.
 <img width="1216" height="953" alt="Снимок экрана — 2026-12-24 в 19 19 07" src="https://github.com/user-attachments/assets/17e1ac8f-a2f3-4c3b-80b1-e8741070ca45" />
-
 **б.** Изменение тепловых потоков во времени. Метод EPM.
 <img width="1216" height="953" alt="Снимок экрана — 2026-12-24 в 18 13 55" src="https://github.com/user-attachments/assets/ab1099d1-c776-4c31-b4fd-06cd4723102b" />
 
-**fig. 2.** Тестовый пример 2 - *Gau & Viskanta, 1986.* Бенчмарк плавления октадекана (ALE модель, Stefan + конвекция).
- 
+**fig. 2.** Тестовый пример 2 - *Gau & Viskanta, 1986.* Бенчмарк плавления октадекана (ALE модель, Stefan + конвекция). 
 **a.** Тепловая карта.
-<img width="1193" height="937" alt="Снимок экрана — 2026-12-07 в 22 56 33" src="https://github.com/user-attachments/assets/74fc6ea6-08a1-4566-8422-12ddee11dc97" />
-
+<img width="1216" height="953" alt="Снимок экрана — 2026-12-28 в 15 06 55" src="https://github.com/user-attachments/assets/429850e0-e164-4800-9b85-8431a24add77" />
 
 **б.** Изменение тепловых потоков во времени.
-<img width="1193" height="937" alt="Снимок экрана — 2026-12-07 в 22 56 46" src="https://github.com/user-attachments/assets/be1d40a2-0937-41b4-8954-8fe860c514f9" />
-
+<img width="1216" height="953" alt="Снимок экрана — 2026-12-28 в 15 07 23" src="https://github.com/user-attachments/assets/95bc9155-7e18-49f7-bc00-e1f7749a7646" />
 
 **fig. 3.** Тестовый пример 2 - *Gau & Viskanta, 1986.* Бенчмарк плавления (EPM модель, Stefan + конвекция)
 

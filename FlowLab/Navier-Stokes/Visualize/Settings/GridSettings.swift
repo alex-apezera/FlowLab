@@ -43,7 +43,6 @@ struct GridSettings: View {
                             EditValue(text: thickness, value: $initMeltWidth)
                         } else if melting {
                             EditValue(text: "Range for melt domain width: \(width)", value: $rangeX)
-
                         }
                         EditValue(text: "Height [mm]", value: $lenghtY)
                     }

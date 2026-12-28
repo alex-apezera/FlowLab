@@ -39,7 +39,7 @@ extension Visualizator {
                 Text("δ̄'=W̄':").bold()
                 Text("\(solver.delta_bar*1000, specifier: "%.1f")[mm].")
             } else {
-                let q_bar_hot = solver.q_bar_step
+                let q_bar_hot = solver.q_hotWall.last ?? 1.0
                 let q_bar_cold = solver.q_coldWall.last ?? 1.0
                 let Nu_hot = solver.Nu(q: q_bar_hot)
                 let Nu_cold = solver.Nu(q: q_bar_cold)

@@ -12,7 +12,7 @@ extension NavierStokesSolver {
     fileprivate func timeWeightedNumbers(_ heatFlux: Double) {
         
         /// q̄: мгновенный q bar
-        q_bar_step = abs(heatFlux)
+        q_bar_step = heatFlux.clamped(to: q_min...q_max)
         
         // на каждом шаге, только когда идёт плавление (dw > 0):
         let dt = dTime /// вычисляемая в calculatedVars переменная [s]
@@ -32,12 +32,12 @@ extension NavierStokesSolver {
     
     /// Добавление в диагностику и историю, принцип FIFO
     func addToStatistics(_ heatFluxW: Double, _ heatFluxE: Double, _ heatDiff: Double, _ maxVelocityValue: Double, _ currentCourant: Double) {
-        
+                
         // Расчет средней температуры в жидкости [K]
         avgTemp = showAvgTemp ? averageTemperature() : T_cold
         
         // Расчет интегральных характеристик
-        timeWeightedNumbers(heatFluxW)
+        timeWeightedNumbers(heatFluxE)/// по потоку на фронте плавления
 
         // Добавление в диагностику на каждом вычислительном шаге
         maxVelocity.append(maxVelocityValue)
@@ -48,7 +48,7 @@ extension NavierStokesSolver {
         q_residual.append(heatDiff)
         T_avg_hotWall.append(averageTempHotwall)
         T_avg_volume.append(avgTemp)
-        Nu_avg.append(Nu_int >= 1e3 ? 1.0 : Nu_int)
+        Nu_avg.append(Nu_avg.isEmpty ? 1 : Nu_int)
 
         // Удаление первого элемента при превышении лимита
         if stabilityParams.count > params.countsLimit {

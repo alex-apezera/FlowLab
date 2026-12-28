@@ -10,10 +10,11 @@ extension NavierStokesSolver {
     
     /// Исходное состояние параметров решения
     func initialize () {
-        dt = 0.001; step = 0; iterations = 0; t = 0;
+        dt = dt_init; step = 0; iterations = 0; t = 0;
         rx_avg = 1.0; rx_avg_old = 1.0; V_melt_avg = 0.0
         params.relaxationFactor = relaxationFactor
         params.maxIterations = maxIterations
+        adaptiveDtMelt = dt
         
         // Интегральные характеристики
         let q = q_init

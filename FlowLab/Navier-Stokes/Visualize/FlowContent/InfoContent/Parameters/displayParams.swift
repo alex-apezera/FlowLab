@@ -38,9 +38,9 @@ extension Visualizator {
             Text("Time:").bold()
             Text("init \(formattedTime(initTime)),")
             Text("full \(formattedTime(fullTime)),")
-            Text("pure \(formattedTime(fullTime-initTime)),")
-            Text("step \(dTime, specifier: "%.2f")s.")
-            Text("Esimation \(formattedTime(esti)).")
+            Text("pure \(formattedTime(fullTime-initTime))")
+            Text("(esimate \(formattedTime(esti))).")
+//           Text("step \(dTime, specifier: "%.2f")s.")
         }
     }
 }

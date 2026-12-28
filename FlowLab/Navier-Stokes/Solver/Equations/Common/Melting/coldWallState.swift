@@ -16,8 +16,11 @@ extension NavierStokesSolver {
         
         let meltCoef = 1 / rho / latentHeat ///[m³/(W·s)]
 
+        // Пересчёт адаптивного шага плавления (CFL-melt)
+        updateAdaptiveMeltDt()
+
         /// Tот же шаг, что и в updatePhase (adaptiveDtMelt), иначе скорость melt-объёма не согласована с приращением f
-        let dtEff = max(adaptiveDtMelt, dTime)
+        let dtEff = max(adaptiveDtMelt, dt * timeScale)
 
         let dtdx = dtEff / dx[0]
         let dx0 = dx[0], dx1 = dx[1]///приграничные  с учетом симметрии
@@ -45,7 +48,7 @@ extension NavierStokesSolver {
             /// Градиенты температуры на вертикальных границах [K/m]
             var dTdx_cold: Double = 0, dTdx_hot: Double = 0
             if useStephanScheme {
-                /// аппроксимация II порядка по трем точкам P³
+                /// аппроксимация второго порядка по трем точкам P³
                 if stretch_x == 0 { ///равномерная сетка
                     dTdx_hot = frontDerivative(T[idxW], T[idxW+1], T[idxW+2], inv_dxJ)
                     dTdx_cold = frontDerivative(T[idxE], T[idxE-1], T[idxE-2], inv_dxJ)
@@ -54,7 +57,7 @@ extension NavierStokesSolver {
                     dTdx_hot = wallDerivative(T[idxW], T[idxW+1], T[idxW+2], dx0*rxJ, dx1*rxJ) /// на горячей стенке
                 }
             } else {
-                /// аппроксимация I порядка по двум точкам P²
+                /// аппроксимация первого порядка по двум точкам P²
                 dTdx_hot = (T[idxW] - T[idxW+1]) / (dx0*rxJ)
                 dTdx_cold = (T[idxE] - T[idxE-1]) / (dx0*rxJ)
             }

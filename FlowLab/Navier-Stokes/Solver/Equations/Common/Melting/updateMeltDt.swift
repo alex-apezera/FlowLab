@@ -29,9 +29,11 @@ extension NavierStokesSolver {
         guard allowMelt else { adaptiveDtMelt = dt; return }
 
         // ---------- Общие величины ----------
+        let h = useEnthalpyMethod ? self.h : min(dx[0]*rx_avg, dy[0])
         let L  = latentHeat
         let rho = self.rho
-        let delta0 = initMeltWidth
+        let dtEff = dt * timeScale
+        let delta0 = initMeltWidth * rx_avg
         let alphaMax = max(lambda(T_melt), lambda_solid)
                      / (rho * min(Cp, Cp_solid))   // [м²/с]
         let thetaH: Double = 0.25
@@ -40,7 +42,7 @@ extension NavierStokesSolver {
         let dt_heat = thetaH * h * h / (2.0 * alphaMax)    // [с]
 
         // ---------- Ветка EPM ----------
-        var dt_epm: Double = .infinity
+        var dt_epm: Double = 1/tiny
         if useEnthalpyMethod {
 
             // (а) Ограничение приращения фазовой переменной:
@@ -48,33 +50,33 @@ extension NavierStokesSolver {
             let dfMaxStep: Double = 0.45
             let dt_df: Double = abs(q_front) > 1e-9
                 ? dfMaxStep * (rho * h * L) / abs(q_front)  // [с]
-                : .infinity
+                : dtEff
 
             // (б′) Физический CFL по фронту:
             // фронт прошёл ≤ θF·h за шаг, v_front = q_front/(ρ·L)
             // ВАЖНО: θF ≥ dfMaxStep, чтобы (б′) гарантировал физику
             let thetaF: Double = 0.7
             let v_front = abs(q_front) / (rho * L) /// [м/с]
-            let dt_front: Double = v_front > 1e-12
+            let dt_front: Double = v_front > 1e-8
                 ? thetaF * h / v_front             /// [с]
-                : .infinity
+                : dtEff
 
             dt_epm = min(dt_df, dt_front)
         }
 
         // ---------- Ветка ALE ----------
-        var dt_ale: Double = .infinity
+        var dt_ale: Double = dtEff
         if !useEnthalpyMethod {
 
             // (б″) CFL по скорости роста полуширины из rx_avg:
-            //     rx = δ̄/δ₀  =>  δ̄ = rx·δ₀, полуширина = δ̄/2,
+            //     r̄x = δ̄/δ₀  =>  δ̄ = r̄x·δ₀, полуширина = δ̄/2,
             //     d(полуширины)/dt = (V_melt_avg/2)·δ₀  [м/с]
             //     фронт прошёл ≤ θR·h за шаг
             let thetaR: Double = 0.7
             let v_half = abs(V_melt_avg) * 0.5 * delta0    // [м/с]
-            let dt_rx: Double = v_half > 1e-12
+            let dt_rx: Double = v_half > tiny
                 ? thetaR * h / v_half                      // [с]
-                : .infinity
+                : dtEff
 
             dt_ale = dt_rx
         }
@@ -92,10 +94,10 @@ extension NavierStokesSolver {
         // ---------- Жёсткие границы ----------
         ///  сверху — шаг основного решателя (согласованность с диффузией),
         ///  снизу  — физический минимум (защита от "схлопывания").
-        let dtMin: Double = 1e-6
-        dt_new = dt_new.clamped(to: dtMin...dTime)
-
+        let dtMin: Double = 1e-4
+        dt_new = dt_new.clamped(to: dtMin...dtEff)
+        
         // Адаптивный шаг по времени плавления с учетом ускорителя
-        adaptiveDtMelt = max(dt_new * timeScale, dTime)
+        adaptiveDtMelt = dt_new 
     }
 }

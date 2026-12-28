@@ -22,10 +22,10 @@ extension Visualizator {
             let timeFirst = initTime + (solver.timePoints.first ?? initTime)
             let W_avg = solver.meltWidth
             
-            let Nu_W = solver.getNuFromQ(heatFlux: solver.q_hotWall, W_avg, T_wall: solver.T_ref)
-            let Nu_E = solver.getNuFromQ(heatFlux: solver.q_coldWall, W_avg, T_wall: solver.T_melt)
+            let Nu_cold = solver.getNuFromQ(heatFlux: solver.q_coldWall, W_avg, T_wall: solver.T_ref)
+            let Nu_hot = solver.getNuFromQ(heatFlux: solver.q_hotWall, W_avg, T_wall: solver.T_melt)
             
-            heatFluxPlot(Nu_W, Nu_E, time, timeFirst, header: headerNu, title: titleNu)
+            heatFluxPlot(Nu_cold, Nu_hot, time, timeFirst, header: headerNu, title: titleNu)
             
         } else {
             // Режим истории: используем выбранный кадр
@@ -33,15 +33,13 @@ extension Visualizator {
             let historyFrame = history.frames[frameIndex]
             let time = solver.allowMelt ? historyFrame.t_melt_phys + initTime : historyFrame.t
             let timeFirst = initTime + (historyFrame.timePoints.first ?? initTime)
-            
-//            let W_avg = solver.liquidWidth(historyFrame.liquidFraction, historyFrame.rx, historyFrame.rx_avg).avg
-            
+                        
             let W_avg = solver.initMeltWidth * historyFrame.rx_avg
 
-            let Nu_W = solver.getNuFromQ(heatFlux: historyFrame.q_hotWall, W_avg, T_wall: solver.T_ref)
-            let Nu_E = solver.getNuFromQ(heatFlux: historyFrame.q_coldWall, W_avg, T_wall: solver.T_melt)
+            let Nu_cold = solver.getNuFromQ(heatFlux: historyFrame.q_coldWall, W_avg, T_wall: solver.T_ref)
+            let Nu_hot = solver.getNuFromQ(heatFlux: historyFrame.q_hotWall, W_avg, T_wall: solver.T_melt)
             
-            heatFluxPlot(Nu_W, Nu_E, time, timeFirst, header: headerNu, title: titleNu)
+            heatFluxPlot(Nu_cold, Nu_hot, time, timeFirst, header: headerNu, title: titleNu)
 
         }
         

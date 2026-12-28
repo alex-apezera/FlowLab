@@ -45,27 +45,36 @@ extension NavierStokesSolver {
         if !isStepStable { await updateStatus(fatalError)
             return false }
         
-        // Адаптация релаксации для давления
-        if useAdaptiveRelax { adaptiveFactor(maxPressureResidual) }
-        
-        // Попытка ускорения при наличии предыдущих откатов
-        tryAcceleration()
-                
-        // Расчет характеристик плавления, тепловых потоков
-        useEnthalpyMethod ?
-        frontState(&heatFluxW, &heatFluxE, &heatDiff) :
-        coldWallState(&heatFluxW, &heatFluxE, &heatDiff)
-        
-        // Пересчёт адаптивного шага плавления (CFL-melt)
-        updateAdaptiveMeltDt()
-        
-        // Стабилизация и расчет адаптивного шага симуляции dt
-        applyStability(currentMaxV, &currentCourant)
-        
-        // Сбор статистики
-        addToStatistics(heatFluxW, heatFluxE, heatDiff, currentMaxV, currentCourant)
-                
-        await MainActor.run { updateStepParameters() }
+        // Ожидание завершения асинхронных операций
+        await MainActor.run {
+            
+            // Адаптация релаксации для давления
+            if useAdaptiveRelax { adaptiveFactor(maxPressureResidual) }
+            
+            // Попытка ускорения при наличии предыдущих откатов
+            tryAcceleration()
+            
+            // Расчет характеристик плавления, тепловых потоков
+            useEnthalpyMethod ?
+            frontState(&heatFluxW, &heatFluxE, &heatDiff) :
+            coldWallState(&heatFluxW, &heatFluxE, &heatDiff)
+            
+//            // Пересчёт адаптивного шага плавления (CFL-melt)
+//            updateAdaptiveMeltDt()
+            
+            // Стабилизация и расчет адаптивного шага симуляции dt
+            applyStability(currentMaxV, &currentCourant)
+            
+            // Сбор статистики
+            addToStatistics(heatFluxW, heatFluxE, heatDiff, currentMaxV, currentCourant)
+            
+            // Обновление параметров на шаге моделирования
+            updateStepParameters()
+            
+            // Контроль переключения режима запуска плавления
+            allowMeltControl()
+
+        }
         return true
     }
     

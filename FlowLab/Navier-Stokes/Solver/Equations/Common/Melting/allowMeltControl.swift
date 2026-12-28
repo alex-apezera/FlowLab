@@ -8,13 +8,13 @@
 extension NavierStokesSolver {
     
     /// Контроль переключения режима запуска плавления
-    func allowMeltControl(_ newValue: Bool) {
+    func allowMeltControl() {
         let oldStep = params.startMeltingStep
         
         // ВКЛ/ВЫКЛ режима плавления
         if step >= oldStep && latentHeat < 1e6 {
-            params.allowMelt = newValue
-            params.startMeltingStep = newValue ? 0 : oldStep
+            params.allowMelt = true
+            params.startMeltingStep = 0
         } else {
             params.allowMelt = false
         }
