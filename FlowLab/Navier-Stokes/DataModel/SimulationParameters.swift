@@ -101,7 +101,7 @@ struct SimulationParameters: Codable, Sendable {
     var meltVolumeLimit = 1.5
     
     // Опции решения уравнений (переключатели)
-    var useAdaptiveRelax = false /// настраиваемая релаксация для p
+    var useAdaptiveRelax = true /// настраиваемая релаксация для p
     var useEnthalpyMethod = false /// использовать метод EPM
     var useConcurrence = false /// многопоточность для остального
     var useParallelDiffusion = false /// многопоточность для дифф.

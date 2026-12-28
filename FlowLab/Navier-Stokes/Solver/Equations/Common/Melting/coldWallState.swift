@@ -20,7 +20,7 @@ extension NavierStokesSolver {
         updateAdaptiveMeltDt()
 
         /// Tот же шаг, что и в updatePhase (adaptiveDtMelt), иначе скорость melt-объёма не согласована с приращением f
-        let dtEff = max(adaptiveDtMelt, dt * timeScale)
+        let dtEff = adaptiveDtMelt
 
         let dtdx = dtEff / dx[0]
         let dx0 = dx[0], dx1 = dx[1]///приграничные  с учетом симметрии

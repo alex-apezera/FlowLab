@@ -98,6 +98,6 @@ extension NavierStokesSolver {
         dt_new = dt_new.clamped(to: dtMin...dtEff)
         
         // Адаптивный шаг по времени плавления с учетом ускорителя
-        adaptiveDtMelt = dt_new 
+        adaptiveDtMelt = max(dt_new, dtEff)
     }
 }

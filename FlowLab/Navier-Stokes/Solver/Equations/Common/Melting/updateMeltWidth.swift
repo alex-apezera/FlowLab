@@ -30,7 +30,7 @@ extension NavierStokesSolver {
             rx_avg = rx_avg_old + maxIncrement }
 
         /// Tот же шаг, что и в updatePhase (adaptiveDtMelt), иначе скорость melt-объёма не согласована с приращением f
-        let dtEff = max(adaptiveDtMelt, dTime)
+        let dtEff = adaptiveDtMelt
 
         // скорость приращения жидкой фазы [1/s]
         V_melt_avg = dtEff > 1e-5 ? (rx_avg-rx_avg_old)/dtEff : 0

@@ -6,11 +6,11 @@
 //
 
 // MARK: - Совокупный прирост теплового потока
-
+/*
 extension NavierStokesSolver {
     
     /// Совокупный (конвекция + диффузия) прирост теплового потока [W/m²]
-    /// - 1й порядок точности, подключение необходимо при ненулевых скоростях на границе
+    /// - 1й порядок точности, подключение необходимо при ненулевых скоростях на границе плавления
     @inline(__always)
     func heatGainConv(_ r: Int, _ c: Int, _ dx: Double, _ lambda: Double, _ rho_Cp: Double, _ u: [Double], _ v: [Double], T: [Double], liquidFraction: [Double]) -> Double {
         
@@ -59,3 +59,4 @@ extension NavierStokesSolver {
         return totalHeatGain
     }
 }
+*/

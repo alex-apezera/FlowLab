@@ -88,5 +88,4 @@ extension NavierStokesSolver {
         return x * x * (3 - 2 * x)      // smoothstep, C¹
     }
 
-
 }
