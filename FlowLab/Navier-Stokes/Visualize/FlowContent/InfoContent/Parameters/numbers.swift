@@ -36,7 +36,7 @@ extension Visualizator {
                 Text("\(solver.q_bar_step, specifier: "%.2f")[W/m²],")
                 Text("q̄':").bold()
                 Text("\(solver.q_double, specifier: "%.2f")[W/m²],")
-                Text("δ̄'=W̄':").bold()
+                Text("δ̄'≡W̄':").bold()
                 Text("\(solver.delta_bar*1000, specifier: "%.1f")[mm].")
             } else {
                 let q_bar_hot = solver.q_hotWall.last ?? 1.0

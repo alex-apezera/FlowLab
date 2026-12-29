@@ -131,7 +131,7 @@ extension NavierStokesSolver {
 //        let dw = meltWidth - initMeltWidth * rx_avg_old
 //        guard dw > 0 else { return dt }
 //        let dt_phys = rho * latentHeat * dw / q
-        print(#function, step, rx_avg, rx_avg_old, q, dt_phys, adaptiveDtMelt)
+//        print(#function, step, rx_avg, rx_avg_old, q, dt_phys, adaptiveDtMelt)
         return max(dt_phys, adaptiveDtMelt)/*.clamped(to: dt...adaptiveDtMelt)*/
     }
     

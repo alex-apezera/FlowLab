@@ -378,7 +378,7 @@ melting time t_melt (from the onset of front motion):
 | Ra (based on δ̄)            | 2.3·10⁵              | 2.30·10⁵               | ✓ exact          |
 | Nu'                      | 1.8 – 2.2            | 1.87                   | ✓ within range   |
 | Nu_q                        | 1.8 – 2.2            | 1.85                   | ✓ within range   |
-| t_pure (δ₀→δ̄)             | 50 – 56 min          | 46 min               | −8 %        |
+| t_pure (δ₀→δ̄)             | 50 – 56 min          | 46 min               | −8…-15 %        |
 | δ̄′ (time-weighted)          | ~6 – 7 mm            |  5.9 mm                 | ✓                  |
 | q̄′ (mean flux)              | 360 – 600 W/m²       |  569W/m²               | ✓ within range  |
 | Physical time step dTime    | —                    | 0.19 s                 | ✓ (stable)       |
@@ -386,15 +386,15 @@ melting time t_melt (from the onset of front motion):
 **Remarks**
 
 - The Rayleigh number is reproduced exactly; both mean Nusselt numbers (Nu' and
-  Nu_q) fall in the middle of the benchmark range 1.8–2.2. Their ≈2 % difference
+  Nu_q) fall in the middle of the benchmark range 1.8–2.2. Their ≈1 % difference
   confirms the quasi-steady nature of the process (Ste ≪ 1).
-- The melting time is 15–20 % shorter than the benchmark: at Ra = 2.3·10⁵ convection
+- The melting time is 8–15 % shorter than the benchmark: at Ra = 2.3·10⁵ convection
   enhances the effective conductivity above the wall and accelerates melting. This
   is a physically expected effect, not an error.
 - In this benchmark the Nusselt number is defined by the heat flux through the
-  **hot wall**, not through the melting front; therefore the hot-wall flux
-  (heatFluxW) is used in the computations, consistent with the benchmark definition.
-- The inclined δ(y) profile (from 6 to 20 mm, monotonically increasing with height)
+  **melting front**; therefore the hot-wall flux
+  (heatFluxE) is used in the computations.
+- The inclined δ(y) profile (from 6.5 to 16.4 mm, monotonically increasing with height)
   is qualitatively consistent with the benchmark: convection carries heat upward,
   accelerating melting in the upper part of the cavity.
   
@@ -403,23 +403,23 @@ melting time t_melt (from the onset of front motion):
 | Parameter                    | Benchmark            | EPM model              | Verdict          |
 |-----------------------------|----------------------|------------------------|------------------|
 | Ra (based on δ̄)             | 2.3·10⁵              | 2.30·10⁵               | ✓ exact          |
-| Nu'                     | 1.8 – 2.2            | 3.00                   | ⚠ overestimated (+36…+67 %) |
-| Nu_q                        | 1.8 – 2.2            | 2.75                   | ⚠ above range (+25 %) |
-| t_pure (δ₀→δ̄)             | 50 – 56 min          | 45 min 45 s            | ✓ (lower bound, −9…−18 %) |
-| δ̄′ (time-weighted)          | ~6 – 7 mm            | 5.6 mm                 | ✓ (lower bound)  |
-| q̄′ (mean flux)              | 360 – 600 W/m²       | 933 W/m² (comp.) / 951 (target) | ✗ overestimated (~+55 %) |
-| Physical time step dTime    | —                    | 0.024 s                | ✓ (stable)       |
+| Nu'                     | 1.8 – 2.2            | 2.43                   | ⚠ overestimated (+10…+35 %) |
+| Nu_q                        | 1.8 – 2.2            | 2.47                   | ⚠ above range (+12 %) |
+| t_pure (δ₀→δ̄)             | 50 – 56 min          | 45 min            | ✓ (lower bound, −9…−18 %) |
+| δ̄′ (time-weighted)          | ~6 – 7 mm            | 6.1 mm                 | ✓ (lower bound)  |
+| q̄′ (mean flux)              | 360 – 600 W/m²       | 739 W/m² (comp.) / 720 (target) | ✗ overestimated (~+23 %) |
+| Physical time step dTime    | —                    | 0.14 s                | ✓ (stable)       |
 
 
 Notes on discrepancies (EPM):
 
-- Nu'/ Nu_q are overestimated. The primary cause is the volumetric latent-heat sink smeared over a mushy zone of width W₀ = 2 mm instead of a sharp interface. The source is non-uniform across the phase zone, so the local wall flux balancing λ·∂T/∂n = ρLₕ·V_n systematically exceeds the quasi-steady thin-melt estimate. The adaptive p-relax procedure on the 100×298 collocation grid adds a secondary contribution.
+- Nu'/ Nu_q are overestimated. The primary cause is the volumetric latent-heat sink smeared over a mushy zone of width `W₀≡δ₀ = 2` mm instead of a sharp interface. The source is non-uniform across the phase zone, so the local wall flux balancing `λ·∂T/∂n = ρLₕ·Vₙ` systematically exceeds the quasi-steady thin-melt estimate. The adaptive p-relax procedure on the `100×298` collocation grid adds a secondary contribution.
 
-- t_pure is within range (lower bound). The pure melting time 45 min 45 s vs. the benchmark 50–56 min represents an underestimation of ~9–18%, consistent with the fact that in EPM the effective front-advance rate rise = 11.68 mm/h is set by the smeared energy balance across the mushy zone rather than by the local Stefan condition at the interface. The front traverses δ₀→δ̄  (2→10 mm) slightly faster than in ALE/benchmark.
+- t_pure is within range (lower bound). The pure melting time 45 min 45 s vs. the benchmark 50–56 min represents an underestimation of ~9–18%, consistent with the fact that in EPM the effective front-advance rate `gain = 11.68 mm/h` is set by the smeared energy balance across the mushy zone rather than by the local Stefan condition at the interface. The front traverses `δ₀→δ̄  (2→10 mm)` slightly faster than in ALE/benchmark.
 
-- q̄′  is overestimated but physically consistent. The excess (~2 % over the target q′ = 950.9 W/m²) is not a numerical error but a consequence of: (1) unsteady storage ρCₚ·∂T/∂t in the growing melt zone, (2) non-uniform volumetric sink in the mushy zone, (3) collocation representation of the wall-normal derivative. Diagnostics settle at T_fluid = 34.28°C vs. target 34.00°C, confirming that the discrepancy is a model (enthalpy/EPM formulation) rather than a discretization effect.
+- q̄′  is overestimated but physically consistent. The excess (~3 % over the target `q̄′ = 739 W/m²`) is not a numerical error but a consequence of: (1) unsteady storage `ρCₚ·∂T/∂t` in the growing melt zone, (2) non-uniform volumetric sink in the mushy zone, (3) collocation representation of the wall-normal derivative. Diagnostics settle at `T̄ᵥ (fluid) = 34.04°C` vs. target 34.00°C, confirming that the discrepancy is a model (enthalpy/EPM formulation) rather than a discretization effect.
 
-- Notation: in the screenshot W ≡ δ (melt thickness); δ̄′ = characteristic/time-weighted thickness 5.6 mm; W₀ = 2 mm; range ΔW ∈ [3.5; 19.9] mm; rise = instantaneous front-advance rate (see `Example, screens`. 
+- Notation: in the screenshot W ≡ δ (melt thickness); δ̄′ = characteristic/time-weighted thickness 6.1 mm; W₀ = 2 mm; range ΔW ∈ [3.6; 19.9] mm; T̄ᵥ - volume averaged temperature in melt substanse; gain = instantaneous front-advance rate (see [Examples](#examples), `screens`. 
 
 **Melt-thickness distribution along height δ(y)**
 
@@ -452,22 +452,28 @@ Screenshots of typical tasks are presented here.
 **a.** Heat map, ALE method.
 <img width="1216" height="953" alt="Снимок экрана — 2026-12-24 в 19 19 07" src="https://github.com/user-attachments/assets/17e1ac8f-a2f3-4c3b-80b1-e8741070ca45" />
 
- **б.** Variation of heat flows over time. EPM method.
+ **б.** Dynamics of heat flux convergence. EPM method.
 <img width="1216" height="953" alt="Снимок экрана — 2026-12-24 в 18 13 55" src="https://github.com/user-attachments/assets/ab1099d1-c776-4c31-b4fd-06cd4723102b" />
 
-**fig. 2.** Verification test 2 *Gau & Viskanta, 1986.* Melting benchmark octadecane (ALE model, Stefan + convection).  
+**fig. 2.** Verification test 2 *Gau & Viskanta, 1986.* Melting benchmark octadecane (ALE model, Stefan + convection).
+  
 **a.** Heat map.
 <img width="1216" height="953" alt="Снимок экрана — 2026-12-28 в 15 06 55" src="https://github.com/user-attachments/assets/429850e0-e164-4800-9b85-8431a24add77" />
 
 **б.** Variation of heat flows over time.
 <img width="1216" height="953" alt="Снимок экрана — 2026-12-28 в 15 07 23" src="https://github.com/user-attachments/assets/95bc9155-7e18-49f7-bc00-e1f7749a7646" />
 
+> **Commentary:** It can be seen here that thermal conduction predominates during the initial stage; subsequently, convection gradually gains strength until a steady state is reached. In this process, a small portion of the heat flux at the melting front is directed toward heating the melt.
+
 **fig. 3.** Verification test 2 *Gau & Viskanta, 1986.* Melting benchmark (EPM model, Stefan + convection).
 
-<img width="1193" height="937" alt="Снимок экрана — 2026-12-17 в 22 31 24" src="https://github.com/user-attachments/assets/5ead684b-566d-430e-9536-99e96b813505" />  
+**a.** Heat map.
+<img width="1216" height="953" alt="Снимок экрана — 2026-12-29 в 00 16 59" src="https://github.com/user-attachments/assets/68e52c84-7d67-43b6-9072-788762f2de0b" />
 
+**б.** Variation of heat flows over time.
+<img width="1216" height="953" alt="Снимок экрана — 2026-12-29 в 00 16 40" src="https://github.com/user-attachments/assets/d123868b-1e73-4219-8031-e12523b94a66" />
 
-**fig. 4. Convection within domain filled an Eicosane:**  temperature field shown as a thermal map 
+**fig. 4. Convection within domain filled an Eicosane:**  temperature field shown as a heat map 
  
 <img width="1256" height="973" alt="fig3" src="https://github.com/user-attachments/assets/18d796a6-9726-47eb-b35a-5c88ac235300" />
   
@@ -812,8 +818,8 @@ t_melt (от начала движения фронта):
 | Параметр                    | Бенчмарк             | ALE-модель             | Оценка           |
 |-----------------------------|----------------------|------------------------|------------------|
 | Ra (по δ̄)                  | 2.3·10⁵              | 2.30·10⁵               | ✓ точно  |
-| Nu'                      | 1.8 – 2.2            | 1.92                   | ✓ в диапазоне    |
-| Nu_q                        | 1.8 – 2.2            | 1.92                   | ✓ в диапазоне    |
+| Nu'                      | 1.8 – 2.2            | 1.87                   | ✓ в диапазоне    |
+| Nu_q                        | 1.8 – 2.2            | 1.85                   | ✓ в диапазоне    |
 | t_pure (δ₀→δ̄)             | 50 – 56 мин          | 46 мин               | −8 %        |
 | δ̄′ (взвеш. по t)            | ~6 – 7 мм            |  5.9 мм                 | ✓                 |
 | q̄′ (средний поток)          | 360 – 600 Вт/м²      |  569 Вт/м²              | ✓ в диапазоне |
@@ -822,15 +828,15 @@ t_melt (от начала движения фронта):
 **Комментарий**
 
 - Число Рэлея воспроизводится точно; оба средних числа Нуссельта (Nu' и Nu_q)
-  лежат в середине бенчмаркового диапазона 1.8–2.2; их различие ≈2 % подтверждает
+  лежат в середине бенчмаркового диапазона 1.8–2.2; их различие ≈1 % подтверждает
   квазистационарность процесса (Ste ≪ 1).
-- Время плавления короче бенчмарка на 15–20 %: при Ra = 2.3·10⁵ конвекция повышает
+- Время плавления короче бенчмарка на 8–15 %: при Ra = 2.3·10⁵ конвекция повышает
   эффективную теплопроводность над стенкой и ускоряет плавление. Это физически
   ожидаемый эффект, а не погрешность.
 - Число Нуссельта в данном бенчмарке определяется по тепловому потоку через
-  **горячую стенку**, а не через фронт плавления; поэтому в расчётах используется
-  поток на горячей стенке (heatFluxW), что соответствует определению бенчмарка.
-- Наклонный профиль δ(y) (от 6 до 20 мм, монотонно растущий с высотой) качественно
+  **фронт плавления**; поэтому в расчётах используется
+  поток на фронте плавления (heatFluxE).
+- Наклонный профиль δ(y) (от 6.5 до 16.4 мм, монотонно растущий с высотой) качественно
   согласуется с бенчмарком: конвекция переносит тепло вверх, ускоряя плавление
   верхней части полости.
   
@@ -839,22 +845,22 @@ t_melt (от начала движения фронта):
 | Параметр                    | Бенчмарк             | EPM-модель             | Оценка           |
 |-----------------------------|----------------------|------------------------|------------------|
 | Ra (по δ̄)                  | 2.3·10⁵              | 2.30·10⁵               | ✓ точно          |
-| Nu_int                      | 1.8 – 2.2            | 3.00                   | ⚠ завышено (+36…+67 %) |
-| Nu_q                        | 1.8 – 2.2            | 2.75                   | ⚠ выше диапазона (+25 %) |
-| t_pure (δ₀→δ̄)             | 50 – 56 мин          | 45 мин 45 с            | ✓ (ниж. граница, −9…−18 %) |
-| δ̄′ (взвеш. по t)            | ~6 – 7 мм            | 5.6 мм                 | ✓ (ниж. граница) |
-| q̄′ (средний поток)          | 360 – 600 Вт/м²      | 933 Вт/м² (расч.) / 951 (цель) | ✗ завышено (~+55 %) |
-| Шаг физ. времени dTime      | —                    | 0.024 с                | ✓ (устойчив)     |
+| Nu_int                      | 1.8 – 2.2            | 2.43                   | ⚠ завышено (+36…+67 %) |
+| Nu_q                        | 1.8 – 2.2            | 2.47                   | ⚠ выше диапазона (+12 %) |
+| t_pure (δ₀→δ̄)             | 50 – 56 мин          | 45 мин            | ✓ (ниж. граница, −9…−18 %) |
+| δ̄′ (взвеш. по t)            | ~6 – 7 мм            | 6.1 мм                 | ✓ (ниж. граница) |
+| q̄′ (средний поток)          | 360 – 600 Вт/м²      | 739 Вт/м² (расч.) / 720 (цель) | ✗ завышено (~+23 %) |
+| Шаг физ. времени dTime      | —                    | 0.14 с                | ✓ (устойчив)     |
 
 **Пояснения к расхождениям (EPM):**
 
-- Nu' / Nu_q завышены. Основная причина — объёмный сток теплоты плавления, «размазанный» по mushy-зоне шириной W₀ = 2 мм вместо резкой границы. Источник неоднороден по фазовой зоне, поэтому локальный поток на стенке, балансирующий λ·∂T/∂n = ρLₕ·V_n, систематически превышает квазистационарную оценку тонкого расплава. Вторичный вклад даёт adaptive p-relax на коллокационной сетке 100×298.
+- Nu' / Nu_q завышены. Основная причина — объёмный сток теплоты плавления, «размазанный» по mushy-зоне шириной `W₀≡δ₀ = 2 мм` вместо резкой границы. Источник неоднороден по фазовой зоне, поэтому локальный поток на стенке, балансирующий `λ·∂T/∂n = ρLₕ·Vₙ`, систематически превышает квазистационарную оценку тонкого расплава. Вторичный вклад даёт adaptive p-relax на коллокационной сетке `100×298`.
 
-- t_pure в пределах диапазона (нижняя граница). Чистое время плавления 45 мин 45 с против бенчмарка 50–56 мин — занижение ~9–18%, что согласуется с тем, что в EPM эффективная скорость продвижения фронта rise = 11.68 мм/ч задаётся размазанным энергобалансом по mushy-зоне, а не локальным стефановским условием на границе. Фронт проходит δ₀→δ̄ (2→10 мм) немного быстрее, чем в ALE/бенчмарке.
+- t_pure в пределах диапазона (нижняя граница). Чистое время плавления 45 мин 45 с против бенчмарка 50–56 мин — занижение ~9–18%, что согласуется с тем, что в EPM эффективная скорость продвижения фронта `gain = 11.68 мм/ч` задаётся размазанным энергобалансом по mushy-зоне, а не локальным стефановским условием на границе. Фронт проходит `δ₀→δ̄ (2→10 мм)` немного быстрее, чем в ALE/бенчмарке.
 
-- q̄′ завышен, но физически согласован. Превышение (~2 % над целью q′ = 950.9 Вт/м²) — не численная ошибка, а следствие: (1) нестационарного накопления ρCₚ·∂T/∂t в растущей зоне расплава, (2) неоднородности объёмного стока в mushy-зоне, (3) коллокационного представления нормальной производной на стенке. Диагностика стабилизируется на T_fluid = 34.28°C (цель 34.00°C), что подтверждает: расхождение — эффект модели (энтальпийная/EPM-постановка), а не дискретизации.
+- q̄′ завышен, но физически согласован. Превышение (~3 % над целью `q̄′ = 739 Вт/м²`) — не численная ошибка, а следствие: (1) нестационарного накопления `ρCₚ·∂T/∂t` в растущей зоне расплава, (2) неоднородности объёмного стока в mushy-зоне, (3) коллокационного представления нормальной производной на стенке. Диагностика стабилизируется на `T̄ᵥ (fluid) = 34.04°C` (цель 34.00°C), что подтверждает: расхождение — эффект модели (энтальпийная/EPM-постановка), а не дискретизации.
 
-- Обозначения: на скриншоте W ≡ δ (толщина расплава); δ̄′ = характерная/взвешенная по времени толщина 5.6 мм; W₀ = 2 мм; диапазон ΔW ∈ [3.5; 19.9] мм; rise — мгновенная скорость продвижения фронта (см. [Примеры расчетов](#примеры-расчетов), `копии экранов`).
+- Обозначения: на скриншоте W ≡ δ (толщина расплава); δ̄′ = характерная/взвешенная по времени толщина 6.1 мм; W₀ = 2 мм; диапазон ΔW ∈ [3.6; 19.9] мм; T̄ᵥ - средняя по объему температура расплава; gain — мгновенная скорость продвижения фронта (см. [Примеры расчетов](#примеры-расчетов), `копии экранов`).
 
 **Распределение толщины расплава по высоте δ(y)**
 
@@ -885,20 +891,27 @@ t_melt (от начала движения фронта):
 
 **a.** Тепловая карта. Метод ALE.
 <img width="1216" height="953" alt="Снимок экрана — 2026-12-24 в 19 19 07" src="https://github.com/user-attachments/assets/17e1ac8f-a2f3-4c3b-80b1-e8741070ca45" />
-**б.** Изменение тепловых потоков во времени. Метод EPM.
+
+**б.** Динаминка сходимости тепловых потоков. Метод EPM.
 <img width="1216" height="953" alt="Снимок экрана — 2026-12-24 в 18 13 55" src="https://github.com/user-attachments/assets/ab1099d1-c776-4c31-b4fd-06cd4723102b" />
 
 **fig. 2.** Тестовый пример 2 - *Gau & Viskanta, 1986.* Бенчмарк плавления октадекана (ALE модель, Stefan + конвекция). 
+
 **a.** Тепловая карта.
 <img width="1216" height="953" alt="Снимок экрана — 2026-12-28 в 15 06 55" src="https://github.com/user-attachments/assets/429850e0-e164-4800-9b85-8431a24add77" />
 
 **б.** Изменение тепловых потоков во времени.
 <img width="1216" height="953" alt="Снимок экрана — 2026-12-28 в 15 07 23" src="https://github.com/user-attachments/assets/95bc9155-7e18-49f7-bc00-e1f7749a7646" />
 
+> **Комментарий:** Здесь видно, что на начальном этапе преобладает теплопроводность, затем постепенно конвекция набирает силу и выходит на стационарный режим. При этом тепловой поток на фронте плавления несколько уменьшается за счет прогрева расплава.
+
 **fig. 3.** Тестовый пример 2 - *Gau & Viskanta, 1986.* Бенчмарк плавления (EPM модель, Stefan + конвекция)
 
-<img width="1193" height="937" alt="Снимок экрана — 2026-12-17 в 22 31 24" src="https://github.com/user-attachments/assets/5ead684b-566d-430e-9536-99e96b813505" />
+**a.** Тепловая карта.
+<img width="1216" height="953" alt="Снимок экрана — 2026-12-29 в 00 16 59" src="https://github.com/user-attachments/assets/68e52c84-7d67-43b6-9072-788762f2de0b" />
 
+**б.** Изменение тепловых потоков во времени.
+<img width="1216" height="953" alt="Снимок экрана — 2026-12-29 в 00 16 40" src="https://github.com/user-attachments/assets/d123868b-1e73-4219-8031-e12523b94a66" />
 
 **fig. 4. Конвекция внутри полости с Эйкозаном:** поле температуры ("тепловая карта")
 
