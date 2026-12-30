@@ -58,7 +58,7 @@ struct FluidProperties: Codable, Sendable {
             thermalDiffusivity: 1.33E-7,
             thermalConductivity: 0.561,
             specificHeat: 4217,/// Cp =  4217[0°]÷ 4178[40°C]
-            expansionCoefficient: 6.4e-5,
+            expansionCoefficient: 8.8e-5, /// только при 10°C
             T_melt: 0.0,
             latentHeat: 333000,
             rho_solid: 917.0,
@@ -124,7 +124,7 @@ struct FluidProperties: Codable, Sendable {
             thermalConductivity: 0.026,
             specificHeat: 1006,
             expansionCoefficient: 1/273.15,
-            T_melt: 18.0, /// условная температура
+            T_melt: 18.0, /// тестовая температура
             latentHeat: 1e10, ///  [W•s/kg]
             rho_solid: 810, /// not used
             lambda_solid: 0.27,/// not used
@@ -137,7 +137,7 @@ struct FluidProperties: Codable, Sendable {
     ///  По умолчанию для тестирования - вещество: octadecane
     static var custom: FluidProperties {
         return FluidProperties(
-            name: "Custom",
+            name: "Custom", /// now - octadecane
             density: 814,///[kg/m³]
             viscosity: 5.0e-6,///[m²/s]
             thermalDiffusivity: 8.8e-8,///[m²/s]

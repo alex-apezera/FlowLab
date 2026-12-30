@@ -36,8 +36,8 @@ extension NavierStokesSolver {
         // Расчет средней температуры в жидкости [K]
         avgTemp = showAvgTemp ? averageTemperature() : T_cold
         
-        // Расчет интегральных характеристик
-        timeWeightedNumbers(heatFluxE)/// по потоку на фронте плавления
+        // Расчет интегральных характеристик по тепловому потоку
+        timeWeightedNumbers(params.useHotFlux ? heatFluxW : heatFluxE)
 
         // Добавление в диагностику на каждом вычислительном шаге
         maxVelocity.append(maxVelocityValue)

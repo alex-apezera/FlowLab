@@ -67,9 +67,8 @@ extension NavierStokesSolver {
     /// Зависимость  от температуры (в диапазоне T melt + 40℃)
     @inline(__always) func beta(_ T: Double) -> Double {
         switch substance {
-        case .water: return ///  (0÷40ºC)
-            params.currentProperties.expansionCoefficient
-            + 0.017e-3 * T - 0.000204e-3 * T * T
+        case .water: let bw = BetaWater()
+            return bw.beta(T) ///  (0÷40ºC)
         case .eicosane: return params.currentProperties.expansionCoefficient
             - 2.5e-6 * (T-36)
         case .docosane: return  params.currentProperties.expansionCoefficient
@@ -95,9 +94,9 @@ extension NavierStokesSolver {
     /// Зависимость  от температуры (в диапазоне T melt + 40℃)
     @inline(__always) func nu(_ T: Double) -> Double {
         switch substance {
-//        case .water: return 1.787e-6 * exp(-0.033 * T) ///  (0÷40ºC)
-        case .water: return ///  (0÷40ºC)
-            params.currentProperties.viscosity - 0.028e-6 * T
+        case .water: return 1.787e-6 * exp(-0.033 * T) ///  (0÷40ºC)
+//        case .water: return ///  (0÷40ºC)
+//            params.currentProperties.viscosity - 0.028e-6 * T
         case .eicosane: return params.currentProperties.viscosity
             - 8.35e-8 * (T - 36)
         case .docosane: return params.currentProperties.viscosity

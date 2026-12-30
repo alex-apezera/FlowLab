@@ -109,6 +109,7 @@ struct SimulationParameters: Codable, Sendable {
     var useStephanScheme = false /// схема расчета теплового потока
     var useNeiman = false /// ГУ для Т при касании фронта правого края
     var zeroStoneConductivity = false /// использовать α = 0  в камне
+    var useHotFlux = false /// какой тепловой поток учитывать?
     
     /// Комментарий к решению, включается в  файл истории
     var comment: String = ""

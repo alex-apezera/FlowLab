@@ -27,6 +27,7 @@ struct MethodSettings: View {
                     if solver.useEnthalpyMethod {
                         EditValue(text: "Melting interval ≈ 0.01÷0.1", value: $solver.params.dTm)
                     }
+                    Toggle(solver.params.useHotFlux ? "Use hot wall heat flux" : "Use cold/front heat flux", isOn: $solver.params.useHotFlux )
                 }
                 Section(header: Text("Use concurrence:")) {
                     Toggle("ON/OFF: conv, diver, corr", isOn: $solver.params.useConcurrence)

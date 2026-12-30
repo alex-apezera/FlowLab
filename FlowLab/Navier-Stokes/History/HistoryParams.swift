@@ -84,6 +84,7 @@ extension HistoryManagerView {
                     useStephanScheme: solver.params.useStephanScheme,
                     useNeiman: solver.params.useNeiman,
                     zeroStoneConductivity: solver.params.zeroStoneConductivity,
+                    useHotFlux: solver.params.useHotFlux,
                     
                     comment:  solver.params.comment,
                     dTm: solver.params.dTm,

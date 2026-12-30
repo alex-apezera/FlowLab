@@ -128,11 +128,8 @@ extension NavierStokesSolver {
     @inline(__always)
     var dTime: Double {
         let dt_phys = meltingTime(from: meltWidth) - meltingTime(from: initMeltWidth * rx_avg_old)
-//        let dw = meltWidth - initMeltWidth * rx_avg_old
-//        guard dw > 0 else { return dt }
-//        let dt_phys = rho * latentHeat * dw / q
 //        print(#function, step, rx_avg, rx_avg_old, q, dt_phys, adaptiveDtMelt)
-        return max(dt_phys, adaptiveDtMelt)/*.clamped(to: dt...adaptiveDtMelt)*/
+        return max(dt_phys, adaptiveDtMelt)
     }
     
     /// Масштабирование шага по времени при фазовом переходе -> params
