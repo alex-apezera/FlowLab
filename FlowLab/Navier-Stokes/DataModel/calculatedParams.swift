@@ -109,27 +109,26 @@ extension NavierStokesSolver {
         }
     }
     
-    /// λ - теплопроводность - thermal сonductivity [W/m•K]
+    /// λ - теплопроводность - thermal сonductivity [W/(m•K)]
     ///
-    /// Референсное значение (при T ref)
+    /// Референсное значение, определяемое в FluidProperties
     @inline(__always) var lambda: Double {
         switch substance {
-        case .water, .eicosane, .docosane, .wax56, .air: return lambda(T_ref)
+        case .water, .eicosane, .docosane, .wax56, .air: return params.currentProperties.thermalConductivity
         case .custom: return params.customFluidProperties.thermalConductivity
         }
-}
+    }
 
-    /// λ(T) - теплопроводность - thermal сonductivity [W/m•K]
+    /// λ(T) - теплопроводность - thermal сonductivity [W/(m•K)]
     ///
     /// Зависимость  от температуры (в диапазоне T melt + 40℃)
     @inline(__always) func lambda(_ T: Double) -> Double {
         switch substance {
-        case .water: return ///  (0÷40ºC)
-            params.currentProperties.thermalConductivity + 0.013 * T
-        case .eicosane: return params.currentProperties.thermalConductivity - 0.00019 * T
-        case .docosane: return params.currentProperties.thermalConductivity - 0.00018 * T
-        case .wax56: return params.currentProperties.thermalConductivity - 0.0002 * T
-        case .air: return params.currentProperties.thermalConductivity
+        case .water: return lambda + 0.013 * T
+        case .eicosane: return lambda - 0.00019 * T
+        case .docosane: return lambda - 0.00018 * T
+        case .wax56: return lambda - 0.0002 * T
+        case .air: return lambda
         case .custom: return lambda
         }
     }

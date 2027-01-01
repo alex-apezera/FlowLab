@@ -106,17 +106,18 @@ struct SimulationParameters: Codable, Sendable {
     var useConcurrence = false /// многопоточность для остального
     var useParallelDiffusion = false /// многопоточность для дифф.
     var useParallelPressure = false /// многопоточность для давления
-    var useStephanScheme = false /// схема расчета теплового потока
+    var useStephanScheme = false /// схема расчета q front, q wall, C¹, P³
     var useNeiman = false /// ГУ для Т при касании фронта правого края
     var zeroStoneConductivity = false /// использовать α = 0  в камне
     var useHotFlux = false /// какой тепловой поток учитывать?
+    var useNormalFrontDeriv = false /// C² (2-й порядок по нормали к Tm)
     
     /// Комментарий к решению, включается в  файл истории
     var comment: String = ""
 
     /// Интервал плавления для метода EPM  ≈ 0.01÷0.1
     ///
-    /// Количество пористой среды, при которой считается, что фаза - твердая
+    /// Количество пористой среды, меньше которой - фаза  твердая
     var dTm = 0.01
     
     // Управление вынужденной конвекцией

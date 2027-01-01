@@ -15,6 +15,7 @@ extension Visualizator {
             let pd = solver.useParallelDiffusion
             let pp = solver.useParallelPressure
             let ste = solver.useStephanScheme
+            let alt = solver.params.useNormalFrontDeriv
             let adr = solver.useAdaptiveRelax
             let ws = solver.params.windSpeed*1000
             let wa = solver.params.windAngle
@@ -22,6 +23,9 @@ extension Visualizator {
             let sink = solver.params.leftSink
             let width = solver.useEnthalpyMethod ? solver.params.Lx * 1000 : solver.params.Lx * 1000 * solver.Rx
             let height = solver.params.Ly * 1000
+            let cN = alt ? "C²" : ste ? "C¹" : "C⁰"
+            let melt = solver.allowMelt ? "front \(cN) is ON." : ""
+            
             Text("Solve. ").bold().font(.body)
             Text("Method:").bold()
             Text("\(epm ? "EPM" : "ALE").")
@@ -36,7 +40,8 @@ extension Visualizator {
                 Text("ΔT_in \(wt, specifier: "%.0f")°C,")
                 Text(sink ? "left sink." : "top/bottom sink.")
             }
-            if ste { Text("Walls P³, front C¹ is ON. ") }
+            if ste { Text("Walls P³, \(melt)") }
+            else { Text("Walls P², \(melt)") }
             if adr { Text("Adaptive p-realax.") }
             if conc || pd || pp {
                 Image(systemName: "cpu.fill")

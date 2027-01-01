@@ -55,6 +55,21 @@ struct NotationInfo: View {
                     Text("n - normal to the surface [m]")
                     Text("ΔT - heating value [K]")
                     Text("t_melt - pure melting time [s]")
+                    Text("P² - first-order two-point scheme")
+                    Text("P³ - second-order three-point scheme")
+                    Text("C¹ - first-order two-point scheme")
+                    Text("C² - second-order three-point scheme")
+                }
+                // Точность вычисления производных на стенках
+                Section(header: Text("Accuracy of dT/dx at the walls")) {
+                    Text("P² - first-order two-point scheme")
+                    Text("P³ - second-order three-point scheme")
+                }
+                // Точность вычисления теплового потока на фронте
+                Section(header: Text("Accuracy of dT/dn at the melning front")) {
+                    Text("C⁰ - first-order two-point scheme")
+                    Text("C¹ - first-order two-point Stefan scheme")
+                    Text("C² - second-order three-point scheme")
                 }
             }
             .navigationModifier("Notation info")

@@ -6,7 +6,7 @@
 //
 
 //MARK: - Характеристики на на стенках и фронте плавления (EPM)
-
+/*
 import Foundation
 extension NavierStokesSolver {
     
@@ -17,8 +17,6 @@ extension NavierStokesSolver {
         let dx = h, dy = h, dx_inv2 = 1 / (2*dx), dy_inv2 = 1 / (2*dy)
         let Tm = T_melt, lambda = lambda(Tm)
         let meltCoef = 1 / rho / latentHeat
-//        let effectiveDt = adaptiveDtMelt * timeScale
-//        let energyFactor = effectiveDt / (latentHeat * rho * h)
         
         // Aux parameters
         var totalQ = 0.0, totalQ_hot = 0.0,  totalQ_cold = 0.0
@@ -121,4 +119,4 @@ extension NavierStokesSolver {
     }
 
 }
-
+*/

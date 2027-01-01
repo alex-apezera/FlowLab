@@ -152,9 +152,7 @@ $$
 
   where $T_x$ is a constant temperature, or a linear temperature distribution from $T_{\max}$ to $T_{\min}$. On a selected section of a hot wall, the velocity may also be specified as a constant value.
 
-* Boundary conditions:
-
- the no-slip condition at all boundaries (except for sections with forced convection involving injection and free outflow); constant temperature or heat flux at the left and right boundaries, and adiabatic conditions at the horizontal walls.
+* Boundary conditions: the no-slip condition at all boundaries (except for sections with forced convection involving injection and free outflow); constant temperature or heat flux at the left and right boundaries, and adiabatic conditions at the horizontal walls.
 
 * Reference temperature for β calculations:
 
@@ -195,8 +193,15 @@ $$
 * The EPM model uses a uniform square grid.
 
 * The time step is adjusted automatically. The settings include control parameters for the iterative pressure solver and automatic time-step reduction when divergence is detected.
-- At the left and right boundaries, the heat fluxes (q) are calculated using a first-order two-point scheme (P²), while with the Stefan scheme (C¹) enabled, they are calculated using a second-order three-point scheme (P³).
-
+* At the left and right boundaries, the heat fluxes (q) are calculated using a first-order two-point scheme (P²), while with the Stefan scheme (C¹) enabled, they (q) are calculated using a second-order three-point scheme (P³). Scheme C¹ (and C⁰) works only with the EPM method at the melting front. Additionally, an alternative scheme, C², is provided (for use with the EPM method) to calculate the normal heat flux at the melting front, employing a second-order, three-point stencil.
+- Accuracy of dT/dx at the walls:
+ P² - first-order two-point scheme;
+ P³ - second-order three-point scheme.
+- Accuracy of dT/dn at the melning front: 
+ C⁰ - first-order two-point scheme;
+ C¹ - first-order two-point Stefan scheme;
+ C² - second-order three-point scheme.
+> **Note:** The alternative C² scheme yields a heat flux result that is too low by a factor of two, and it is also more costly. Further refinement is required here.
 * The calculation is stopped when a specified time or a specified melt volume or melt thickness is reached.
 
 ## Additional features
@@ -372,7 +377,7 @@ melting time t_melt (from the onset of front motion):
 
 **Results and comparison. See [Examples](#examples), fig. 2, 3**
 
-**ALE model. Α 128×192 grid is used.**
+**ALE model. Α 128×192 grid and options C¹, P³ is used.**
 | Parameter                   | Benchmark            | ALE model              | Verdict          |
 |-----------------------------|----------------------|------------------------|------------------|
 | Ra (based on δ̄)            | 2.3·10⁵              | 2.30·10⁵               | ✓ exact          |
@@ -398,7 +403,7 @@ melting time t_melt (from the onset of front motion):
   is qualitatively consistent with the benchmark: convection carries heat upward,
   accelerating melting in the upper part of the cavity.
   
-**EPM model. Α 100×298 grid is used.**
+**EPM model. Α 100×298 grid and options C⁰, P² is used.**
 
 | Parameter                    | Benchmark            | EPM model              | Verdict          |
 |-----------------------------|----------------------|------------------------|------------------|
@@ -455,7 +460,7 @@ Screenshots of typical tasks are presented here.
  **б.** Dynamics of heat flux convergence. EPM method.
 <img width="1216" height="953" alt="Снимок экрана — 2026-12-24 в 18 13 55" src="https://github.com/user-attachments/assets/ab1099d1-c776-4c31-b4fd-06cd4723102b" />
 
-**fig. 2.** Verification test 2 *Gau & Viskanta, 1986.* Melting benchmark octadecane (ALE model, Stefan + convection).
+**fig. 2.** Verification test 2 *Gau & Viskanta, 1986.* Melting benchmark octadecane (ALE model, Stefan + convection, options C¹, P³).
   
 **a.** Heat map.
 <img width="1216" height="953" alt="Снимок экрана — 2026-12-28 в 15 06 55" src="https://github.com/user-attachments/assets/429850e0-e164-4800-9b85-8431a24add77" />
@@ -465,7 +470,7 @@ Screenshots of typical tasks are presented here.
 
 > **Commentary:** It can be seen here that thermal conduction predominates during the initial stage; subsequently, convection gradually gains strength until a steady state is reached. In this process, a small portion of the heat flux at the melting front is directed toward heating the melt.
 
-**fig. 3.** Verification test 2 *Gau & Viskanta, 1986.* Melting benchmark (EPM model, Stefan + convection).
+**fig. 3.** Verification test 2 *Gau & Viskanta, 1986.* Melting benchmark (EPM model, Stefan + convection, options C⁰, P²).
 
 **a.** Heat map.
 <img width="1216" height="953" alt="Снимок экрана — 2026-12-29 в 00 16 59" src="https://github.com/user-attachments/assets/68e52c84-7d67-43b6-9072-788762f2de0b" />
@@ -655,6 +660,7 @@ q̄′: (1/t_melt) ∫ q̄(t) dt
 * Неразрывности: ∇𝐕 = 0.
 * Начальные условия: 𝐕 = 0, T - постоянная температура или линейное по ширине распределение от $T_{max}$ до $T_{min}$, а также 𝐕 = const на определенном участке горячей стенки.
 * Граничные условия: прилипание на всех границах (за исключением участков с вынужденной конвекцией со вдувом и свободным стоком); постоянная температура или тепловой поток на левой и правой границах и адиабатные условия на горизонтальных стенках.
+
 * Обозначения стандартные для задач теплофизики. Опорная температура: $T_0=\frac{T_{\max}+T_{\min}}{2}$.
 
 * Плавление: при плавлении на границе раздела фаз используется формула Стефана: $-\lambda\frac{dT}{dn}=\rho L_h\frac{dn}{dt}$.
@@ -673,8 +679,16 @@ q̄′: (1/t_melt) ∫ q̄(t) dt
 * Для ALE применяется неравномерная сетка с увеличением шага от границ к центру по формуле гиперболического синуса.
 * Для EPM для уменьшения времени расчетов используется равномерная квадратная сетка.
 * В расчетах используются автоматически настраиваемые параметры временного шага, параметры управления итерационным процессом для давления, а также автоматические откаты при появлении признаков расходимости.
-- На левой и правой границах вычисление тепловых потоков (q) производится по двухточечной схеме первого порядке P², а при включенной схеме Стефана (C¹) - по трехточечной схеме второго порядке P³.
- * Прекращение расчетов задается когда достигается определенное время или определенный объем (или толщина) расплава.
+* На левой и правой границах вычисление тепловых потоков (q) производится по двухточечной схеме первого порядка P², а при включенной схеме Стефана (C¹) - по трехточечной схеме второго порядка P³. Схемы C⁰, C¹ работают только с методом EPM на фронте плавления. Также (метод EPM) предусмотрена альтернативная схема C² для вычисления теплового потока по нормали на фронте плавления по трехточечной схеме второго порядка.
+- Точность вычисления производных dT/dx на стенках:
+ P² - двухточечная схема первого порядка;
+ P³ - трехточечная схема второго порядка.
+- Точность вычисления dT/dn на фронте плавления: 
+ C⁰ - двухточечная схема первого порядка;
+ C¹ - двухточечная схема Стефана первого порядка;
+ C² - трехточечная схема второго порядка.
+ > **Примечание:** альтернативная схема C² даёт заниженный в два раза результат по тепловому потоку, а также более затратна. Здесь требуется доработка.
+* Прекращение расчетов задается когда достигается определенное время или определенный объем (или толщина) расплава.
 
 ## Дополнительные возможности
 
@@ -814,7 +828,7 @@ t_melt (от начала движения фронта):
 
 **Результаты и сверка. См. [Примеры расчетов](#примеры-расчетов), fig. 2, 3**
 
-**ALE модель. Использовалась сетка: 128×192.**
+**ALE модель. Использовалась сетка: 128×192. Опции C¹, P³**
 | Параметр                    | Бенчмарк             | ALE-модель             | Оценка           |
 |-----------------------------|----------------------|------------------------|------------------|
 | Ra (по δ̄)                  | 2.3·10⁵              | 2.30·10⁵               | ✓ точно  |
@@ -840,7 +854,7 @@ t_melt (от начала движения фронта):
   согласуется с бенчмарком: конвекция переносит тепло вверх, ускоряя плавление
   верхней части полости.
   
-**EPM модель. Использовалась сетка: 100×298.**
+**EPM модель. Использовалась сетка: 100×298. Опции C⁰, P²**
   
 | Параметр                    | Бенчмарк             | EPM-модель             | Оценка           |
 |-----------------------------|----------------------|------------------------|------------------|
@@ -895,7 +909,7 @@ t_melt (от начала движения фронта):
 **б.** Динаминка сходимости тепловых потоков. Метод EPM.
 <img width="1216" height="953" alt="Снимок экрана — 2026-12-24 в 18 13 55" src="https://github.com/user-attachments/assets/ab1099d1-c776-4c31-b4fd-06cd4723102b" />
 
-**fig. 2.** Тестовый пример 2 - *Gau & Viskanta, 1986.* Бенчмарк плавления октадекана (ALE модель, Stefan + конвекция). 
+**fig. 2.** Тестовый пример 2 - *Gau & Viskanta, 1986.* Бенчмарк плавления октадекана (ALE модель, Stefan + конвекция, Опции C¹, P³). 
 
 **a.** Тепловая карта.
 <img width="1216" height="953" alt="Снимок экрана — 2026-12-28 в 15 06 55" src="https://github.com/user-attachments/assets/429850e0-e164-4800-9b85-8431a24add77" />
@@ -905,7 +919,7 @@ t_melt (от начала движения фронта):
 
 > **Комментарий:** Здесь видно, что на начальном этапе преобладает теплопроводность, затем постепенно конвекция набирает силу и выходит на стационарный режим. При этом тепловой поток на фронте плавления несколько уменьшается за счет прогрева расплава.
 
-**fig. 3.** Тестовый пример 2 - *Gau & Viskanta, 1986.* Бенчмарк плавления (EPM модель, Stefan + конвекция)
+**fig. 3.** Тестовый пример 2 - *Gau & Viskanta, 1986.* Бенчмарк плавления (EPM модель, Stefan + конвекция, опции C⁰, P²)
 
 **a.** Тепловая карта.
 <img width="1216" height="953" alt="Снимок экрана — 2026-12-29 в 00 16 59" src="https://github.com/user-attachments/assets/68e52c84-7d67-43b6-9072-788762f2de0b" />

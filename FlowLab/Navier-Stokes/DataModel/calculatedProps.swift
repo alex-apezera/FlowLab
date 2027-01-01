@@ -43,7 +43,8 @@ extension NavierStokesSolver {
     var heatingValue: Double {params.heatingValue}
     
     /// Разница температур в зависимости от способа нагрева
-    @inline(__always) var deltaT: Double { switch heatingType {
+    @inline(__always) var deltaT: Double {
+        switch heatingType {
         case .temperature: return heatingValue
         case .heatFlux: return meltWidth*heatingValue/lambda }
     }
@@ -53,8 +54,7 @@ extension NavierStokesSolver {
         switch substance {
         case .water, .eicosane, .docosane, .wax56, .air:
             return params.currentProperties.T_melt
-        case .custom: return params.customFluidProperties.T_melt
-        }
+        case .custom: return params.customFluidProperties.T_melt }
     }
 
     /// Температура твёрдого тела или правой границы области [ºC]

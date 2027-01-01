@@ -21,13 +21,13 @@ struct MethodSettings: View {
                 Section(header: Text("Main method: \(solver.useEnthalpyMethod ? "Enthalpy-Porous Media (EPM)" : "Arbitrary Lagrangian-Eulerian (ALE)")")) {
                     Toggle("ON: EPM / OFF: ALE", isOn: $solver.params.useEnthalpyMethod)
                         .disabled(solver.step > 0)
-//                    Toggle("ON/OFF: Activate melting process", isOn: $solver.params.allowMelt)
                     EditIntValue(text: "Step to activate melting", value: $solver.params.startMeltingStep)
                     Toggle("ON/OFF: Wall derivatives P³/P², +/- Stephan C¹", isOn: $solver.params.useStephanScheme)
                     if solver.useEnthalpyMethod {
                         EditValue(text: "Melting interval ≈ 0.01÷0.1", value: $solver.params.dTm)
+                        Toggle("ON/OFF: use alternate front heat flux λ・dT/dn, P³, C²", isOn: $solver.params.useNormalFrontDeriv)
                     }
-                    Toggle(solver.params.useHotFlux ? "Use hot wall heat flux" : "Use cold/front heat flux", isOn: $solver.params.useHotFlux )
+                    Toggle("ON/OFF: use integral hot/cold heat flux", isOn: $solver.params.useHotFlux)
                 }
                 Section(header: Text("Use concurrence:")) {
                     Toggle("ON/OFF: conv, diver, corr", isOn: $solver.params.useConcurrence)
